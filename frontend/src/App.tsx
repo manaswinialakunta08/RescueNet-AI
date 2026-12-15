@@ -25,17 +25,17 @@ const AppShell: React.FC = () => {
 
   return (
     <div
-      className={`relative flex flex-col bg-[#020308] text-white ${
+      className={`relative flex flex-col bg-white text-[#202020] ${
         isHome ? 'min-h-screen' : 'h-screen overflow-hidden'
       }`}
     >
-      {/* Global desktop futuristic radar cursor */}
+      {/* Global desktop subtle radar cursor */}
       <RadarCursor enabled />
 
-      {/* Signature thin white rounded outer display border */}
+      {/* Subtle thin rounded outer display border */}
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-2 z-[60] rounded-[20px] border border-white/20 shadow-[inset_0_0_24px_rgba(255,255,255,0.03)] sm:inset-3 sm:rounded-[28px]"
+        className="pointer-events-none fixed inset-2 z-[60] rounded-[20px] border border-[#E8E9E6]/85 sm:inset-3 sm:rounded-[28px]"
       />
       <Navbar />
       <main className={isHome ? 'relative flex-1' : 'relative flex-1 overflow-hidden'}>

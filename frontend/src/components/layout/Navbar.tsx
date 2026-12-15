@@ -30,7 +30,7 @@ export const Navbar: React.FC = () => {
       transition={{ duration: 0.45, ease: SMOOTH_EASE }}
       className="sticky top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5"
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-white/25 bg-[#040814]/88 px-3.5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:px-5">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-[#E8E9E6] bg-white/95 px-3.5 py-2 shadow-[0_2px_12px_rgba(37,37,37,0.05)] backdrop-blur-xl sm:px-5">
         <Link to="/" className="group flex shrink-0 items-center">
           <img
             src="/rescuenet-r-logo.png"
@@ -46,22 +46,22 @@ export const Navbar: React.FC = () => {
             return (
               <React.Fragment key={to}>
                 {idx > 0 && (
-                  <span aria-hidden="true" className="mx-1 h-3 w-px bg-white/15" />
+                  <span aria-hidden="true" className="mx-1 h-3 w-px bg-[#E8E9E6]" />
                 )}
                 <motion.div {...liftProps} className="relative">
                   <Link
                     to={to}
-                    className={`relative z-10 block rounded-full px-3.5 py-1 text-xs font-semibold tracking-wide transition-all duration-200 sm:text-sm ${
+                    className={`relative z-10 block rounded-full px-3.5 py-1 text-xs font-semibold tracking-normal transition-all duration-200 sm:text-sm ${
                       active
-                        ? 'text-[#020308] font-bold'
-                        : 'text-[#F4FAFF] hover:text-[#00D9FF] hover:drop-shadow-[0_0_10px_rgba(0,217,255,0.55)]'
+                        ? 'text-[#202020]'
+                        : 'text-[#454545] hover:text-[#347F76]'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="nav-active-pill"
                         transition={SPATIAL_SPRING}
-                        className="absolute inset-0 -z-10 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.45),0_0_18px_rgba(0,217,255,0.42)]"
+                        className="absolute inset-0 -z-10 rounded-full border border-[#E8E9E6] bg-[#F7F7F5]"
                       />
                     )}
                     {label}
@@ -75,18 +75,18 @@ export const Navbar: React.FC = () => {
         <div className="flex items-center gap-2">
           <div
             aria-hidden="true"
-            className="hidden h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-slate-300 md:flex"
+            className="hidden h-7 w-7 items-center justify-center rounded-full border border-[#E8E9E6] bg-[#F7F7F5] text-[#347F76] md:flex"
           >
-            <Waves className="h-3.5 w-3.5 text-[#00D9FF]" />
+            <Waves className="h-3.5 w-3.5 text-[#347F76]" />
           </div>
 
-          <motion.button
-            type="button"
-            onClick={() => setMobileOpen((o) => !o)}
-            aria-label="Toggle navigation menu"
-            whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
-            className="rounded-full border border-white/15 p-1.5 text-slate-200 hover:bg-white/10 hover:text-white md:hidden"
-          >
+            <motion.button
+              type="button"
+              onClick={() => setMobileOpen((o) => !o)}
+              aria-label="Toggle navigation menu"
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+              className="rounded-full border border-[#E8E9E6] bg-[#F7F7F5] p-1.5 text-[#202020] hover:bg-[#DCEFEB]/50 md:hidden"
+            >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </motion.button>
         </div>
@@ -101,7 +101,7 @@ export const Navbar: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.2, ease: SMOOTH_EASE }}
-            className="mx-auto mt-2 flex max-w-5xl flex-col gap-1 rounded-2xl border border-white/15 bg-black/90 p-2 shadow-2xl backdrop-blur-2xl md:hidden"
+            className="mx-auto mt-2 flex max-w-5xl flex-col gap-1 rounded-2xl border border-[#E8E9E6] bg-white/98 p-2 shadow-md backdrop-blur-xl md:hidden"
           >
             {NAV_LINKS.map(({ to, label }) => {
               const active = pathname === to;
@@ -110,10 +110,10 @@ export const Navbar: React.FC = () => {
                   key={to}
                   to={to}
                   onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-medium tracking-wide transition ${
+                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
                     active
-                      ? 'bg-white text-[#020308]'
-                      : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                      ? 'bg-[#F7F7F5] text-[#202020]'
+                      : 'text-[#454545] hover:bg-[#F7F7F5] hover:text-[#202020]'
                   }`}
                 >
                   {label}

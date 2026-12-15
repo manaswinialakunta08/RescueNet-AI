@@ -25,7 +25,8 @@ import type {
 } from '../types/api';
 import { computeFeatureCentroid, findDistrictForCoordinates } from '../utils/geo';
 import { Navigation3DMap, type NavigationFocusTarget } from '../components/maps/Navigation3DMap';
-import { SMOOTH_EASE } from '../components/motion/spatialMotionPresets';
+import { SpatialCard } from '../components/motion/SpatialSurface';
+import { pageRevealVariants, SMOOTH_EASE } from '../components/motion/spatialMotionPresets';
 
 interface AutocompleteOption {
   id: string;
@@ -232,10 +233,10 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
             <span
               className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-md px-1.5 text-[11px] font-semibold transition-colors ${
                 isSelected
-                  ? 'bg-teal-500/20 text-teal-300 ring-1 ring-teal-400/40'
+                  ? 'bg-[#DCEFEB] text-[#347F76] ring-1 ring-[#347F76]/30'
                   : disabled
-                    ? 'bg-[#0F243D] text-slate-500'
-                    : 'bg-[#122B49] text-sky-300 ring-1 ring-sky-400/30'
+                    ? 'bg-[#F7F7F5] text-[#555555] ring-1 ring-[#E8E9E6]'
+                    : 'bg-[#F7F7F5] text-[#347F76] ring-1 ring-[#E8E9E6]'
               }`}
             >
               {isSelected ? <Check className="h-3 w-3" /> : stepNumber}
@@ -243,8 +244,8 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
           )}
           <label
             htmlFor={id}
-            className={`text-sm font-semibold tracking-wide transition-colors ${
-              disabled ? 'text-slate-400' : 'text-[#F4FAFF]'
+            className={`text-sm font-semibold tracking-normal transition-colors ${
+              disabled ? 'text-[#555555]' : 'text-[#202020]'
             }`}
           >
             {label}
@@ -253,8 +254,8 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
 
         {helperBadge && (
           <span
-            className={`text-xs font-medium ${
-              isSelected ? 'text-teal-300' : 'text-slate-400'
+            className={`text-xs font-semibold ${
+              isSelected ? 'text-[#347F76]' : 'text-[#555555]'
             }`}
           >
             {helperBadge}
@@ -289,10 +290,10 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
           }}
           className={`h-11 w-full rounded-xl border pl-3.5 pr-14 text-sm font-medium transition-colors duration-150 focus:outline-none sm:text-[15px] ${
             disabled
-              ? 'cursor-not-allowed border-[#162C46] bg-[#06101E] text-slate-500 placeholder-slate-500'
+              ? 'cursor-not-allowed border-[#E8E9E6] bg-[#F7F7F5] text-[#777777] placeholder-[#777777]'
               : isSelected
-                ? 'border-teal-400/55 bg-[#091D35] text-[#F4FAFF] placeholder-slate-400 hover:border-teal-400/80 focus:border-teal-300 focus:ring-2 focus:ring-teal-400/20'
-                : 'border-[#24466E] bg-[#071426] text-[#F4FAFF] placeholder-slate-400 hover:border-sky-400/55 focus:border-teal-400 focus:bg-[#09192F] focus:ring-2 focus:ring-teal-400/20'
+                ? 'border-[#347F76]/55 bg-[#DCEFEB]/35 text-[#202020] placeholder-[#686868] hover:border-[#347F76] focus:border-[#347F76] focus:ring-2 focus:ring-[#DCEFEB]'
+                : 'border-[#E8E9E6] bg-white text-[#202020] placeholder-[#686868] hover:border-[#555555] focus:border-[#347F76] focus:ring-2 focus:ring-[#DCEFEB]'
           }`}
         />
 
@@ -307,7 +308,7 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
                 setOpen(false);
                 setActiveIndex(-1);
               }}
-              className="rounded-lg p-1.5 text-slate-300 transition hover:bg-[#143052] hover:text-white"
+              className="rounded-lg p-1.5 text-[#555555] transition hover:bg-[#F7F7F5] hover:text-[#202020]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -325,7 +326,7 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
                 openDropdown();
               }
             }}
-            className="rounded-lg p-1.5 text-teal-300/85 transition hover:text-teal-200 disabled:text-slate-600"
+            className="rounded-lg p-1.5 text-[#555555] transition hover:text-[#347F76] disabled:text-[#777777]"
           >
             <ChevronDown
               className={`h-4 w-4 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
@@ -343,10 +344,10 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.14, ease: SMOOTH_EASE }}
-              className="absolute left-0 right-0 top-full z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[#24466E] bg-[#08172B] p-1.5 shadow-[0_16px_36px_rgba(2,6,23,0.8)]"
+              className="absolute left-0 right-0 top-full z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[#E8E9E6] bg-white p-1.5 shadow-[0_12px_28px_rgba(32,32,32,0.09)]"
             >
               {needsMoreChars ? (
-                <li className="px-3 py-2.5 text-xs font-medium text-slate-300 sm:text-sm">
+                <li className="px-3 py-2.5 text-xs font-medium text-[#555555] sm:text-sm">
                   {promptWhenShort || `Type at least ${minCharsToShow} letters to search.`}
                 </li>
               ) : filtered.length > 0 ? (
@@ -369,15 +370,15 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
                         }}
                         className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
                           isItemSelected
-                            ? 'bg-teal-500/15 text-teal-200'
+                            ? 'bg-[#DCEFEB] font-semibold text-[#347F76]'
                             : isHighlighted
-                              ? 'bg-[#122D4F] text-[#F4FAFF]'
-                              : 'text-[#F4FAFF] hover:bg-[#102744]'
+                              ? 'bg-[#F7F7F5] font-semibold text-[#202020]'
+                              : 'font-medium text-[#202020] hover:bg-[#F7F7F5]'
                         }`}
                       >
-                        <span className="truncate font-medium">{opt.label}</span>
+                        <span className="truncate font-semibold">{opt.label}</span>
                         {opt.meta && (
-                          <span className="shrink-0 text-xs font-medium text-teal-300/90">
+                          <span className="shrink-0 text-xs font-semibold text-[#347F76]">
                             {opt.meta}
                           </span>
                         )}
@@ -386,7 +387,7 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
                   );
                 })
               ) : (
-                <li className="px-3 py-2.5 text-xs font-medium text-slate-300 sm:text-sm">
+                <li className="px-3 py-2.5 text-xs font-medium text-[#555555] sm:text-sm">
                   {emptyMessage}
                 </li>
               )}
@@ -877,48 +878,55 @@ export const LocationSelectionPage: React.FC = () => {
         : 'Telangana State Overview';
 
   return (
-    <div
-      className="relative h-full w-full overflow-x-hidden overflow-y-auto bg-[#071426] text-[#F4FAFF]"
-      style={{
-        backgroundImage:
-          'radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.08), transparent 42%), radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.07), transparent 45%)',
-      }}
-    >
+    <div className="relative h-full w-full overflow-x-hidden overflow-y-auto bg-[#F7F7F5] text-[#202020]">
       <div className="mx-auto flex min-h-full max-w-6xl flex-col justify-center px-4 pb-20 pt-6 sm:px-6 sm:py-8 lg:px-8">
         {/* Top Header */}
-        <header className="mb-6 sm:mb-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/25 bg-[#0B1E36] px-3 py-1 text-xs font-medium text-teal-300">
-            <MapPin className="h-3.5 w-3.5 text-teal-400" />
+        <motion.header
+          initial="hidden"
+          animate="visible"
+          variants={pageRevealVariants}
+          className="mb-6 sm:mb-7"
+        >
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#E8E9E6] bg-white px-3 py-1 text-xs font-semibold text-[#347F76] shadow-sm">
+            <MapPin className="h-3.5 w-3.5 text-[#347F76]" />
             <span>Telangana Environmental &amp; Flood Monitoring</span>
           </div>
-          <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[#F4FAFF] sm:text-3xl">
+          <h1 className="mt-2.5 font-serif text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-[#202020] sm:text-3xl">
             Select Your Location
           </h1>
-          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+          <p className="mt-1.5 max-w-2xl text-sm font-medium leading-relaxed text-[#454545] sm:text-[15px]">
             Choose a district, mandal, and village or place to explore local environmental conditions and flood data.
           </p>
-        </header>
+        </motion.header>
 
         {/* Balanced Two-Column Workspace */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           {/* Left Panel: Structured Location Selection Form */}
+          <SpatialCard
+            revealMode="mount"
+            floatSeed={1}
+            floatAmplitude={3.2}
+            tiltDegrees={0}
+            wrapperClassName="relative z-20 h-full focus-within:z-50 lg:col-span-6"
+            className="h-full rounded-2xl border border-[#E8E9E6] bg-white p-5 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors duration-200 hover:border-[#347F76]/35 sm:p-6"
+          >
           <form
             onSubmit={handleSubmit}
             noValidate
-            className="flex flex-col justify-between rounded-2xl border border-[#1E3A5F] bg-[#0B1B32]/95 p-5 shadow-[0_14px_34px_rgba(2,6,23,0.45)] sm:p-6 lg:col-span-6"
+            className="flex h-full flex-col justify-between"
           >
             <div>
-              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#1A3554] pb-4">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#E8E9E6] pb-4">
                 <div>
-                  <h2 className="text-base font-semibold text-[#F4FAFF]">
+                  <h2 className="font-subheading font-sans text-base font-semibold text-[#202020]">
                     Administrative Selection
                   </h2>
-                  <p className="mt-0.5 text-xs text-slate-300">
+                  <p className="mt-0.5 text-xs font-medium text-[#555555]">
                     Select sequentially from district to local village or place.
                   </p>
                 </div>
                 {districtOptions.length > 0 && (
-                  <span className="rounded-lg border border-[#24466E] bg-[#071426] px-2.5 py-1 text-xs font-medium text-sky-300">
+                  <span className="rounded-lg border border-[#DCEFEB] bg-[#DCEFEB]/70 px-2.5 py-1 text-xs font-semibold text-[#347F76]">
                     {districtOptions.length} Districts
                   </span>
                 )}
@@ -927,9 +935,9 @@ export const LocationSelectionPage: React.FC = () => {
               {directoryLoading && !adminHierarchy && !directoryError && (
                 <div
                   role="status"
-                  className="mb-4 flex items-center gap-2.5 rounded-xl border border-sky-400/25 bg-[#081A30] px-3.5 py-2.5 text-xs font-medium text-sky-200"
+                  className="mb-4 flex items-center gap-2.5 rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] px-3.5 py-2.5 text-xs font-medium text-[#202020]"
                 >
-                  <Loader2 className={`h-4 w-4 shrink-0 text-teal-300 ${shouldReduceMotion ? '' : 'animate-spin'}`} />
+                  <Loader2 className={`h-4 w-4 shrink-0 text-[#347F76] ${shouldReduceMotion ? '' : 'animate-spin'}`} />
                   <span>Loading Telangana district and mandal directory...</span>
                 </div>
               )}
@@ -937,14 +945,14 @@ export const LocationSelectionPage: React.FC = () => {
               {(errorMsg || directoryError) && (
                 <div
                   role="alert"
-                  className="mb-4 flex flex-col gap-2.5 rounded-xl border border-amber-400/35 bg-amber-950/35 px-3.5 py-3 text-xs font-medium text-amber-200 sm:flex-row sm:items-center sm:justify-between"
+                  className="mb-4 flex flex-col gap-2.5 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-xs font-medium text-amber-900 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <p className="leading-relaxed">{directoryError || errorMsg}</p>
                   {directoryError && (
                     <button
                       type="button"
                       onClick={loadDirectories}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-300/40 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-400/20"
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
                     >
                       <RefreshCw className="h-3.5 w-3.5" />
                       Retry
@@ -1057,36 +1065,36 @@ export const LocationSelectionPage: React.FC = () => {
               </div>
 
               {/* Clear Selected Location Summary Strip */}
-              <div className="mt-5 rounded-xl border border-[#193352] bg-[#071426]/85 p-3">
-                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="mt-5 rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] p-3">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-[#555555]">
                   Selected Location Summary
                 </p>
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  <div className="rounded-lg border border-[#152B45] bg-[#0A192D] px-2.5 py-2">
-                    <span className="block text-[11px] text-slate-400">District</span>
+                  <div className="rounded-lg border border-[#E8E9E6] bg-white px-2.5 py-2">
+                    <span className="block text-[11px] font-semibold text-[#555555]">District</span>
                     <span
                       className={`mt-0.5 block truncate text-xs font-semibold ${
-                        activeDistrictEntry ? 'text-teal-300' : 'text-slate-500'
+                        activeDistrictEntry ? 'text-[#347F76]' : 'text-[#777777]'
                       }`}
                     >
                       {activeDistrictEntry?.name ?? 'Not selected'}
                     </span>
                   </div>
-                  <div className="rounded-lg border border-[#152B45] bg-[#0A192D] px-2.5 py-2">
-                    <span className="block text-[11px] text-slate-400">Mandal</span>
+                  <div className="rounded-lg border border-[#E8E9E6] bg-white px-2.5 py-2">
+                    <span className="block text-[11px] font-semibold text-[#555555]">Mandal</span>
                     <span
                       className={`mt-0.5 block truncate text-xs font-semibold ${
-                        activeMandalEntry ? 'text-teal-300' : 'text-slate-500'
+                        activeMandalEntry ? 'text-[#347F76]' : 'text-[#777777]'
                       }`}
                     >
                       {activeMandalEntry?.name ?? 'Not selected'}
                     </span>
                   </div>
-                  <div className="rounded-lg border border-[#152B45] bg-[#0A192D] px-2.5 py-2">
-                    <span className="block text-[11px] text-slate-400">Place / Village</span>
+                  <div className="rounded-lg border border-[#E8E9E6] bg-white px-2.5 py-2">
+                    <span className="block text-[11px] font-semibold text-[#555555]">Place / Village</span>
                     <span
                       className={`mt-0.5 block truncate text-xs font-semibold ${
-                        activeVillageOpt ? 'text-teal-300' : 'text-slate-500'
+                        activeVillageOpt ? 'text-[#347F76]' : 'text-[#777777]'
                       }`}
                     >
                       {activeVillageOpt?.label ?? 'Not selected'}
@@ -1097,8 +1105,8 @@ export const LocationSelectionPage: React.FC = () => {
             </div>
 
             {/* Action Bar */}
-            <div className="mt-5 flex flex-col gap-3 border-t border-[#1A3554] pt-4 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs text-slate-300">
+            <div className="mt-5 flex flex-col gap-3 border-t border-[#E8E9E6] pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs font-medium text-[#555555]">
                 {isAllValid
                   ? 'Location verified. Continue to open the environmental dashboard.'
                   : 'Complete all three fields to continue.'}
@@ -1106,35 +1114,44 @@ export const LocationSelectionPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={!isAllValid}
-                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-400 px-6 text-sm font-semibold text-[#04131F] shadow-sm transition duration-150 hover:bg-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-300/60 disabled:cursor-not-allowed disabled:bg-[#162D48] disabled:text-slate-400 disabled:shadow-none sm:w-auto"
+                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#347F76] px-6 text-sm font-semibold text-white shadow-sm transition duration-150 hover:bg-[#2B6B63] focus:outline-none focus:ring-2 focus:ring-[#DCEFEB] disabled:cursor-not-allowed disabled:bg-[#E8E9E6] disabled:text-[#777777] disabled:shadow-none sm:w-auto"
               >
                 Continue
                 <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </form>
+          </SpatialCard>
 
           {/* Right Panel: Balanced Geographical Map Preview */}
+          <SpatialCard
+            revealMode="mount"
+            floatSeed={4}
+            floatAmplitude={3.2}
+            tiltDegrees={1.2}
+            wrapperClassName="relative z-10 h-full lg:col-span-6"
+            className="h-full overflow-hidden rounded-2xl border border-[#E8E9E6] bg-white shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors duration-200 hover:border-[#347F76]/35"
+          >
           <section
             aria-label="Telangana geographical map preview"
-            className="flex flex-col overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#0B1B32]/95 shadow-[0_14px_34px_rgba(2,6,23,0.45)] lg:col-span-6"
+            className="flex h-full flex-col"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A3554] px-4 py-3 sm:px-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E8E9E6] px-4 py-3 sm:px-5">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-400/25 bg-[#081A30] text-teal-300">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E8E9E6] bg-[#F7F7F5] text-[#347F76]">
                   <Compass className="h-4 w-4" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#F4FAFF]">
+                  <h2 className="font-subheading font-sans text-sm font-semibold text-[#202020]">
                     Geographical Preview
                   </h2>
-                  <p className="text-xs text-slate-300">
+                  <p className="text-xs font-medium text-[#555555]">
                     Telangana Basin &amp; Administrative View
                   </p>
                 </div>
               </div>
 
-              <span className="rounded-lg border border-[#24466E] bg-[#071426] px-2.5 py-1 text-xs font-medium text-teal-300">
+              <span className="rounded-lg border border-[#DCEFEB] bg-[#DCEFEB]/70 px-2.5 py-1 text-xs font-semibold text-[#347F76]">
                 {loadedStationCount > 0
                   ? `${loadedStationCount} Stations`
                   : loadedDistrictCount > 0
@@ -1143,7 +1160,7 @@ export const LocationSelectionPage: React.FC = () => {
               </span>
             </div>
 
-            <div className="relative h-[280px] w-full flex-1 bg-[#061121] sm:h-[340px] lg:min-h-[390px]">
+            <div className="relative h-[280px] w-full flex-1 bg-[#F7F7F5] sm:h-[340px] lg:min-h-[390px]">
               <Navigation3DMap
                 contained
                 districts={staticData?.districts ?? null}
@@ -1154,18 +1171,19 @@ export const LocationSelectionPage: React.FC = () => {
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1A3554] bg-[#071426]/90 px-4 py-3 text-xs sm:px-5">
-              <div className="flex min-w-0 items-center gap-2 text-slate-200">
-                <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-400" />
-                <span className="truncate font-medium">{activeLocationLabel}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#E8E9E6] bg-[#F7F7F5] px-4 py-3 text-xs sm:px-5">
+              <div className="flex min-w-0 items-center gap-2 text-[#202020]">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-[#347F76]" />
+                <span className="truncate font-semibold">{activeLocationLabel}</span>
               </div>
-              <span className="shrink-0 font-medium tabular-nums text-teal-300">
+              <span className="shrink-0 font-semibold tabular-nums text-[#347F76]">
                 {mapSelectedCoords
                   ? `${mapSelectedCoords.lat.toFixed(4)}° N, ${mapSelectedCoords.lon.toFixed(4)}° E`
                   : 'Select a location to center'}
               </span>
             </div>
           </section>
+          </SpatialCard>
         </div>
       </div>
     </div>

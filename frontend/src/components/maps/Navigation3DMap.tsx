@@ -112,30 +112,30 @@ const GlowingLocationPin: React.FC<GlowingPinProps> = memo(({ x, y, z, phase, re
     <group position={[x, y, z + 0.03]}>
       <mesh>
         <ringGeometry args={[0.14, 0.18, 24]} />
-        <meshBasicMaterial color="#00D9FF" transparent opacity={0.78} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#347F76" transparent opacity={0.75} side={THREE.DoubleSide} />
       </mesh>
       <mesh>
         <ringGeometry args={[0.25, 0.28, 24]} />
-        <meshBasicMaterial color="#38bdf8" transparent opacity={0.38} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#277FA8" transparent opacity={0.38} side={THREE.DoubleSide} />
       </mesh>
       <mesh ref={pulseRingRef}>
         <ringGeometry args={[0.18, 0.24, 24]} />
-        <meshBasicMaterial color="#00D9FF" transparent opacity={0.55} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#347F76" transparent opacity={0.5} side={THREE.DoubleSide} />
       </mesh>
 
       <group ref={pinRef} position={[0, 0, 0.36]}>
         <Billboard follow>
           <mesh position={[0, -0.02, 0]} rotation={[0, 0, Math.PI]}>
             <coneGeometry args={[0.12, 0.24, 12]} />
-            <meshBasicMaterial color="#00D9FF" />
+            <meshBasicMaterial color="#347F76" />
           </mesh>
           <mesh position={[0, 0.09, 0]}>
             <sphereGeometry args={[0.12, 12, 12]} />
-            <meshBasicMaterial color="#38bdf8" />
+            <meshBasicMaterial color="#277FA8" />
           </mesh>
           <mesh position={[0, 0.09, 0.08]}>
             <circleGeometry args={[0.045, 12]} />
-            <meshBasicMaterial color="#F4FAFF" />
+            <meshBasicMaterial color="#FFFFFF" />
           </mesh>
         </Billboard>
       </group>
@@ -201,29 +201,29 @@ const CentralNavigationBeacon: React.FC<CentralArrowheadProps> = memo(
       <group ref={groupRef} position={[0, 0, 0.2]}>
         <mesh>
           <ringGeometry args={[0.24, 0.29, 36]} />
-          <meshBasicMaterial color="#00D9FF" transparent opacity={0.92} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#347F76" transparent opacity={0.85} side={THREE.DoubleSide} />
         </mesh>
         <mesh>
           <ringGeometry args={[0.42, 0.46, 36]} />
-          <meshBasicMaterial color="#38bdf8" transparent opacity={0.58} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#277FA8" transparent opacity={0.48} side={THREE.DoubleSide} />
         </mesh>
         <mesh>
           <ringGeometry args={[0.62, 0.65, 36]} />
-          <meshBasicMaterial color="#0ea5e9" transparent opacity={0.3} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#277FA8" transparent opacity={0.25} side={THREE.DoubleSide} />
         </mesh>
         <mesh ref={pulseRef}>
           <ringGeometry args={[0.3, 0.4, 36]} />
-          <meshBasicMaterial color="#00D9FF" transparent opacity={0.5} side={THREE.DoubleSide} />
+          <meshBasicMaterial color="#347F76" transparent opacity={0.45} side={THREE.DoubleSide} />
         </mesh>
 
         <Billboard follow>
           <mesh geometry={chevronGeo} position={[0, 0.52, 0]} scale={[1.05, 1.05, 1.05]}>
             <meshStandardMaterial
-              color="#00D9FF"
-              emissive="#00D9FF"
-              emissiveIntensity={1.6}
-              roughness={0.2}
-              metalness={0.3}
+              color="#347F76"
+              emissive="#347F76"
+              emissiveIntensity={0.35}
+              roughness={0.3}
+              metalness={0.15}
             />
           </mesh>
         </Billboard>
@@ -289,7 +289,7 @@ const WatershedSceneContent: React.FC<SceneContentProps> = memo(
       const t = clock.getElapsedTime();
 
       if (terrainMatRef.current && !reducedMotion) {
-        terrainMatRef.current.emissiveIntensity = 1.45 + Math.sin(t * 1.0) * 0.22;
+        terrainMatRef.current.emissiveIntensity = 0.04 + Math.sin(t * 1.0) * 0.02;
       }
 
       if (cloudsGroupRef.current && !reducedMotion) {
@@ -332,19 +332,19 @@ const WatershedSceneContent: React.FC<SceneContentProps> = memo(
 
     return (
       <>
-        <color attach="background" args={['#020308']} />
-        <fog attach="fog" args={['#030a18', 11.5, 24.5]} />
+        <color attach="background" args={['#F7F7F5']} />
+        <fog attach="fog" args={['#F7F7F5', 13, 27]} />
 
-        <ambientLight intensity={0.45} color="#0c4a6e" />
-        <directionalLight position={[-6, 8, 7]} intensity={1.1} color="#38bdf8" />
-        <directionalLight position={[7, -4, 4]} intensity={0.55} color="#6366f1" />
+        <ambientLight intensity={1.35} color="#ffffff" />
+        <directionalLight position={[-6, 8, 7]} intensity={0.9} color="#ffffff" />
+        <directionalLight position={[7, -4, 4]} intensity={0.4} color="#E8F2F7" />
 
         <mesh position={[0, 13.5, 1.5]} rotation={[Math.PI / 2, 0, 0]}>
           <planeGeometry args={[38, 9]} />
           <meshBasicMaterial
             map={horizonTexture}
             transparent
-            opacity={0.9}
+            opacity={0.75}
             depthWrite={false}
             side={THREE.DoubleSide}
           />
@@ -355,10 +355,10 @@ const WatershedSceneContent: React.FC<SceneContentProps> = memo(
             ref={terrainMatRef}
             map={textures.colorMap}
             emissiveMap={textures.emissiveMap}
-            emissive="#00D9FF"
-            emissiveIntensity={1.45}
-            roughness={0.86}
-            metalness={0.14}
+            emissive="#FFFFFF"
+            emissiveIntensity={0.04}
+            roughness={0.92}
+            metalness={0.02}
           />
         </mesh>
 
@@ -467,8 +467,8 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
       <div
         className={
           contained
-            ? 'relative h-full w-full overflow-hidden bg-[#061121]'
-            : 'fixed inset-0 z-0 overflow-hidden bg-[#020308]'
+            ? 'relative h-full w-full overflow-hidden bg-[#F7F7F5]'
+            : 'fixed inset-0 z-0 overflow-hidden bg-[#F7F7F5]'
         }
         onPointerDown={(e) => {
           dragRef.current = { active: true, lastX: e.clientX };
@@ -510,8 +510,8 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
           className="pointer-events-none absolute inset-0"
           style={{
             background: contained
-              ? 'radial-gradient(ellipse at 50% 35%, rgba(20,184,166,0.06) 0%, rgba(7,20,38,0.18) 65%, rgba(6,17,33,0.72) 100%)'
-              : 'radial-gradient(ellipse at 54% 4%, rgba(59,130,246,0.22) 0%, rgba(124,58,237,0.14) 28%, rgba(2,3,8,0.18) 58%, rgba(2,3,8,0.78) 100%)',
+              ? 'radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0) 48%, rgba(247,247,245,0.48) 100%)'
+              : 'radial-gradient(ellipse at 50% 45%, rgba(255,255,255,0) 50%, rgba(247,247,245,0.58) 100%)',
           }}
         />
 
@@ -522,36 +522,36 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
           title="Reset orientation"
           className={
             contained
-              ? 'pointer-events-auto absolute left-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-xl border border-[#24466E] bg-[#071426]/85 text-[#00D9FF] shadow-md backdrop-blur-md transition hover:border-teal-400/60 hover:bg-[#0B1B32]'
-              : 'pointer-events-auto fixed left-5 top-[82px] z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/65 text-[#00D9FF] shadow-[0_0_24px_rgba(59,130,246,0.25)] backdrop-blur-md transition hover:border-white/60 hover:bg-black/90 sm:left-7 sm:h-12 sm:w-12'
+              ? 'pointer-events-auto absolute left-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8E9E6] bg-white/95 text-[#347F76] shadow-sm backdrop-blur-md transition hover:border-[#347F76]/40 hover:bg-white'
+              : 'pointer-events-auto fixed left-5 top-[82px] z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#E8E9E6] bg-white/95 text-[#347F76] shadow-sm backdrop-blur-md transition hover:bg-white sm:left-7 sm:h-12 sm:w-12'
           }
         >
           <svg
             ref={compassSvgRef}
-            width="40"
-            height="40"
+            width="34"
+            height="34"
             viewBox="0 0 44 44"
             fill="none"
             aria-hidden="true"
             style={{ transform: 'rotate(8deg)' }}
           >
-            <circle cx="22" cy="22" r="18.5" stroke="rgba(0,217,255,0.38)" strokeWidth="1" />
-            <line x1="22" y1="2" x2="22" y2="5.5" stroke="#00D9FF" strokeWidth="1.2" />
-            <line x1="22" y1="38.5" x2="22" y2="42" stroke="rgba(0,217,255,0.45)" strokeWidth="1" />
-            <line x1="2" y1="22" x2="5.5" y2="22" stroke="rgba(0,217,255,0.45)" strokeWidth="1" />
-            <line x1="38.5" y1="22" x2="42" y2="22" stroke="rgba(0,217,255,0.45)" strokeWidth="1" />
-            <text x="22" y="12" textAnchor="middle" fill="#F4FAFF" fontSize="7" fontWeight="700">
+            <circle cx="22" cy="22" r="18.5" stroke="rgba(52,127,118,0.32)" strokeWidth="1.2" />
+            <line x1="22" y1="2" x2="22" y2="5.5" stroke="#347F76" strokeWidth="1.4" />
+            <line x1="22" y1="38.5" x2="22" y2="42" stroke="rgba(52,127,118,0.4)" strokeWidth="1" />
+            <line x1="2" y1="22" x2="5.5" y2="22" stroke="rgba(52,127,118,0.4)" strokeWidth="1" />
+            <line x1="38.5" y1="22" x2="42" y2="22" stroke="rgba(52,127,118,0.4)" strokeWidth="1" />
+            <text x="22" y="12" textAnchor="middle" fill="#202020" fontSize="7" fontWeight="700">
               N
             </text>
-            <path d="M22 14.5L27.5 30L22 26.8L16.5 30L22 14.5Z" fill="#00D9FF" />
+            <path d="M22 14.5L27.5 30L22 26.8L16.5 30L22 14.5Z" fill="#347F76" />
           </svg>
         </button>
 
         <div
           className={
             contained
-              ? 'pointer-events-auto absolute right-3 top-3 z-20 flex flex-col overflow-hidden rounded-xl border border-[#24466E] bg-[#071426]/85 shadow-md backdrop-blur-md'
-              : 'pointer-events-auto fixed right-5 top-[82px] z-20 flex flex-col overflow-hidden rounded-2xl border border-white/25 bg-black/65 shadow-[0_0_24px_rgba(59,130,246,0.2)] backdrop-blur-md sm:right-7'
+              ? 'pointer-events-auto absolute right-3 top-3 z-20 flex flex-col overflow-hidden rounded-xl border border-[#E8E9E6] bg-white/95 shadow-sm backdrop-blur-md'
+              : 'pointer-events-auto fixed right-5 top-[82px] z-20 flex flex-col overflow-hidden rounded-2xl border border-[#E8E9E6] bg-white/95 shadow-sm backdrop-blur-md sm:right-7'
           }
         >
           <button
@@ -559,7 +559,7 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
             onClick={() => handleZoom(0.16)}
             aria-label="Zoom in map"
             title="Zoom in"
-            className="flex h-10 w-10 items-center justify-center border-b border-white/15 text-white transition hover:bg-white/10 hover:text-[#00D9FF] sm:h-11 sm:w-11"
+            className="flex h-9 w-9 items-center justify-center border-b border-[#E8E9E6] text-[#454545] transition hover:bg-[#F7F7F5] hover:text-[#202020] sm:h-10 sm:w-10"
           >
             <Plus className="h-4 w-4" />
           </button>
@@ -568,7 +568,7 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
             onClick={() => handleZoom(-0.16)}
             aria-label="Zoom out map"
             title="Zoom out"
-            className="flex h-10 w-10 items-center justify-center border-b border-white/15 text-white transition hover:bg-white/10 hover:text-[#00D9FF] sm:h-11 sm:w-11"
+            className="flex h-9 w-9 items-center justify-center border-b border-[#E8E9E6] text-[#454545] transition hover:bg-[#F7F7F5] hover:text-[#202020] sm:h-10 sm:w-10"
           >
             <Minus className="h-4 w-4" />
           </button>
@@ -578,7 +578,7 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
             aria-label="Center map on current location"
             title="Current location"
             disabled={locating}
-            className="flex h-10 w-10 items-center justify-center text-[#00D9FF] transition hover:bg-white/10 disabled:opacity-50 sm:h-11 sm:w-11"
+            className="flex h-9 w-9 items-center justify-center text-[#347F76] transition hover:bg-[#DCEFEB]/50 disabled:opacity-50 sm:h-10 sm:w-10"
           >
             <LocateFixed className={`h-4 w-4 ${locating ? 'animate-pulse' : ''}`} />
           </button>

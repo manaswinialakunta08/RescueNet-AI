@@ -146,11 +146,11 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
 
       try {
         map.setSky({
-          'sky-color': '#091529',
+          'sky-color': '#E8F2F7',
           'sky-horizon-blend': 0.5,
-          'horizon-color': '#1e3a5f',
+          'horizon-color': '#F7F7F5',
           'horizon-fog-blend': 0.65,
-          'fog-color': '#091529',
+          'fog-color': '#F7F7F5',
           'fog-ground-blend': 0.4,
         });
       } catch {
@@ -172,9 +172,9 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
             source: 'aws-terrarium',
             layout: { visibility: baseMode === 'terrain' ? 'visible' : 'none' },
             paint: {
-              'hillshade-shadow-color': '#0f172a',
-              'hillshade-highlight-color': '#e2e8f0',
-              'hillshade-exaggeration': 0.55,
+              'hillshade-shadow-color': '#686868',
+              'hillshade-highlight-color': '#FFFFFF',
+              'hillshade-exaggeration': 0.38,
             },
           },
           beforeWaterOrSymbol
@@ -221,8 +221,8 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
             source: 'telangana-districts',
             layout: { visibility: showDistrictsLayer ? 'visible' : 'none' },
             paint: {
-              'fill-color': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], '#06b6d4', '#0f172a'],
-              'fill-opacity': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], 0.22, 0.04],
+              'fill-color': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], '#DCEFEB', '#F7F7F5'],
+              'fill-opacity': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], 0.45, 0.12],
             },
           },
           firstSymbolId
@@ -236,9 +236,9 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
             source: 'telangana-districts',
             layout: { visibility: showDistrictsLayer ? 'visible' : 'none' },
             paint: {
-              'line-color': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], '#22d3ee', '#38bdf8'],
-              'line-width': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], 3.0, 1.6],
-              'line-opacity': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], 1.0, 0.82],
+              'line-color': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], '#347F76', '#277FA8'],
+              'line-width': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], 2.8, 1.4],
+              'line-opacity': ['case', ['==', ['get', 'district'], selectedDistrict ?? ''], 1.0, 0.72],
             },
           },
           firstSymbolId
@@ -261,8 +261,8 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
             'symbol-avoid-edges': true,
           },
           paint: {
-            'text-color': '#f8fafc',
-            'text-halo-color': '#050811',
+            'text-color': '#202020',
+            'text-halo-color': '#FFFFFF',
             'text-halo-width': 2.0,
           },
         });
@@ -281,8 +281,8 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
             source: 'ndem-flood',
             layout: { visibility: showInundationLayer ? 'visible' : 'none' },
             paint: {
-              'fill-color': '#14b8a6',
-              'fill-opacity': 0.55,
+              'fill-color': '#277FA8',
+              'fill-opacity': 0.35,
             },
           },
           firstSymbolId
@@ -294,7 +294,7 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
             source: 'ndem-flood',
             layout: { visibility: showInundationLayer ? 'visible' : 'none' },
             paint: {
-              'line-color': '#5eead4',
+              'line-color': '#347F76',
               'line-width': 1,
             },
           },
@@ -315,7 +315,7 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
           layout: { visibility: showStationsLayer ? 'visible' : 'none' },
           paint: {
             'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 4, 11, 7],
-            'circle-color': ['match', ['get', 'kind'], 'river', '#14b8a6', '#38bdf8'],
+            'circle-color': ['match', ['get', 'kind'], 'river', '#347F76', '#277FA8'],
             'circle-stroke-color': '#ffffff',
             'circle-stroke-width': 1.5,
           },
@@ -334,9 +334,9 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
             'text-padding': 4,
           },
           paint: {
-            'text-color': '#e0f2fe',
-            'text-halo-color': '#050811',
-            'text-halo-width': 1.5,
+            'text-color': '#202020',
+            'text-halo-color': '#FFFFFF',
+            'text-halo-width': 1.6,
           },
         });
       }
@@ -351,7 +351,7 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
           const props = hits[0].properties ?? {};
           new Popup({ closeButton: true, offset: 12 })
             .setLngLat(e.lngLat)
-            .setHTML(`<div class="text-xs"><strong class="text-white">${props.name}</strong><div class="text-cyan-200 mt-0.5">${props.subtitle}</div></div>`)
+            .setHTML(`<div class="text-xs font-medium"><strong class="font-semibold text-[#202020]">${props.name}</strong><div class="text-[#277FA8] mt-0.5">${props.subtitle}</div></div>`)
             .addTo(map);
         }
       }
@@ -477,9 +477,9 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
     if (!markerRef.current) {
       const el = document.createElement('div');
       el.innerHTML = `<div style="position:relative;width:34px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;">
-        <span style="position:absolute;width:36px;height:36px;border-radius:9999px;background:rgba(34,211,238,0.32);top:0;"></span>
-        <svg width="30" height="38" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 6px 14px rgba(0,0,0,0.65));">
-          <path d="M14 1C6.82 1 1 6.82 1 14C1 23.75 14 35 14 35C14 35 27 23.75 27 14C27 6.82 21.18 1 14 1Z" fill="#06B6D4" stroke="#FFFFFF" stroke-width="2.2"/>
+        <span style="position:absolute;width:36px;height:36px;border-radius:9999px;background:rgba(52,127,118,0.22);top:0;"></span>
+        <svg width="30" height="38" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 4px 10px rgba(37,37,37,0.25));">
+          <path d="M14 1C6.82 1 1 6.82 1 14C1 23.75 14 35 14 35C14 35 27 23.75 27 14C27 6.82 21.18 1 14 1Z" fill="#347F76" stroke="#FFFFFF" stroke-width="2.2"/>
           <circle cx="14" cy="14" r="4.8" fill="#FFFFFF"/>
         </svg>
       </div>`;
@@ -505,7 +505,7 @@ export const Earth3DMap: React.FC<Earth3DMapProps> = ({
 
   if (!webglOk) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[#040915] p-6 text-center text-sm text-slate-300">
+      <div className="flex h-full w-full items-center justify-center bg-[#F7F7F5] p-6 text-center text-sm font-medium text-[#454545]">
         3D Earth map requires WebGL support in your browser.
       </div>
     );

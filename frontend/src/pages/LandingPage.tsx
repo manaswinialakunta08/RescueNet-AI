@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { HomeTelangana3D } from '../components/landing/HomeTelangana3D';
 import { FloatingAtmosphere } from '../components/motion/FloatingAtmosphere';
-import { SpatialCard } from '../components/motion/SpatialSurface';
+import { SpatialCard, SpatialFloat } from '../components/motion/SpatialSurface';
 import {
   getButtonLiftProps,
   getDirectionalFallVariants,
@@ -188,7 +188,7 @@ const PLATFORM_AREAS = [
   },
 ];
 
-const REPLAY_VIEWPORT = { once: false, amount: 0.14 } as const;
+const REPLAY_VIEWPORT = { once: true, amount: 0.06 } as const;
 
 const FOOTER_LINKS = [
   { label: 'Home', to: '/' },
@@ -224,7 +224,7 @@ export const LandingPage: React.FC = () => {
     setScrollVal(latest);
   });
 
-  const veilOpacity = useTransform(scrollYProgress, [0, 0.16, 0.85, 1], [0.06, 0.64, 0.68, 0.48]);
+  const veilOpacity = useTransform(scrollYProgress, [0, 0.22, 0.85, 1], [0, 0.56, 0.66, 0.45]);
 
   useEffect(() => {
     void loadVerifiedStaticData().then(setData).catch(() => {});
@@ -253,13 +253,13 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="relative overflow-x-clip bg-[#020308] text-[#F4FAFF]">
-      {/* Persistent Dark Background, Blue-Violet Eclipse Lighting & 3D Telangana Map */}
+    <div className="relative overflow-x-clip bg-white text-[#202020]">
+      {/* Persistent Minimal White Background & 3D Telangana Map */}
       <div className="fixed inset-0 top-0 z-0">
         <FloatingAtmosphere variant="full" showEclipseRing />
 
         {!data ? (
-          <div className="flex h-full w-full items-center justify-center bg-transparent text-sm font-medium tracking-wide text-slate-200">
+          <div className="flex h-full w-full items-center justify-center bg-transparent text-sm font-medium tracking-wide text-[#555555]">
             Loading 3D Telangana Map...
           </div>
         ) : data.districts.features.length > 0 ? (
@@ -273,47 +273,64 @@ export const LandingPage: React.FC = () => {
           />
         ) : (
           <div className="pointer-events-none flex h-full w-full items-end justify-end p-6 sm:p-10">
-            <div className="pointer-events-auto max-w-xs rounded-2xl border border-[#00D9FF]/30 bg-[#071426]/90 px-4 py-3 text-xs font-medium text-slate-200 shadow-2xl backdrop-blur-xl">
-              <p className="font-semibold text-[#00D9FF]">3D Telangana Map Boundaries Unavailable</p>
-              <p className="mt-1 leading-relaxed text-slate-200">
-                Third-party boundary geometry is excluded from this clone. Supply local files per{' '}
-                <span className="text-[#F4FAFF]">DATA_SOURCES.md</span> to enable the 3D map.
-              </p>
-            </div>
+            <SpatialFloat seed={0} amplitude={3.5}>
+              <div className="pointer-events-auto max-w-xs rounded-2xl border border-[#E8E9E6] bg-white/96 px-4 py-3 text-xs font-medium text-[#454545] shadow-sm backdrop-blur-md">
+                <p className="font-semibold text-[#202020]">3D Telangana Map Boundaries Unavailable</p>
+                <p className="mt-1 font-medium leading-relaxed text-[#454545]">
+                  Third-party boundary geometry is excluded from this clone. Supply local files per{' '}
+                  <span className="font-semibold text-[#202020]">DATA_SOURCES.md</span> to enable the 3D map.
+                </p>
+              </div>
+            </SpatialFloat>
           </div>
         )}
 
         <motion.div
           style={{ opacity: veilOpacity }}
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#020308]/55 via-[#020308]/92 to-[#020308]"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/25 via-[#F7F7F5]/90 to-[#F7F7F5]"
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#020308]/90 via-[#020308]/50 to-transparent" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 hidden md:block"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.96) 30%, rgba(255,255,255,0.62) 42%, rgba(255,255,255,0) 56%)',
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 md:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.68) 42%, rgba(255,255,255,0.08) 74%, rgba(255,255,255,0) 100%)',
+          }}
+        />
       </div>
 
       {/* Scrollable Homepage Content Layer */}
       <div className="pointer-events-none relative z-10">
         {/* 1. HERO SECTION */}
-        <section className="mx-auto flex min-h-[calc(100vh-84px)] max-w-6xl flex-col justify-between px-6 pb-10 pt-10 sm:px-8 lg:pt-14">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={REPLAY_VIEWPORT}
-            variants={scrollStaggerVariants}
-            className="max-w-2xl"
-          >
+        <section className="mx-auto flex min-h-[calc(100vh-84px)] max-w-7xl flex-col justify-between px-5 pb-10 pt-10 sm:px-8 lg:px-10 lg:pt-14">
+          <SpatialFloat seed={1} amplitude={3}>
+            <motion.div
+              initial="hidden"
+              animate="visible"
+              variants={scrollStaggerVariants}
+              className="max-w-[33rem]"
+            >
             <motion.h1
               variants={pageRevealVariants}
-              className="text-3xl font-bold tracking-wide text-[#F4FAFF] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.14]"
+              className="font-serif text-3xl font-bold leading-[1.12] tracking-[-0.03em] text-[#202020] sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]"
             >
-              Understanding Floods.{' '}
-              <span className="text-[#00D9FF] drop-shadow-[0_0_24px_rgba(0,217,255,0.45)]">
+              Understanding Floods.
+              <span className="mt-1.5 block text-[#347F76]">
                 Protecting Lives.
               </span>
             </motion.h1>
 
             <motion.p
               variants={pageRevealVariants}
-              className="mt-5 max-w-xl text-base font-medium leading-relaxed text-[#F4FAFF] drop-shadow-[0_2px_16px_rgba(0,0,0,0.98)] sm:text-lg"
+              className="mt-5 max-w-[31rem] text-base font-medium leading-[1.68] text-[#454545] sm:text-[17px]"
             >
               RescueNet-AI is an intelligent flood-risk assessment platform designed to help people
               explore flood-related environmental information across Telangana. By bringing together
@@ -328,10 +345,10 @@ export const LandingPage: React.FC = () => {
               <motion.div {...buttonLift}>
                 <Link
                   to="/map"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white px-6 py-3 text-sm font-bold tracking-wide text-[#020308] shadow-[0_0_32px_rgba(255,255,255,0.28)] transition hover:bg-[#F4FAFF] hover:shadow-[0_0_40px_rgba(0,217,255,0.45)]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#347F76] bg-[#347F76] px-6 py-3 text-sm font-semibold tracking-normal text-white shadow-sm transition hover:border-[#2B6B63] hover:bg-[#2B6B63]"
                 >
                   Explore Flood Risk
-                  <ArrowRight className="h-4 w-4 text-[#020308]" />
+                  <ArrowRight className="h-4 w-4 text-white" />
                 </Link>
               </motion.div>
 
@@ -339,32 +356,34 @@ export const LandingPage: React.FC = () => {
                 type="button"
                 onClick={scrollToHowToUse}
                 {...buttonLift}
-                className="inline-flex items-center gap-2 rounded-full border border-[#00D9FF]/45 bg-[#071426]/85 px-6 py-3 text-sm font-semibold tracking-wide text-[#F4FAFF] backdrop-blur-md transition hover:border-[#00D9FF] hover:bg-[#071426]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E8E9E6] bg-white px-6 py-3 text-sm font-semibold tracking-normal text-[#202020] shadow-sm transition hover:border-[#347F76]/40 hover:bg-[#F7F7F5]"
               >
                 Learn How It Works
               </motion.button>
             </motion.div>
           </motion.div>
+          </SpatialFloat>
 
-          <motion.div
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={REPLAY_VIEWPORT}
-            transition={{ delay: 0.55, duration: 0.6 }}
-            className="flex flex-col items-center gap-2 pt-6"
-          >
-            <span className="text-xs font-semibold uppercase tracking-[0.24em] text-slate-200 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)]">
+          <SpatialFloat seed={2} amplitude={3}>
+            <motion.div
+              initial={{ opacity: 0, y: shouldReduceMotion ? 0 : -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.45, duration: 0.6 }}
+              className="flex flex-col items-center gap-2 pt-6"
+            >
+            <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#555555]">
               Telangana Flood Risk Intelligence
             </span>
             <button
               type="button"
               onClick={scrollToHowToUse}
               aria-label="Scroll to How to Use RescueNet-AI"
-              className="pointer-events-auto inline-flex flex-col items-center gap-1 rounded-full border border-white/20 bg-[#071426]/75 p-2 text-[#00D9FF] transition hover:border-[#00D9FF]/70 hover:text-[#F4FAFF]"
+              className="pointer-events-auto inline-flex flex-col items-center gap-1 rounded-full border border-[#E8E9E6] bg-white p-2 text-[#347F76] shadow-sm transition hover:border-[#347F76]/40 hover:bg-[#DCEFEB]/50"
             >
               <ChevronDown className="h-4 w-4" />
             </button>
           </motion.div>
+          </SpatialFloat>
         </section>
 
         {/* 2. ABOUT RESCUENET-AI */}
@@ -376,12 +395,12 @@ export const LandingPage: React.FC = () => {
             variants={cardFallVariants}
             className="mb-10 text-center"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#00D9FF]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#347F76]">
               Platform Overview
             </p>
             <h2
               id="heading-about"
-              className="mt-2.5 text-2xl font-bold tracking-wide text-[#F4FAFF] drop-shadow-[0_2px_18px_rgba(0,0,0,0.92)] sm:text-3xl lg:text-4xl"
+              className="mt-2.5 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-[#202020] sm:text-3xl lg:text-4xl"
             >
               About RescueNet-AI
             </h2>
@@ -392,27 +411,29 @@ export const LandingPage: React.FC = () => {
               <SpatialCard
                 key={title}
                 revealMode="none"
+                floatSeed={idx + 1}
+                floatAmplitude={4.5}
                 initial="hidden"
                 whileInView="visible"
                 viewport={REPLAY_VIEWPORT}
                 variants={getDirectionalFallVariants('center', shouldReduceMotion, (idx % 2) * 0.11)}
                 tiltDegrees={1.8}
-                className="h-full rounded-2xl border border-white/20 bg-[#071426]/90 p-7 shadow-[0_22px_54px_rgba(0,0,0,0.84),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl transition-colors hover:border-[#00D9FF]/45 sm:p-8"
+                className="h-full rounded-2xl border border-[#E8E9E6] bg-white p-7 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#347F76]/35 sm:p-8"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00D9FF]/35 bg-[#020816] text-[#00D9FF]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] text-[#347F76]">
                     <Icon className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#00D9FF]">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#347F76]">
                       {eyebrow}
                     </p>
-                    <h3 className="mt-0.5 text-lg font-bold tracking-wide text-[#F4FAFF] sm:text-xl">
+                    <h3 className="mt-0.5 text-lg font-semibold tracking-tight text-[#202020] sm:text-xl">
                       {title}
                     </h3>
                   </div>
                 </div>
-                <p className="mt-4 text-sm font-medium leading-relaxed text-slate-100 sm:text-base">
+                <p className="mt-4 text-sm font-medium leading-relaxed text-[#454545] sm:text-base">
                   {description}
                 </p>
               </SpatialCard>
@@ -429,12 +450,12 @@ export const LandingPage: React.FC = () => {
             variants={cardFallVariants}
             className="mb-10 text-center"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#00D9FF]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#347F76]">
               Core Capabilities
             </p>
             <h2
               id="heading-why"
-              className="mt-2.5 text-2xl font-bold tracking-wide text-[#F4FAFF] drop-shadow-[0_2px_18px_rgba(0,0,0,0.92)] sm:text-3xl lg:text-4xl"
+              className="mt-2.5 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-[#202020] sm:text-3xl lg:text-4xl"
             >
               Why RescueNet-AI?
             </h2>
@@ -445,20 +466,22 @@ export const LandingPage: React.FC = () => {
               <SpatialCard
                 key={title}
                 revealMode="none"
+                floatSeed={idx + 5}
+                floatAmplitude={4.5}
                 initial="hidden"
                 whileInView="visible"
                 viewport={REPLAY_VIEWPORT}
                 variants={getDirectionalFallVariants('center', shouldReduceMotion, idx * 0.11)}
                 tiltDegrees={2}
-                className="h-full rounded-2xl border border-white/20 bg-[#071426]/90 p-7 shadow-[0_20px_50px_rgba(0,0,0,0.84),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl transition-colors hover:border-[#00D9FF]/50 hover:shadow-[0_24px_56px_rgba(0,217,255,0.16)]"
+                className="h-full rounded-2xl border border-[#E8E9E6] bg-white p-7 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#347F76]/35"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#00D9FF]/35 bg-[#020816] text-[#00D9FF]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] text-[#347F76]">
                   <Icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-5 text-lg font-bold tracking-wide text-[#F4FAFF] sm:text-xl">
+                <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#202020] sm:text-xl">
                   {title}
                 </h3>
-                <p className="mt-3 text-sm font-medium leading-relaxed text-slate-100">
+                <p className="mt-3 text-sm font-medium leading-relaxed text-[#454545]">
                   {description}
                 </p>
               </SpatialCard>
@@ -479,12 +502,12 @@ export const LandingPage: React.FC = () => {
             variants={cardFallVariants}
             className="mb-12 text-center"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#00D9FF]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#347F76]">
               Step-by-Step Workflow
             </p>
             <h2
               id="heading-how-to-use"
-              className="mt-2.5 text-2xl font-bold tracking-wide text-[#F4FAFF] drop-shadow-[0_2px_18px_rgba(0,0,0,0.92)] sm:text-3xl lg:text-4xl"
+              className="mt-2.5 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-[#202020] sm:text-3xl lg:text-4xl"
             >
               How to Use RescueNet-AI
             </h2>
@@ -495,32 +518,34 @@ export const LandingPage: React.FC = () => {
               <SpatialCard
                 key={step}
                 revealMode="none"
+                floatSeed={idx + 9}
+                floatAmplitude={4.5}
                 variants={getDirectionalFallVariants(direction, shouldReduceMotion, idx * 0.13)}
                 initial="hidden"
                 whileInView="visible"
                 viewport={REPLAY_VIEWPORT}
                 data-step-direction={direction}
                 tiltDegrees={2}
-                className="flex h-full flex-col justify-between rounded-2xl border border-white/25 bg-[#071426]/92 p-6 shadow-[0_24px_58px_rgba(0,0,0,0.86),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl transition-colors hover:border-[#00D9FF]/55 hover:shadow-[0_24px_60px_rgba(0,217,255,0.18)]"
+                className="flex h-full flex-col justify-between rounded-2xl border border-[#E8E9E6] bg-white p-6 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#347F76]/35"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex items-center rounded-full border border-[#00D9FF]/45 bg-[#020816] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#00D9FF]">
+                    <span className="inline-flex items-center rounded-full border border-[#DCEFEB] bg-[#DCEFEB] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#347F76]">
                       {step}
                     </span>
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-[#020816] text-[#00D9FF]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] text-[#347F76]">
                       <Icon className="h-5 w-5" />
                     </div>
                   </div>
-                  <h3 className="mt-5 text-lg font-bold tracking-wide text-[#F4FAFF] sm:text-xl">
+                  <h3 className="mt-5 text-lg font-semibold tracking-tight text-[#202020] sm:text-xl">
                     {title}
                   </h3>
-                  <p className="mt-3 text-sm font-medium leading-relaxed text-slate-100">
+                  <p className="mt-3 text-sm font-medium leading-relaxed text-[#454545]">
                     {description}
                   </p>
                 </div>
 
-                <div className="mt-6 h-px w-full bg-gradient-to-r from-[#00D9FF]/50 via-white/15 to-transparent" />
+                <div className="mt-6 h-px w-full bg-[#E8E9E6]" />
               </SpatialCard>
             ))}
           </div>
@@ -538,12 +563,12 @@ export const LandingPage: React.FC = () => {
             variants={cardFallVariants}
             className="mb-10 text-center"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#00D9FF]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#347F76]">
               Monitoring &amp; Analysis
             </p>
             <h2
               id="heading-explore"
-              className="mt-2.5 text-2xl font-bold tracking-wide text-[#F4FAFF] drop-shadow-[0_2px_18px_rgba(0,0,0,0.92)] sm:text-3xl lg:text-4xl"
+              className="mt-2.5 font-sans text-2xl font-bold leading-[1.15] tracking-tight text-[#202020] sm:text-3xl lg:text-4xl"
             >
               Explore the Platform
             </h2>
@@ -554,40 +579,42 @@ export const LandingPage: React.FC = () => {
               <SpatialCard
                 key={title}
                 revealMode="none"
+                floatSeed={idx + 13}
+                floatAmplitude={4}
                 initial="hidden"
                 whileInView="visible"
                 viewport={REPLAY_VIEWPORT}
                 variants={getDirectionalFallVariants('center', shouldReduceMotion, (idx % 2) * 0.12)}
                 tiltDegrees={1.8}
-                className="flex h-full flex-col rounded-2xl border border-white/20 bg-[#071426]/90 p-7 shadow-[0_22px_54px_rgba(0,0,0,0.84),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl transition-colors hover:border-[#00D9FF]/55 hover:shadow-[0_24px_60px_rgba(0,217,255,0.16)] sm:p-8"
+                className="flex h-full flex-col rounded-2xl border border-[#E8E9E6] bg-white p-7 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#347F76]/35 sm:p-8"
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00D9FF]/35 bg-[#020816] text-[#00D9FF]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] text-[#347F76]">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h3 className="text-lg font-bold tracking-wide text-[#F4FAFF] sm:text-xl">
+                  <h3 className="text-lg font-semibold tracking-tight text-[#202020] sm:text-xl">
                     {title}
                   </h3>
                 </div>
 
-                <p className="mt-4 text-sm font-medium leading-relaxed text-slate-100">
+                <p className="mt-4 text-sm font-medium leading-relaxed text-[#454545]">
                   {intro}
                 </p>
 
-                <div className="my-5 h-px w-full bg-gradient-to-r from-[#00D9FF]/35 via-white/15 to-transparent" />
+                <div className="my-5 h-px w-full bg-[#E8E9E6]" />
 
                 <div className="space-y-5">
                   <div>
-                    <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#00D9FF]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#00D9FF]" aria-hidden="true" />
+                    <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#347F76]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#347F76]" aria-hidden="true" />
                       What You&apos;ll See
                     </h4>
                     <ul className="mt-2.5 space-y-2">
                       {whatYouSee.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-slate-100">
+                        <li key={item} className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#202020]">
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00D9FF]/80"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#347F76]"
                           />
                           <span>{item}</span>
                         </li>
@@ -595,15 +622,15 @@ export const LandingPage: React.FC = () => {
                     </ul>
                   </div>
 
-                  <div className="border-t border-white/10 pt-4">
-                    <h4 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#00D9FF]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#F4FAFF]" aria-hidden="true" />
+                  <div className="border-t border-[#E8E9E6] pt-4">
+                    <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#277FA8]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#277FA8]" aria-hidden="true" />
                       How to Understand It
                     </h4>
                     <ol className="mt-2.5 space-y-2">
                       {howToUnderstand.map((step, sIdx) => (
-                        <li key={step} className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-slate-200">
-                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#00D9FF]/35 bg-[#020816] text-[10px] font-bold text-[#00D9FF]">
+                        <li key={step} className="flex items-start gap-2.5 text-sm font-medium leading-relaxed text-[#454545]">
+                          <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-[#E8E9E6] bg-[#F7F7F5] text-[10px] font-semibold text-[#347F76]">
                             {sIdx + 1}
                           </span>
                           <span>{step}</span>
@@ -626,7 +653,7 @@ export const LandingPage: React.FC = () => {
             <motion.div {...buttonLift}>
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white px-6 py-3 text-sm font-bold tracking-wide text-[#020308] shadow-[0_0_24px_rgba(255,255,255,0.25)] transition hover:bg-[#F4FAFF]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#347F76] bg-[#347F76] px-6 py-3 text-sm font-semibold tracking-normal text-white shadow-sm transition hover:border-[#2B6B63] hover:bg-[#2B6B63]"
               >
                 <LayoutDashboard className="h-4 w-4" />
                 Open Dashboard
@@ -635,62 +662,48 @@ export const LandingPage: React.FC = () => {
             <motion.div {...buttonLift}>
               <Link
                 to="/assistant"
-                className="inline-flex items-center gap-2 rounded-full border border-[#00D9FF]/50 bg-[#071426]/90 px-6 py-3 text-sm font-semibold tracking-wide text-[#F4FAFF] backdrop-blur-md transition hover:border-[#00D9FF] hover:text-[#00D9FF]"
+                className="inline-flex items-center gap-2 rounded-full border border-[#E8E9E6] bg-white px-6 py-3 text-sm font-semibold tracking-normal text-[#202020] shadow-sm transition hover:border-[#347F76]/40 hover:bg-[#F7F7F5]"
               >
-                <Bot className="h-4 w-4 text-[#00D9FF]" />
+                <Bot className="h-4 w-4 text-[#347F76]" />
                 Open AI Assistant
               </Link>
             </motion.div>
           </motion.div>
         </section>
 
-        {/* 6. FULL-WIDTH PROFESSIONAL FOOTER */}
-        <footer className="pointer-events-auto relative mt-12 w-full overflow-hidden border-t border-[#00D9FF]/30 bg-[#071426] text-slate-200 shadow-[0_-24px_80px_rgba(0,217,255,0.08)]">
-          {/* Subtle top cyan edge light and ambient corner glows */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#00D9FF]/80 to-transparent"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#00D9FF]/[0.08] blur-3xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-blue-500/[0.1] blur-3xl"
-          />
-
+        {/* 6. FULL-WIDTH MINIMAL PROFESSIONAL FOOTER */}
+        <footer className="pointer-events-auto relative mt-12 w-full overflow-hidden border-t border-[#E8E9E6] bg-[#F7F7F5] text-[#454545]">
           <div className="relative mx-auto max-w-7xl px-6 pb-10 pt-16 sm:px-10 lg:px-12 lg:pt-20">
             <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
               {/* Column 1 - Brand */}
               <div className="space-y-4">
-                <div className="flex items-center gap-2.5 text-xl font-bold tracking-wider text-[#F4FAFF]">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#00D9FF]/40 bg-[#020816] text-[#00D9FF] shadow-[0_0_18px_rgba(0,217,255,0.2)]">
+                <div className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-[#202020]">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E8E9E6] bg-white text-[#347F76]">
                     <Compass className="h-5 w-5" />
                   </div>
                   <span>
-                    RescueNet<span className="text-[#00D9FF]">-AI</span>
+                    RescueNet<span className="text-[#347F76]">-AI</span>
                   </span>
                 </div>
-                <div className="h-px w-14 bg-gradient-to-r from-[#00D9FF]/70 to-transparent" />
-                <p className="text-sm font-medium leading-relaxed text-slate-200">
+                <div className="h-px w-14 bg-[#E8E9E6]" />
+                <p className="text-sm font-medium leading-relaxed text-[#454545]">
                   Understanding flood conditions across Telangana through location-based flood-risk
                   assessment and environmental information.
                 </p>
               </div>
 
               {/* Column 2 - Quick Navigation */}
-              <div className="lg:border-l lg:border-white/10 lg:pl-8">
-                <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-[#F4FAFF]">
+              <div className="lg:border-l lg:border-[#E8E9E6] lg:pl-8">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#202020]">
                   Quick Navigation
                 </h3>
-                <div className="mt-3 h-px w-12 bg-gradient-to-r from-[#00D9FF]/70 to-transparent" />
+                <div className="mt-3 h-px w-12 bg-[#E8E9E6]" />
                 <nav aria-label="Footer navigation" className="mt-5 flex flex-col space-y-3">
                   {FOOTER_LINKS.map(({ label, to }) => (
                     <Link
                       key={to}
                       to={to}
-                      className="w-fit text-sm font-medium text-slate-200 transition-all duration-200 hover:translate-x-1 hover:text-[#00D9FF]"
+                      className="w-fit text-sm font-semibold text-[#454545] transition-all duration-200 hover:translate-x-1 hover:text-[#347F76]"
                     >
                       {label}
                     </Link>
@@ -699,17 +712,17 @@ export const LandingPage: React.FC = () => {
               </div>
 
               {/* Column 3 - Explore the Platform */}
-              <div className="lg:border-l lg:border-white/10 lg:pl-8">
-                <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-[#F4FAFF]">
+              <div className="lg:border-l lg:border-[#E8E9E6] lg:pl-8">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#202020]">
                   Explore the Platform
                 </h3>
-                <div className="mt-3 h-px w-12 bg-gradient-to-r from-[#00D9FF]/70 to-transparent" />
+                <div className="mt-3 h-px w-12 bg-[#E8E9E6]" />
                 <ul className="mt-5 flex flex-col space-y-3">
                   {FOOTER_PLATFORM_LINKS.map(({ label, to }) => (
                     <li key={label}>
                       <Link
                         to={to}
-                        className="inline-block text-sm font-medium text-slate-200 transition-all duration-200 hover:translate-x-1 hover:text-[#00D9FF]"
+                        className="inline-block text-sm font-semibold text-[#454545] transition-all duration-200 hover:translate-x-1 hover:text-[#347F76]"
                       >
                         {label}
                       </Link>
@@ -719,18 +732,18 @@ export const LandingPage: React.FC = () => {
               </div>
 
               {/* Column 4 - About the Application */}
-              <div className="lg:border-l lg:border-white/10 lg:pl-8">
-                <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-[#F4FAFF]">
+              <div className="lg:border-l lg:border-[#E8E9E6] lg:pl-8">
+                <h3 className="text-sm font-semibold uppercase tracking-[0.16em] text-[#202020]">
                   About the Application
                 </h3>
-                <div className="mt-3 h-px w-12 bg-gradient-to-r from-[#00D9FF]/70 to-transparent" />
+                <div className="mt-3 h-px w-12 bg-[#E8E9E6]" />
                 <ul className="mt-5 flex flex-col space-y-3">
                   {FOOTER_ABOUT_LINKS.map(({ label, sectionId }) => (
                     <li key={label}>
                       <button
                         type="button"
                         onClick={() => scrollToSection(sectionId)}
-                        className="text-left text-sm font-medium text-slate-200 transition-all duration-200 hover:translate-x-1 hover:text-[#00D9FF]"
+                        className="text-left text-sm font-semibold text-[#454545] transition-all duration-200 hover:translate-x-1 hover:text-[#347F76]"
                       >
                         {label}
                       </button>
@@ -741,9 +754,9 @@ export const LandingPage: React.FC = () => {
             </div>
 
             {/* Bottom Footer Strip */}
-            <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-7 text-xs font-medium text-slate-200 sm:flex-row sm:items-center">
-              <p className="text-[#F4FAFF]">© 2026 RescueNet-AI.</p>
-              <p className="text-slate-200">
+            <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-[#E8E9E6] pt-7 text-xs font-medium text-[#555555] sm:flex-row sm:items-center">
+              <p className="font-semibold text-[#202020]">© 2026 RescueNet-AI.</p>
+              <p className="font-medium text-[#454545]">
                 Built to make flood-related information easier to understand.
               </p>
             </div>

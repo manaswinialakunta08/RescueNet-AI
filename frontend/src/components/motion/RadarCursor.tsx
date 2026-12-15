@@ -146,7 +146,7 @@ export const RadarCursor: React.FC<RadarCursorProps> = ({ enabled = true }) => {
               x: '-50%',
               y: '-50%',
             }}
-            className="absolute h-8 w-8 rounded-full border border-[#00D9FF] shadow-[0_0_14px_rgba(0,217,255,0.65)]"
+            className="absolute h-8 w-8 rounded-full border border-[#347F76]/65"
           />
         ))}
       </AnimatePresence>
@@ -166,27 +166,21 @@ export const RadarCursor: React.FC<RadarCursorProps> = ({ enabled = true }) => {
         transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
         className="absolute left-0 top-0 flex h-8 w-8 items-center justify-center"
       >
-        <motion.span
-          animate={{ scale: [1, 1.15, 1], opacity: [0.28, 0.55, 0.28] }}
-          transition={{ duration: 2.0, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute inset-0 rounded-full bg-[#00D9FF]/20 blur-[4px]"
-        />
-
-        <span className="absolute inset-0 rounded-full border border-[#00D9FF]/80 shadow-[0_0_14px_rgba(0,217,255,0.42)]" />
-        <span className="absolute inset-[4px] rounded-full border border-dashed border-[#F4FAFF]/30" />
+        <span className="absolute inset-0 rounded-full border border-[#347F76]/65" />
+        <span className="absolute inset-[4px] rounded-full border border-dashed border-[#277FA8]/35" />
 
         <motion.span
           animate={{ rotate: 360 }}
           transition={{ duration: 3.6, repeat: Infinity, ease: 'linear' }}
           style={{
             background:
-              'conic-gradient(from 0deg, rgba(0,217,255,0.34) 0deg, rgba(0,217,255,0.08) 55deg, transparent 85deg, transparent 360deg)',
+              'conic-gradient(from 0deg, rgba(52,127,118,0.22) 0deg, rgba(52,127,118,0.04) 55deg, transparent 85deg, transparent 360deg)',
           }}
           className="absolute inset-[1px] rounded-full"
         />
       </motion.div>
 
-      {/* Small glowing cyan center pinpoint */}
+      {/* Small pinpoint */}
       <motion.div
         style={{
           x: dotX,
@@ -201,7 +195,7 @@ export const RadarCursor: React.FC<RadarCursorProps> = ({ enabled = true }) => {
         transition={{ duration: 0.14 }}
         className="absolute left-0 top-0 flex h-2 w-2 items-center justify-center"
       >
-        <span className="h-1.5 w-1.5 rounded-full bg-[#F4FAFF] shadow-[0_0_10px_2px_#00D9FF]" />
+        <span className="h-1.5 w-1.5 rounded-full bg-[#347F76] ring-1 ring-white/85" />
       </motion.div>
     </div>
   );

@@ -10,8 +10,8 @@ const CENTER_LON = 79.279;
 const CENTER_LAT = 17.877;
 const SCENE_SCALE = 1.68;
 
-// Distinct luminous cyan/teal/azure shades so all 33 districts read cleanly as one solid glowing surface
-const DISTRICT_GLOW_PALETTE = ['#0891b2', '#0284c7', '#0e7490', '#0369a1'];
+// Distinct muted teal & blue district shades so all 33 districts read cleanly over white
+const DISTRICT_GLOW_PALETTE = ['#58A198', '#468BAE', '#67ACA3', '#559AB9'];
 
 function toSceneXY(lon: number, lat: number): [number, number] {
   return [(lon - CENTER_LON) * SCENE_SCALE, (lat - CENTER_LAT) * SCENE_SCALE];
@@ -106,8 +106,8 @@ function buildRingShape(ring: number[][]): { shape: THREE.Shape; pts: [number, n
 }
 
 /**
- * Creates a bright, glowing holographic cyan-electric-blue surface texture synchronously
- * so frame 0 renders a solid, vividly illuminated Telangana surface with fine grid relief.
+ * Creates a soft light teal-and-blue cartographic surface texture synchronously
+ * so frame 0 renders a clean, muted Telangana surface with subtle map tone.
  */
 function createLuminousSurfaceTexture(): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null;
@@ -119,27 +119,11 @@ function createLuminousSurfaceTexture(): THREE.CanvasTexture | null {
   if (!ctx) return null;
 
   const grad = ctx.createRadialGradient(size * 0.5, size * 0.48, 30, size * 0.5, size * 0.5, size * 0.72);
-  grad.addColorStop(0, '#67e8f9');
-  grad.addColorStop(0.38, '#22d3ee');
-  grad.addColorStop(0.75, '#0ea5e9');
-  grad.addColorStop(1, '#0284c7');
+  grad.addColorStop(0, '#FFFFFF');
+  grad.addColorStop(0.55, '#EEF6F4');
+  grad.addColorStop(1, '#E2EEF4');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
-
-  // Subtle illuminated cartographic grid lines inside the filled Telangana surface
-  ctx.strokeStyle = 'rgba(240, 249, 255, 0.28)';
-  ctx.lineWidth = 1;
-  for (let g = 0; g <= size; g += 32) {
-    ctx.beginPath();
-    ctx.moveTo(g, 0);
-    ctx.lineTo(g, size);
-    ctx.stroke();
-
-    ctx.beginPath();
-    ctx.moveTo(0, g);
-    ctx.lineTo(size, g);
-    ctx.stroke();
-  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -267,27 +251,27 @@ const EmergingDistrictLabel: React.FC<EmergingLabelProps> = ({
 
   return (
     <group>
-      {/* Glowing anchor dot on the solid filled district surface */}
-      <mesh position={[meta.baseX, meta.baseY, meta.surfaceZ + 0.016]}>
-        <sphereGeometry args={[isActive ? 0.048 : 0.03, 12, 12]} />
-        <meshBasicMaterial color={isActive ? '#ffffff' : '#e0f2fe'} transparent opacity={textOpacity} />
+      {/* Anchor dot on the filled district surface */}
+      <mesh position={[meta.baseX, meta.baseY, meta.surfaceZ + 0.02]}>
+        <sphereGeometry args={[isActive ? 0.052 : 0.032, 12, 12]} />
+        <meshBasicMaterial color={isActive ? '#252525' : '#347F76'} transparent opacity={textOpacity} />
       </mesh>
 
-      {/* Vertical glowing cyan connector rising from the terrain */}
+      {/* Thin vertical connector rising from the terrain */}
       <mesh
         ref={stemRef}
         quaternion={stemQuat}
         position={[meta.baseX + dx * 0.5, meta.baseY + dy * 0.5, meta.surfaceZ + fullHeight * 0.5]}
       >
-        <cylinderGeometry args={[0.007, 0.011, stemLength, 6]} />
+        <cylinderGeometry args={[0.006, 0.009, stemLength, 6]} />
         <meshBasicMaterial
-          color={isActive ? '#ffffff' : '#a5f3fc'}
+          color={isActive ? '#252525' : '#4A4A4A'}
           transparent
-          opacity={isActive ? 0.96 : 0.72 * textOpacity}
+          opacity={isActive ? 0.9 : 0.55 * textOpacity}
         />
       </mesh>
 
-      {/* Emerging 3D spatial text with extrusion depth & cyan edge glow */}
+      {/* Crisp charcoal spatial label with white halo for clean editorial legibility */}
       <group
         ref={labelGroupRef}
         position={[meta.labelX, meta.labelY, meta.labelZ + 0.08]}
@@ -295,37 +279,15 @@ const EmergingDistrictLabel: React.FC<EmergingLabelProps> = ({
       >
         <Billboard follow>
           <Text
-            position={[0.012, -0.012, -0.028]}
-            fontSize={0.142}
-            fontWeight={700}
-            anchorX="center"
-            anchorY="middle"
-            color="#075985"
-            fillOpacity={0.9 * textOpacity}
-          >
-            {meta.district}
-          </Text>
-          <Text
-            position={[0.006, -0.006, -0.014]}
-            fontSize={0.142}
-            fontWeight={700}
-            anchorX="center"
-            anchorY="middle"
-            color="#06b6d4"
-            fillOpacity={0.92 * textOpacity}
-          >
-            {meta.district}
-          </Text>
-          <Text
             position={[0, 0, 0]}
-            fontSize={0.142}
+            fontSize={0.144}
             fontWeight={700}
             anchorX="center"
             anchorY="middle"
-            color={isActive ? '#ffffff' : '#f8fafc'}
+            color={isActive ? '#202020' : '#202020'}
             fillOpacity={textOpacity}
-            outlineWidth={0.02}
-            outlineColor={isActive ? '#22d3ee' : '#0c4a6e'}
+            outlineWidth={0.028}
+            outlineColor={isActive ? '#DCEFEB' : '#FFFFFF'}
             outlineOpacity={textOpacity}
             onPointerOver={(e) => {
               e.stopPropagation();
@@ -396,8 +358,8 @@ const SphericalCameraRig: React.FC<CameraRigProps> = ({
     camera.position.y = THREE.MathUtils.lerp(camera.position.y, desiredY, 0.05);
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, desiredZ, 0.05);
 
-    // Shift focus gently left during Hero on desktop so Telangana sits prominently beside left copy
-    const heroOffsetX = isCompactViewport ? 0 : (1 - Math.min(1, scrollProgress * 3.2)) * -0.85;
+    // Shift focus gently left during Hero on desktop so Telangana sits clearly beside left copy
+    const heroOffsetX = isCompactViewport ? 0 : (1 - Math.min(1, scrollProgress * 3.2)) * -1.05;
     targetVec.current.x = THREE.MathUtils.lerp(targetVec.current.x, heroOffsetX, 0.05);
     targetVec.current.y = 0.35;
     targetVec.current.z = 0;
@@ -546,8 +508,12 @@ const TelanganaTwinScene: React.FC<SceneContentProps> = ({
         uv.needsUpdate = true;
         geometry.computeVertexNormals();
 
-        const borderPoints: THREE.Vector3[] = pts.map(([bx, by]) => new THREE.Vector3(bx, by, 0.448));
-        borderPoints.push(new THREE.Vector3(pts[0][0], pts[0][1], 0.448));
+        const borderZ = (bx: number, by: number) =>
+          0.44 +
+          Math.max(-0.01, Math.sin(bx * 1.45) * Math.cos(by * 1.5) * 0.045 + Math.sin((bx + by) * 2.6) * 0.02) +
+          0.008;
+        const borderPoints: THREE.Vector3[] = pts.map(([bx, by]) => new THREE.Vector3(bx, by, borderZ(bx, by)));
+        borderPoints.push(new THREE.Vector3(pts[0][0], pts[0][1], borderZ(pts[0][0], pts[0][1])));
 
         entries.push({
           meta,
@@ -567,30 +533,31 @@ const TelanganaTwinScene: React.FC<SceneContentProps> = ({
 
   const waterStations = useMemo(() => {
     if (!stations) return [];
-    const pts: Array<{ key: string; x: number; y: number; color: string }> = [];
+    const pts: Array<{ key: string; x: number; y: number; z: number; color: string }> = [];
+    const surfaceZAt = (sx: number, sy: number) =>
+      0.44 +
+      Math.max(-0.01, Math.sin(sx * 1.45) * Math.cos(sy * 1.5) * 0.045 + Math.sin((sx + sy) * 2.6) * 0.02) +
+      0.024;
     for (const s of stations.water_level) {
       const [x, y] = toSceneXY(s.longitude, s.latitude);
-      pts.push({ key: `wl-${s.station}`, x, y, color: '#ffffff' });
+      pts.push({ key: `wl-${s.station}`, x, y, z: surfaceZAt(x, y), color: '#202020' });
     }
     for (const d of stations.discharge) {
       const [x, y] = toSceneXY(d.longitude, d.latitude);
-      pts.push({ key: `rd-${d.station}`, x, y, color: '#7dd3fc' });
+      pts.push({ key: `rd-${d.station}`, x, y, z: surfaceZAt(x, y), color: '#277FA8' });
     }
     return pts;
   }, [stations]);
 
   return (
     <>
-      <color attach="background" args={['#020612']} />
-      <fog attach="fog" args={['#020612', 14, 30]} />
+      <color attach="background" args={['#FFFFFF']} />
+      <fog attach="fog" args={['#FFFFFF', 18, 36]} />
 
-      <ambientLight intensity={1.15} color="#bae6fd" />
-      <hemisphereLight args={['#7dd3fc', '#041224', 0.95]} />
-      <directionalLight position={[6, 11, 7]} intensity={1.85} color="#ffffff" />
-      <directionalLight position={[-6, 7, -6]} intensity={1.15} color="#22d3ee" />
-
-      {/* Horizontal coordinate grid flush on the XZ plane right beneath Telangana */}
-      <gridHelper args={[28, 42, '#0ea5e9', '#091930']} position={[0, -0.02, 0]} />
+      <ambientLight intensity={1.0} color="#ffffff" />
+      <hemisphereLight args={['#ffffff', '#d8e4e8', 0.72]} />
+      <directionalLight position={[6, 11, 7]} intensity={0.95} color="#ffffff" />
+      <directionalLight position={[-6, 7, -6]} intensity={0.45} color="#E8F2F7" />
 
       <SphericalCameraRig
         scrollProgress={scrollProgress}
@@ -600,7 +567,7 @@ const TelanganaTwinScene: React.FC<SceneContentProps> = ({
       />
 
       {/* Rotated -90deg around X so Telangana sits flush on XZ plane and extrudes upward along +Y */}
-      <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]}>
+      <group rotation={[-Math.PI / 2, 0, 0]} position={[isCompactViewport ? 0 : 1.12, 0, 0]}>
         {meshEntries.map((item) => {
           const active =
             hoveredDistrict?.toLowerCase() === item.meta.district.toLowerCase() ||
@@ -620,46 +587,45 @@ const TelanganaTwinScene: React.FC<SceneContentProps> = ({
                   onSelectDistrict(item.meta.district, item.meta.centroidLat, item.meta.centroidLon);
                 }}
               >
-                {/* Solid luminous filled top cap across the full geographical area */}
+                {/* Clearly visible muted blue & teal filled top cap across all 33 districts */}
                 <meshStandardMaterial
                   attach="material-0"
                   side={THREE.DoubleSide}
                   map={surfaceTex ?? undefined}
-                  emissiveMap={surfaceTex ?? undefined}
-                  color={active ? '#e0f2fe' : '#bae6fd'}
-                  emissive={active ? '#38bdf8' : item.meta.glowHex}
-                  emissiveIntensity={active ? 1.15 : 0.72}
-                  roughness={0.38}
-                  metalness={0.18}
+                  color={active ? '#347F76' : item.meta.glowHex}
+                  emissive={active ? '#347F76' : item.meta.glowHex}
+                  emissiveIntensity={active ? 0.24 : 0.08}
+                  roughness={0.56}
+                  metalness={0.05}
                 />
-                {/* Luminous 3D extruded district side cliffs */}
+                {/* Crisp 3D extruded district side cliffs */}
                 <meshStandardMaterial
                   attach="material-1"
                   side={THREE.DoubleSide}
-                  color={active ? '#67e8f9' : '#0284c7'}
-                  emissive={active ? '#22d3ee' : '#0369a1'}
-                  emissiveIntensity={active ? 1.0 : 0.65}
-                  roughness={0.35}
-                  metalness={0.28}
+                  color={active ? '#245B55' : '#277FA8'}
+                  emissive={active ? '#245B55' : '#1F678A'}
+                  emissiveIntensity={active ? 0.14 : 0.06}
+                  roughness={0.48}
+                  metalness={0.08}
                 />
               </mesh>
 
-              {/* Visible bright internal district boundaries across the filled map */}
+              {/* Clearly visible internal district boundaries across the filled map */}
               <lineLoop geometry={item.borderGeometry} position={[0, 0, active ? 0.086 : 0]}>
                 <lineBasicMaterial
-                  color={active ? '#ffffff' : '#bae6fd'}
+                  color={active ? '#202020' : '#FFFFFF'}
                   transparent
-                  opacity={active ? 1 : 0.9}
+                  opacity={active ? 0.96 : 0.92}
                 />
               </lineLoop>
             </group>
           );
         })}
 
-        {/* Illuminated verified river-monitoring station coordinates */}
+        {/* Verified river-monitoring station coordinates */}
         {waterStations.map((ws) => (
-          <mesh key={ws.key} position={[ws.x, ws.y, 0.458]}>
-            <cylinderGeometry args={[0.024, 0.024, 0.032, 10]} />
+          <mesh key={ws.key} position={[ws.x, ws.y, ws.z]}>
+            <cylinderGeometry args={[0.032, 0.032, 0.048, 12]} />
             <meshBasicMaterial color={ws.color} transparent opacity={0.95} />
           </mesh>
         ))}
@@ -751,12 +717,12 @@ export const HomeTelangana3D: React.FC<HomeTelangana3DProps> = ({
 
   if (!webglOk) {
     return (
-      <div className="relative flex h-full w-full items-center justify-center bg-[#020612] p-6">
+      <div className="relative flex h-full w-full items-center justify-center bg-white p-6">
         <svg viewBox="77 15.5 5 5" className="h-[88%] w-full max-w-5xl">
           <defs>
             <linearGradient id="tgGlowFill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.88" />
-              <stop offset="100%" stopColor="#0284c7" stopOpacity="0.94" />
+              <stop offset="0%" stopColor="#347F76" stopOpacity="0.72" />
+              <stop offset="100%" stopColor="#277FA8" stopOpacity="0.78" />
             </linearGradient>
           </defs>
           {districts.features.map((f, i) => {
@@ -772,7 +738,7 @@ export const HomeTelangana3D: React.FC<HomeTelangana3DProps> = ({
                 key={i}
                 points={pts}
                 fill="url(#tgGlowFill)"
-                stroke="#bae6fd"
+                stroke="#ffffff"
                 strokeWidth="0.018"
                 className="cursor-pointer transition hover:opacity-80"
                 onClick={() => onSelectDistrict(name, lat, lon)}
@@ -785,7 +751,7 @@ export const HomeTelangana3D: React.FC<HomeTelangana3DProps> = ({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#020612]">
+    <div className="relative h-full w-full overflow-hidden bg-white">
       <Canvas
         camera={{
           position: [0, isCompactViewport ? 7.2 : 5.4, isCompactViewport ? 8.6 : 6.6],
@@ -809,8 +775,8 @@ export const HomeTelangana3D: React.FC<HomeTelangana3DProps> = ({
       </Canvas>
 
       {/* Subtle verified GIS telemetry status pill */}
-      <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-2.5 rounded-full border border-cyan-400/25 bg-[#030a18]/80 px-3.5 py-1.5 text-[11px] font-medium text-cyan-200/95 backdrop-blur-md sm:flex">
-        <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]" />
+      <div className="pointer-events-none absolute bottom-4 left-4 hidden items-center gap-2 rounded-full border border-[#E8E9E6] bg-white/95 px-3.5 py-1.5 text-[11px] font-medium text-[#454545] shadow-sm sm:flex">
+        <span className="h-2 w-2 rounded-full bg-[#347F76]" />
         <span>
           Telangana Digital Twin · {districts.features.length} Verified Districts
           {stations ? ` · ${stations.water_level.length} River Stations` : ''}
@@ -821,15 +787,15 @@ export const HomeTelangana3D: React.FC<HomeTelangana3DProps> = ({
       {hoveredInfo && (
         <div
           role="status"
-          className="pointer-events-none absolute bottom-4 right-4 z-20 max-w-xs rounded-2xl border border-cyan-400/40 bg-[#040c1f]/90 px-4 py-3 text-xs text-slate-100 shadow-[0_0_30px_rgba(34,211,238,0.22)] backdrop-blur-xl"
+          className="pointer-events-none absolute bottom-4 right-4 z-20 max-w-xs rounded-2xl border border-[#E8E9E6] bg-white/96 px-4 py-3 text-xs font-medium text-[#454545] shadow-sm backdrop-blur-md"
         >
           <div className="flex items-center justify-between gap-4">
-            <span className="text-sm font-bold text-white">{hoveredInfo.district}</span>
-            <span className="rounded bg-cyan-500/20 px-1.5 py-0.5 tabular-nums text-[10px] text-cyan-300">
+            <span className="text-sm font-semibold text-[#202020]">{hoveredInfo.district}</span>
+            <span className="rounded bg-[#DCEFEB] px-1.5 py-0.5 tabular-nums text-[10px] font-semibold text-[#347F76]">
               LGD {hoveredInfo.lgdCode}
             </span>
           </div>
-          <div className="mt-1.5 space-y-0.5 text-[11px] text-slate-300">
+          <div className="mt-1.5 space-y-0.5 text-[11px] font-medium text-[#555555]">
             <div>
               Coords: {hoveredInfo.centroidLat.toFixed(3)}°N, {hoveredInfo.centroidLon.toFixed(3)}°E
               {hoveredInfo.areaKm2 ? ` · ${hoveredInfo.areaKm2.toFixed(0)} km²` : ''}

@@ -425,9 +425,10 @@ export function createWatershedTextures(size = 768): WatershedTextures {
       const greenPatch = valueNoise((u + 2.3) * 3.5, (v + 1.9) * 3.5);
 
       const idx = (py * GRID_RES + px) * 4;
-      data[idx] = Math.round(3 + ridgeTint * 8);
-      data[idx + 1] = Math.round(11 + ridgeTint * (26 + greenPatch * 18));
-      data[idx + 2] = Math.round(24 + ridgeTint * 36);
+      const base = 247 - ridgeTint * 24 + greenPatch * 6;
+      data[idx] = Math.round(Math.min(252, base));
+      data[idx + 1] = Math.round(Math.min(252, base + 1));
+      data[idx + 2] = Math.round(Math.min(250, base - 2));
       data[idx + 3] = 255;
     }
   }
@@ -451,11 +452,11 @@ export function createWatershedTextures(size = 768): WatershedTextures {
     ((1 - pt.v) * 0.5) * size,
   ];
 
-  // Subtle thin navigation routes across hills
+  // Subtle thin navigation routes across light hills
   const drawNavPath = (ctx: CanvasRenderingContext2D, alpha: number) => {
     ctx.save();
-    ctx.strokeStyle = `rgba(125, 211, 252, ${alpha})`;
-    ctx.lineWidth = Math.max(1.2, size * 0.0015);
+    ctx.strokeStyle = `rgba(104, 104, 104, ${alpha})`;
+    ctx.lineWidth = Math.max(1.1, size * 0.0014);
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     for (const rawPts of SUBTLE_NAV_PATHS) {
@@ -470,44 +471,37 @@ export function createWatershedTextures(size = 768): WatershedTextures {
     }
     ctx.restore();
   };
-  drawNavPath(cCtx, 0.36);
-  drawNavPath(eCtx, 0.16);
+  drawNavPath(cCtx, 0.28);
 
-  // Mid-left glowing lake
-  const drawLake = (ctx: CanvasRenderingContext2D, glowMul: number) => {
+  // Mid-left calm lake
+  const drawLake = (ctx: CanvasRenderingContext2D) => {
     ctx.save();
     const [lx, ly] = toPx({ u: -0.78, v: -0.04 });
-    ctx.shadowColor = '#00D9FF';
-    ctx.shadowBlur = size * 0.025 * glowMul;
-    ctx.fillStyle = '#00D9FF';
+    ctx.fillStyle = '#9BC6DA';
     ctx.beginPath();
     ctx.ellipse(lx, ly, size * 0.032, size * 0.015, -0.25, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#bae6fd';
+    ctx.fillStyle = '#277FA8';
     ctx.beginPath();
     ctx.ellipse(lx, ly, size * 0.02, size * 0.008, -0.25, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
   };
-  drawLake(cCtx, 1.0);
-  drawLake(eCtx, 1.2);
+  drawLake(cCtx);
 
-  // Variable-width glowing river & branching tributaries
+  // Variable-width calm river & branching tributaries
   const drawStreamPass = (
     ctx: CanvasRenderingContext2D,
     pts: RiverPoint[],
     baseW: number,
     endW: number,
     strokeColor: string,
-    blurPx: number,
     widthScale: number
   ) => {
     ctx.save();
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.strokeStyle = strokeColor;
-    ctx.shadowColor = '#00D9FF';
-    ctx.shadowBlur = blurPx;
 
     for (let i = 0; i < pts.length - 1; i++) {
       const t = i / Math.max(1, pts.length - 2);
@@ -522,41 +516,15 @@ export function createWatershedTextures(size = 768): WatershedTextures {
     ctx.restore();
   };
 
-  for (const ctx of [cCtx, eCtx]) {
-    for (const { branch, pts } of SAMPLED_TRIBS) {
-      drawStreamPass(ctx, pts, branch.baseWidth, branch.endWidth, 'rgba(0, 180, 255, 0.45)', size * 0.014, 2.1);
-      drawStreamPass(ctx, pts, branch.baseWidth, branch.endWidth, '#00D9FF', size * 0.005, 1.05);
-      drawStreamPass(ctx, pts, branch.baseWidth, branch.endWidth, '#a5f3fc', 0, 0.45);
-    }
-
-    drawStreamPass(
-      ctx,
-      SAMPLED_MAIN,
-      MAIN_RIVER.baseWidth,
-      MAIN_RIVER.endWidth,
-      'rgba(0, 175, 255, 0.55)',
-      size * 0.028,
-      2.35
-    );
-    drawStreamPass(
-      ctx,
-      SAMPLED_MAIN,
-      MAIN_RIVER.baseWidth,
-      MAIN_RIVER.endWidth,
-      '#00D9FF',
-      size * 0.011,
-      1.12
-    );
-    drawStreamPass(
-      ctx,
-      SAMPLED_MAIN,
-      MAIN_RIVER.baseWidth,
-      MAIN_RIVER.endWidth,
-      '#e0f2fe',
-      0,
-      0.48
-    );
+  for (const { branch, pts } of SAMPLED_TRIBS) {
+    drawStreamPass(cCtx, pts, branch.baseWidth, branch.endWidth, '#E8F2F7', 1.9);
+    drawStreamPass(cCtx, pts, branch.baseWidth, branch.endWidth, '#7DB2CB', 1.0);
+    drawStreamPass(cCtx, pts, branch.baseWidth, branch.endWidth, '#277FA8', 0.42);
   }
+
+  drawStreamPass(cCtx, SAMPLED_MAIN, MAIN_RIVER.baseWidth, MAIN_RIVER.endWidth, '#E8F2F7', 2.1);
+  drawStreamPass(cCtx, SAMPLED_MAIN, MAIN_RIVER.baseWidth, MAIN_RIVER.endWidth, '#6EA8C4', 1.1);
+  drawStreamPass(cCtx, SAMPLED_MAIN, MAIN_RIVER.baseWidth, MAIN_RIVER.endWidth, '#277FA8', 0.48);
 
   const colorMap = new THREE.CanvasTexture(colorCanvas);
   colorMap.colorSpace = THREE.SRGBColorSpace;
@@ -588,9 +556,9 @@ export function createMistCloudTexture(): THREE.CanvasTexture {
 
   for (const [cx, cy, r, alpha] of puffs) {
     const grad = ctx.createRadialGradient(cx * size, cy * size, 0, cx * size, cy * size, r * size);
-    grad.addColorStop(0, `rgba(148, 179, 206, ${alpha})`);
-    grad.addColorStop(0.55, `rgba(92, 128, 164, ${alpha * 0.45})`);
-    grad.addColorStop(1, 'rgba(7, 20, 38, 0)');
+    grad.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.7})`);
+    grad.addColorStop(0.55, `rgba(247, 247, 245, ${alpha * 0.35})`);
+    grad.addColorStop(1, 'rgba(247, 247, 245, 0)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, size, size);
   }
@@ -610,10 +578,10 @@ export function createHorizonGlowTexture(): THREE.CanvasTexture {
   const ctx = canvas.getContext('2d')!;
 
   const grad = ctx.createRadialGradient(w * 0.52, h * 0.68, 12, w * 0.52, h * 0.68, w * 0.48);
-  grad.addColorStop(0, 'rgba(0, 217, 255, 0.42)');
-  grad.addColorStop(0.35, 'rgba(59, 130, 246, 0.24)');
-  grad.addColorStop(0.7, 'rgba(124, 58, 237, 0.12)');
-  grad.addColorStop(1, 'rgba(2, 3, 8, 0)');
+  grad.addColorStop(0, 'rgba(232, 242, 247, 0.75)');
+  grad.addColorStop(0.4, 'rgba(220, 239, 235, 0.42)');
+  grad.addColorStop(0.75, 'rgba(247, 247, 245, 0.18)');
+  grad.addColorStop(1, 'rgba(247, 247, 245, 0)');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, w, h);
 

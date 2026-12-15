@@ -113,6 +113,7 @@ function getTestHierarchy(): TelanganaAdminHierarchy {
   };
 }
 import { Navbar } from '../components/layout/Navbar';
+import { getFloatingCssVars } from '../components/motion/spatialMotionPresets';
 import { RescueNetProvider, useRescueNet } from '../context/RescueNetContext';
 import { AnalyticsDashboardPage } from '../pages/AnalyticsDashboardPage';
 import { ChatbotPage } from '../pages/ChatbotPage';
@@ -857,5 +858,46 @@ describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
     ).toBeInTheDocument();
 
     vi.restoreAllMocks();
+  });
+
+  it('applies varied GPU-composited floating animations and respects reduced motion', () => {
+    const varsA = getFloatingCssVars(1, false, 4.5) as Record<string, string>;
+    const varsB = getFloatingCssVars(2, false, 4.5) as Record<string, string>;
+    expect(varsA['--rn-float-y']).toMatch(/-\d+(\.\d+)?px/);
+    expect(varsA['--rn-float-dur']).not.toBe(varsB['--rn-float-dur']);
+    expect(varsA['--rn-float-delay']).toMatch(/^-/);
+
+    expect(getFloatingCssVars(1, true, 4.5)).toEqual({});
+
+    const { container, unmount } = render(
+      <RescueNetProvider>
+        <MemoryRouter>
+          <LandingPage />
+        </MemoryRouter>
+      </RescueNetProvider>
+    );
+    expect(container.querySelectorAll('.rn-float-card').length).toBeGreaterThanOrEqual(15);
+    expect(container.querySelectorAll('[class*="rn-float-variant-"]').length).toBeGreaterThanOrEqual(15);
+    unmount();
+
+    const mapRender = render(
+      <RescueNetProvider>
+        <MemoryRouter>
+          <LocationSelectionPage />
+        </MemoryRouter>
+      </RescueNetProvider>
+    );
+    expect(mapRender.container.querySelectorAll('.rn-float-card').length).toBeGreaterThanOrEqual(2);
+    mapRender.unmount();
+
+    const chatRender = render(
+      <RescueNetProvider>
+        <MemoryRouter>
+          <ChatbotPage />
+        </MemoryRouter>
+      </RescueNetProvider>
+    );
+    expect(chatRender.container.querySelectorAll('.rn-float-card').length).toBeGreaterThanOrEqual(2);
+    chatRender.unmount();
   });
 });

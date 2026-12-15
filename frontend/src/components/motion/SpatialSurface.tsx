@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import {
   motion,
   useMotionValue,
@@ -7,10 +7,11 @@ import {
   type HTMLMotionProps,
 } from 'framer-motion';
 import {
-  getFloatingLoopAnimation,
+  getFloatingCssVars,
   reducedMotionFadeVariants,
   scrollFallVariants,
   scrollRiseVariants,
+  SMOOTH_EASE,
   TILT_SPRING_CONFIG,
 } from './spatialMotionPresets';
 
@@ -22,26 +23,29 @@ interface SpatialFloatProps {
 }
 
 /**
- * Wraps UI panels or decorative badges in a slow, zero-gravity vertical + horizontal float.
+ * Wraps UI panels or cards in a lightweight, GPU-composited continuous vertical float.
  * Automatically disables motion when user prefers reduced motion.
  */
 export const SpatialFloat: React.FC<SpatialFloatProps> = ({
   children,
   seed = 0,
-  amplitude = 5,
+  amplitude = 5.5,
   className = '',
 }) => {
-  const shouldReduceMotion = useReducedMotion();
-  const loop = getFloatingLoopAnimation(seed, shouldReduceMotion, amplitude);
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const floatStyle = useMemo(
+    () => getFloatingCssVars(seed, shouldReduceMotion, amplitude),
+    [seed, shouldReduceMotion, amplitude]
+  );
+  const variantIdx = Math.abs(Math.round(seed)) % 5;
 
   return (
-    <motion.div
-      animate={loop.animate}
-      transition={loop.transition}
-      className={className}
+    <div
+      style={floatStyle}
+      className={`${shouldReduceMotion ? '' : `rn-float-card rn-float-variant-${variantIdx}`} ${className}`.trim()}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 
@@ -49,19 +53,25 @@ interface SpatialCardProps extends Omit<HTMLMotionProps<'div'>, 'children'> {
   children: React.ReactNode;
   /** Subtle pointer-reactive 3D tilt intensity in degrees (0 disables tilt) */
   tiltDegrees?: number;
-  /** Optional slow idle floating motion index (omit on data/chart cards so readings remain crisp) */
+  /** Optional slow idle floating motion index */
   floatSeed?: number;
+  /** Vertical floating travel amplitude in pixels (default: 4) */
+  floatAmplitude?: number;
+  /** Class applied to the outer SpatialFloat wrapper when floatSeed is provided */
+  wrapperClassName?: string;
   /** Reveal animation mode: 'scroll' rises on enter, 'fall' drops gently from above, 'mount' animates immediately, 'none' skips reveal */
   revealMode?: 'scroll' | 'fall' | 'mount' | 'none';
 }
 
 /**
- * Reusable 3D spatial surface with smooth reveal, subtle perspective tilt, and soft cyan depth glow.
+ * Reusable 3D spatial surface with smooth reveal, subtle perspective tilt, continuous floating, and hover lift.
  */
 export const SpatialCard: React.FC<SpatialCardProps> = ({
   children,
   tiltDegrees = 2,
   floatSeed,
+  floatAmplitude = 4,
+  wrapperClassName,
   revealMode = 'scroll',
   className = '',
   style,
@@ -100,14 +110,14 @@ export const SpatialCard: React.FC<SpatialCardProps> = ({
           variants: shouldReduceMotion ? reducedMotionFadeVariants : scrollRiseVariants,
           initial: 'hidden',
           whileInView: 'visible',
-          viewport: { once: true, amount: 0.14 },
+          viewport: { once: true, amount: 0.06 },
         }
       : revealMode === 'fall'
         ? {
             variants: shouldReduceMotion ? reducedMotionFadeVariants : scrollFallVariants,
             initial: 'hidden',
             whileInView: 'visible',
-            viewport: { once: true, amount: 0.16 },
+            viewport: { once: true, amount: 0.06 },
           }
         : revealMode === 'mount'
           ? {
@@ -121,7 +131,11 @@ export const SpatialCard: React.FC<SpatialCardProps> = ({
     <motion.div
       ref={cardRef}
       {...revealProps}
-      whileHover={shouldReduceMotion ? undefined : { y: -3.5 }}
+      whileHover={
+        shouldReduceMotion
+          ? undefined
+          : { y: -4, transition: { duration: 0.24, ease: SMOOTH_EASE } }
+      }
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -139,8 +153,10 @@ export const SpatialCard: React.FC<SpatialCardProps> = ({
   );
 
   if (floatSeed !== undefined) {
+    const resolvedWrapperClass =
+      wrapperClassName ?? (className.includes('h-full') ? 'h-full' : '');
     return (
-      <SpatialFloat seed={floatSeed} amplitude={4.5}>
+      <SpatialFloat seed={floatSeed} amplitude={floatAmplitude} className={resolvedWrapperClass}>
         {content}
       </SpatialFloat>
     );

@@ -15,8 +15,10 @@ export default {
         cyanaccent: '#22D3EE',
       },
       fontFamily: {
-        sans: ['Oxanium', 'sans-serif'],
-        mono: ['Oxanium', 'sans-serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Bodoni Moda', 'Georgia', 'Times New Roman', 'serif'],
+        display: ['Bodoni Moda', 'Georgia', 'Times New Roman', 'serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
     },
   },

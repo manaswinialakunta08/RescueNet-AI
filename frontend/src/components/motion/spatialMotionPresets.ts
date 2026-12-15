@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Transition, Variants } from 'framer-motion';
 
 export const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -153,21 +154,22 @@ export function getButtonLiftProps(reducedMotion: boolean | null) {
   };
 }
 
-/** Slow orbital floating motion for ambient surfaces without bouncing */
-export function getFloatingLoopAnimation(seed: number, reducedMotion: boolean | null, amplitude = 5) {
+/** Slow vertical floating motion for ambient surfaces without bouncing or shaking */
+export function getFloatingLoopAnimation(seed: number, reducedMotion: boolean | null, amplitude = 4.5) {
   if (reducedMotion) {
     return {
-      animate: { y: 0, x: 0 },
+      animate: { y: 0 },
       transition: undefined,
     };
   }
-  const direction = seed % 2 === 0 ? 1 : -1;
-  const duration = 7.5 + (seed % 4) * 1.1;
-  const delay = (seed % 5) * 0.45;
+  const normalizedSeed = Math.abs(seed);
+  const scale = 0.8 + (normalizedSeed % 4) * 0.1;
+  const shift = Number((amplitude * scale).toFixed(2));
+  const duration = Number((5.8 + (normalizedSeed % 5) * 0.85).toFixed(2));
+  const delay = -Number(((normalizedSeed * 1.37) % duration).toFixed(2));
   return {
     animate: {
-      y: [-amplitude * 0.55, amplitude * 0.55, -amplitude * 0.55],
-      x: [-2 * direction, 2 * direction, -2 * direction],
+      y: [0, -shift, 0],
     },
     transition: {
       duration,
@@ -175,5 +177,30 @@ export function getFloatingLoopAnimation(seed: number, reducedMotion: boolean | 
       repeat: Infinity,
       ease: 'easeInOut' as const,
     },
+  };
+}
+
+/**
+ * Lightweight GPU-composited CSS custom properties for continuous vertical floating.
+ * Negative delays ensure elements start floating immediately at varied phases on initial render,
+ * refresh, and route navigation.
+ */
+export function getFloatingCssVars(
+  seed: number,
+  reducedMotion: boolean | null,
+  amplitude = 5.5
+): CSSProperties {
+  if (reducedMotion) return {};
+  const s = Math.abs(seed);
+  const effectiveAmp = Math.max(4.5, amplitude);
+  const ampVariation = 0.85 + ((s * 3) % 5) * 0.11;
+  const yShift = -(effectiveAmp * ampVariation);
+  const duration = 4.2 + ((s * 7) % 5) * 0.48;
+  const phaseOffset = -(((s * 1.43) % (duration - 0.4)) + 0.25);
+
+  return {
+    ['--rn-float-y' as string]: `${yShift.toFixed(2)}px`,
+    ['--rn-float-dur' as string]: `${duration.toFixed(2)}s`,
+    ['--rn-float-delay' as string]: `${phaseOffset.toFixed(2)}s`,
   };
 }

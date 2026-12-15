@@ -59,25 +59,25 @@ export const AnalyticsDashboardPage: React.FC = () => {
 
   if (!selectedLocation) {
     return (
-      <div className="relative flex h-full items-center justify-center overflow-hidden bg-[#020308] px-4 text-white">
-        <FloatingAtmosphere variant="subtle" showEclipseRing />
+      <div className="relative flex h-full items-center justify-center overflow-hidden bg-[#F7F7F5] px-4 text-[#202020]">
+        <FloatingAtmosphere variant="subtle" />
         <SpatialCard
           revealMode="mount"
           floatSeed={1}
           tiltDegrees={2.2}
-          className="relative z-10 max-w-md rounded-3xl border border-white/25 bg-[#050a18]/90 p-8 text-center shadow-[0_24px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl"
+          className="relative z-10 max-w-md rounded-2xl border border-[#E8E9E6] bg-white p-8 text-center shadow-sm"
         >
           <SpatialFloat seed={2} amplitude={3.5}>
-            <MapPin className="mx-auto h-9 w-9 text-[#00D9FF] drop-shadow-[0_0_12px_rgba(0,217,255,0.45)]" />
+            <MapPin className="mx-auto h-9 w-9 text-[#347F76]" />
           </SpatialFloat>
-          <h1 className="mt-4 text-2xl font-bold text-[#F4FAFF]">Select a Location to View Dashboard</h1>
-          <p className="mt-2.5 text-sm font-medium leading-relaxed text-slate-100">
+          <h1 className="mt-4 font-serif text-2xl font-bold leading-[1.1] tracking-[-0.028em] text-[#202020]">Select a Location to View Dashboard</h1>
+          <p className="mt-2.5 text-sm font-medium leading-relaxed text-[#454545]">
             Choose a Telangana district, mandal, or place to inspect flood-risk status, rainfall, river water levels, and river discharge records.
           </p>
           <motion.div {...buttonLift} className="mt-6 inline-block">
             <Link
               to="/map"
-              className="inline-flex items-center gap-2 rounded-full border border-white/80 bg-white px-6 py-3 text-sm font-semibold text-[#020308] shadow-[0_0_24px_rgba(255,255,255,0.22)] transition hover:bg-indigo-50"
+              className="inline-flex items-center gap-2 rounded-full bg-[#347F76] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#2B6B63]"
             >
               Select Your Location
             </Link>
@@ -89,7 +89,7 @@ export const AnalyticsDashboardPage: React.FC = () => {
 
   if (loading || !analysisResult) {
     return (
-      <div className="h-full bg-[#020308] px-4 py-12 text-white">
+      <div className="h-full bg-[#F7F7F5] px-4 py-12 text-[#202020]">
         <div className="mx-auto max-w-4xl">
           <LoadingPanel message="Loading verified flood-risk and environmental datasets..." />
         </div>
@@ -99,7 +99,7 @@ export const AnalyticsDashboardPage: React.FC = () => {
 
   if (error) {
     return (
-      <div className="h-full bg-[#020308] px-4 py-12 text-white">
+      <div className="h-full bg-[#F7F7F5] px-4 py-12 text-[#202020]">
         <div className="mx-auto max-w-4xl">
           <ErrorPanel message={error} />
         </div>
@@ -117,7 +117,7 @@ export const AnalyticsDashboardPage: React.FC = () => {
   const dischargeSeries = info.historicalDischargeNote.recentSeries.slice(-36);
 
   return (
-    <div className="relative h-full w-full overflow-y-auto bg-[#020308] text-white">
+    <div className="relative h-full w-full overflow-y-auto bg-[#F7F7F5] text-[#202020]">
       <FloatingAtmosphere variant="subtle" />
       <div className="relative z-10 mx-auto max-w-6xl space-y-8 px-6 py-8 sm:px-8 lg:py-10">
         {/* Minimal Selected Location Header */}
@@ -125,22 +125,22 @@ export const AnalyticsDashboardPage: React.FC = () => {
           initial="hidden"
           animate="visible"
           variants={pageRevealVariants}
-          className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-end"
+          className="flex flex-col justify-between gap-4 border-b border-[#E8E9E6] pb-6 sm:flex-row sm:items-end"
         >
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#00D9FF]">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#347F76]">
               RescueNet-AI Dashboard
             </p>
-            <h1 className="mt-1.5 text-2xl font-bold tracking-wide text-[#F4FAFF] drop-shadow-[0_2px_18px_rgba(0,0,0,0.9)] sm:text-3xl">
+            <h1 className="mt-1.5 font-serif text-2xl font-bold leading-[1.08] tracking-[-0.03em] text-[#202020] sm:text-3xl">
               {info.location.place_name || info.location.district || 'Selected Location'}
             </h1>
-            <p className="mt-1 text-sm font-medium text-slate-100">
+            <p className="mt-1 text-sm font-medium text-[#454545]">
               {info.location.nearest_tehsil_context && !info.location.nearest_tehsil_context.includes('~')
                 ? `${info.location.nearest_tehsil_context} Mandal, `
                 : ''}
               {info.location.district ? `${info.location.district} District, Telangana` : 'Telangana'}
               {' · '}
-              <span className="tabular-nums text-xs font-medium text-slate-200">
+              <span className="tabular-nums text-xs font-semibold text-[#555555]">
                 {info.location.latitude.toFixed(4)}°N, {info.location.longitude.toFixed(4)}°E
               </span>
             </p>
@@ -149,7 +149,7 @@ export const AnalyticsDashboardPage: React.FC = () => {
           <motion.div {...buttonLift}>
             <Link
               to="/map"
-              className="inline-flex items-center justify-center rounded-full border border-white/30 bg-[#050a18]/85 px-5 py-2.5 text-sm font-semibold text-[#F4FAFF] backdrop-blur-md transition hover:border-[#00D9FF]/60 hover:bg-[#081226]"
+              className="inline-flex items-center justify-center rounded-full border border-[#E8E9E6] bg-white px-5 py-2.5 text-sm font-semibold text-[#202020] shadow-sm transition hover:border-[#347F76]/40 hover:bg-[#DCEFEB]/40"
             >
               Change Location
             </Link>
@@ -159,20 +159,22 @@ export const AnalyticsDashboardPage: React.FC = () => {
         {/* 1. FLOOD RISK ASSESSMENT (Most Prominent Section) */}
         <SpatialCard
           revealMode="mount"
+          floatSeed={1}
+          floatAmplitude={3.5}
           tiltDegrees={1.4}
           aria-labelledby="heading-flood-risk"
-          className="rounded-3xl border border-white/25 bg-[#050a18]/90 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl transition-colors hover:border-white/40 sm:p-8"
+          className="rounded-2xl border border-[#E8E9E6] bg-white p-6 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#347F76]/35 sm:p-8"
         >
-          <div className="flex flex-col justify-between gap-4 border-b border-white/15 pb-6 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#E8E9E6] pb-6 sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/25 bg-[#081226] text-[#00D9FF]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#DCEFEB] bg-[#DCEFEB]/60 text-[#347F76]">
                 <ShieldAlert className="h-6 w-6" />
               </div>
               <div>
-                <h2 id="heading-flood-risk" className="text-lg font-bold tracking-wide text-[#F4FAFF] sm:text-xl">
+                <h2 id="heading-flood-risk" className="font-sans text-xl font-bold leading-[1.2] tracking-tight text-[#202020] sm:text-2xl">
                   Flood Risk Assessment
                 </h2>
-                <p className="text-xs font-medium text-slate-200">
+                <p className="text-xs font-medium text-[#555555]">
                   Source:{' '}
                   {info.backendConnected
                     ? 'Live FastAPI Backend & Verified Environmental Datasets'
@@ -181,35 +183,35 @@ export const AnalyticsDashboardPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-[#00D9FF]/35 bg-[#020612]/90 px-4 py-2 sm:self-auto">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#00D9FF]" />
-              <span className="text-sm font-semibold text-[#00D9FF]">
+            <div className="inline-flex items-center gap-2.5 self-start rounded-full border border-[#E8E9E6] bg-[#F7F7F5] px-4 py-2 sm:self-auto">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#555555]" />
+              <span className="text-sm font-semibold text-[#202020]">
                 Classification Unavailable
               </span>
             </div>
           </div>
 
           <div className="mt-6">
-            <p className="text-base font-semibold text-[#F4FAFF] sm:text-lg">
+            <p className="text-base font-semibold text-[#202020] sm:text-lg">
               {info.floodRiskStatus.message}
             </p>
-            <p className="mt-1.5 text-sm font-medium text-slate-100">
+            <p className="mt-1.5 text-sm font-medium text-[#454545]">
               {info.floodRiskStatus.reason}
             </p>
           </div>
 
           {/* Verified Contributing Factors */}
-          <div className="mt-7 grid grid-cols-1 gap-4 border-t border-white/15 pt-6 md:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-4 border-t border-[#E8E9E6] pt-6 md:grid-cols-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#00D9FF]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#347F76]">
                 Rainfall Factor
               </p>
-              <p className="mt-1.5 text-sm font-semibold text-[#F4FAFF]">
+              <p className="mt-1.5 text-sm font-semibold text-[#202020]">
                 {info.rainfall.latestValueMm !== null
                   ? `${info.rainfall.latestValueMm} mm latest gauge (${info.rainfall.stationName})`
                   : 'Rainfall gauge archive unavailable locally'}
               </p>
-              <p className="mt-1 text-xs font-medium text-slate-200">
+              <p className="mt-1 text-xs font-medium text-[#454545]">
                 IMD district daily mean:{' '}
                 {info.rainfall.districtDailyAverageMm !== null
                   ? `${info.rainfall.districtDailyAverageMm} mm/day`
@@ -218,15 +220,15 @@ export const AnalyticsDashboardPage: React.FC = () => {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#00D9FF]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#277FA8]">
                 Water-Level Factor
               </p>
-              <p className="mt-1.5 text-sm font-semibold text-[#F4FAFF]">
+              <p className="mt-1.5 text-sm font-semibold text-[#202020]">
                 {info.waterLevel.latestLevelM !== null
                   ? `${info.waterLevel.latestLevelM.toFixed(2)} m at ${info.waterLevel.stationName}`
                   : 'River water-level archive unavailable locally'}
               </p>
-              <p className="mt-1 text-xs font-medium text-slate-200">
+              <p className="mt-1 text-xs font-medium text-[#454545]">
                 {info.officialWarnings.districtCwcStations.length > 0
                   ? `${info.officialWarnings.districtCwcStations.length} CWC reference gauge(s) in district (no overlap with telemetry gauge)`
                   : 'No calibrated CWC flood-danger threshold mapped to this telemetry gauge'}
@@ -234,17 +236,17 @@ export const AnalyticsDashboardPage: React.FC = () => {
             </div>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#00D9FF]">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#347F76]">
                 Historical Flood Footprint
               </p>
-              <p className="mt-1.5 text-sm font-semibold text-[#F4FAFF]">
+              <p className="mt-1.5 text-sm font-semibold text-[#202020]">
                 {info.historicalFlood.dataAvailable === false
                   ? 'NDEM flood polygons unavailable locally'
                   : info.historicalFlood.pointInsidePolygon
                     ? 'Inside mapped 1998–2022 inundation area'
                     : `${info.historicalFlood.nearbyCount} mapped polygon(s) within 5 km`}
               </p>
-              <p className="mt-1 text-xs font-medium text-slate-200">
+              <p className="mt-1 text-xs font-medium text-[#454545]">
                 NDEM satellite footprints lack event dates and depths
               </p>
             </div>
@@ -253,19 +255,21 @@ export const AnalyticsDashboardPage: React.FC = () => {
 
         {/* 2. RAINFALL MONITORING */}
         <SpatialCard
-          revealMode="scroll"
+          revealMode="mount"
+          floatSeed={2}
+          floatAmplitude={4.8}
           tiltDegrees={1.2}
           aria-labelledby="heading-rainfall"
-          className="rounded-3xl border border-white/20 bg-[#050a18]/90 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl transition-colors hover:border-white/35 sm:p-8"
+          className="rounded-2xl border border-[#E8E9E6] bg-white p-6 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#347F76]/35 sm:p-8"
         >
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
             <div className="flex items-center gap-3">
-              <CloudRain className="h-6 w-6 text-[#00D9FF]" />
+              <CloudRain className="h-6 w-6 text-[#347F76]" />
               <div>
-                <h2 id="heading-rainfall" className="text-base font-bold tracking-wide text-[#F4FAFF] sm:text-lg">
+                <h2 id="heading-rainfall" className="font-sans text-lg font-semibold leading-[1.2] tracking-tight text-[#202020] sm:text-xl">
                   Rainfall Monitoring
                 </h2>
-                <p className="text-xs font-medium text-slate-200">
+                <p className="text-xs font-medium text-[#454545]">
                   {info.rainfall.distanceKm !== null
                     ? `Nearest station: ${info.rainfall.stationName} (${info.rainfall.distanceKm} km away)`
                     : `Station: ${info.rainfall.stationName}`}
@@ -275,14 +279,14 @@ export const AnalyticsDashboardPage: React.FC = () => {
 
             <div className="flex flex-wrap gap-6 text-sm">
               <div>
-                <span className="block text-xs font-medium text-slate-200">Latest Gauge Reading</span>
-                <span className="tabular-nums text-lg font-bold text-[#00D9FF]">
+                <span className="block text-xs font-semibold text-[#555555]">Latest Gauge Reading</span>
+                <span className="tabular-nums text-lg font-bold text-[#347F76]">
                   {info.rainfall.latestValueMm !== null ? `${info.rainfall.latestValueMm} mm` : 'Unavailable'}
                 </span>
               </div>
               <div>
-                <span className="block text-xs font-medium text-slate-200">District Daily Mean</span>
-                <span className="tabular-nums text-lg font-bold text-[#F4FAFF]">
+                <span className="block text-xs font-semibold text-[#555555]">District Daily Mean</span>
+                <span className="tabular-nums text-lg font-bold text-[#202020]">
                   {info.rainfall.districtDailyAverageMm !== null
                     ? `${info.rainfall.districtDailyAverageMm} mm`
                     : 'Unavailable'}
@@ -295,25 +299,28 @@ export const AnalyticsDashboardPage: React.FC = () => {
             {hasDailyRain ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dailyRainData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.14)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E8E9E6" />
                   <XAxis
                     dataKey="date"
-                    tick={{ fontSize: 11, fill: '#e2e8f0', fontWeight: 500 }}
+                    stroke="#E8E9E6"
+                    tick={{ fontSize: 11, fill: '#454545', fontWeight: 500 }}
                     tickFormatter={(v: string) => v.slice(5)}
                   />
-                  <YAxis tick={{ fontSize: 11, fill: '#e2e8f0', fontWeight: 500 }} unit=" mm" />
+                  <YAxis stroke="#E8E9E6" tick={{ fontSize: 11, fill: '#454545', fontWeight: 500 }} unit=" mm" />
                   <RechartsTooltip
                     contentStyle={{
-                      backgroundColor: '#040915',
-                      borderColor: 'rgba(0,217,255,0.5)',
-                      color: '#F4FAFF',
+                      backgroundColor: '#FFFFFF',
+                      borderColor: '#E8E9E6',
+                      borderRadius: '10px',
+                      color: '#202020',
                       fontSize: 12,
-                      fontWeight: 500,
+                      fontWeight: 600,
+                      boxShadow: '0 4px 14px rgba(32,32,32,0.08)',
                     }}
                   />
                   <Bar
                     dataKey="rainfall_mean_mm"
-                    fill="#00D9FF"
+                    fill="#347F76"
                     radius={[4, 4, 0, 0]}
                     name="District Daily Mean (mm)"
                   />
@@ -322,42 +329,45 @@ export const AnalyticsDashboardPage: React.FC = () => {
             ) : hasHourlyRain ? (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={hourlyRainData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.14)" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E8E9E6" />
                   <XAxis
                     dataKey="timestamp"
-                    tick={{ fontSize: 11, fill: '#e2e8f0', fontWeight: 500 }}
+                    stroke="#E8E9E6"
+                    tick={{ fontSize: 11, fill: '#454545', fontWeight: 500 }}
                     tickFormatter={(v: string) => v.slice(5, 16)}
                   />
-                  <YAxis tick={{ fontSize: 11, fill: '#e2e8f0', fontWeight: 500 }} unit=" mm" />
+                  <YAxis stroke="#E8E9E6" tick={{ fontSize: 11, fill: '#454545', fontWeight: 500 }} unit=" mm" />
                   <RechartsTooltip
                     contentStyle={{
-                      backgroundColor: '#040915',
-                      borderColor: 'rgba(0,217,255,0.5)',
-                      color: '#F4FAFF',
+                      backgroundColor: '#FFFFFF',
+                      borderColor: '#E8E9E6',
+                      borderRadius: '10px',
+                      color: '#202020',
                       fontSize: 12,
-                      fontWeight: 500,
+                      fontWeight: 600,
+                      boxShadow: '0 4px 14px rgba(32,32,32,0.08)',
                     }}
                   />
                   <Bar
                     dataKey="value"
-                    fill="#00D9FF"
+                    fill="#347F76"
                     radius={[4, 4, 0, 0]}
                     name="Gauge Rainfall (mm)"
                   />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <div className="flex h-full items-center justify-center rounded-xl border border-white/15 bg-[#050a18]/90 text-sm font-medium text-slate-200">
+              <div className="flex h-full items-center justify-center rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] text-sm font-medium text-[#555555]">
                 Rainfall time-series data is unavailable for this location.
               </div>
             )}
           </div>
 
-          <div className="mt-4 flex flex-col justify-between gap-1 border-t border-[#00D9FF]/15 pt-3 text-xs font-medium text-slate-200 sm:flex-row">
+          <div className="mt-4 flex flex-col justify-between gap-1 border-t border-[#E8E9E6] pt-3 text-xs font-medium text-[#555555] sm:flex-row">
             <span>
               Source: IMD 0.25° Gridded Rainfall ({info.rainfall.archiveRange ? `${info.rainfall.archiveRange[0]} to ${info.rainfall.archiveRange[1]}` : 'Archive unavailable locally'}) &amp; Telangana Rainfall Telemetry
             </span>
-            <span className="tabular-nums text-[#F4FAFF]">
+            <span className="tabular-nums font-semibold text-[#202020]">
               Latest gauge timestamp: {info.rainfall.latestTimestamp} (Archived)
             </span>
           </div>
@@ -366,28 +376,29 @@ export const AnalyticsDashboardPage: React.FC = () => {
         {/* 3. WATER-LEVEL MONITORING & 4. RIVER DISCHARGE */}
         <motion.div
           initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
+          animate="visible"
           variants={scrollStaggerVariants}
           className="grid grid-cols-1 gap-8 lg:grid-cols-2"
         >
           {/* 3. WATER-LEVEL MONITORING */}
           <SpatialCard
             revealMode="none"
+            floatSeed={3}
+            floatAmplitude={3.5}
             variants={scrollRiseVariants}
             tiltDegrees={1.4}
             aria-labelledby="heading-water-level"
-            className="flex flex-col justify-between rounded-3xl border border-white/20 bg-[#050a18]/90 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl transition-colors hover:border-white/35 sm:p-7"
+            className="flex flex-col justify-between rounded-2xl border border-[#E8E9E6] bg-white p-6 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#277FA8]/40 sm:p-7"
           >
             <div>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <Waves className="h-6 w-6 text-[#00D9FF]" />
+                  <Waves className="h-6 w-6 text-[#277FA8]" />
                   <div>
-                    <h2 id="heading-water-level" className="text-base font-bold tracking-wide text-[#F4FAFF] sm:text-lg">
+                    <h2 id="heading-water-level" className="font-sans text-lg font-semibold leading-[1.2] tracking-tight text-[#202020] sm:text-xl">
                       Water-Level Monitoring
                     </h2>
-                    <p className="text-xs font-medium text-slate-200">
+                    <p className="text-xs font-medium text-[#454545]">
                       {info.waterLevel.stationName}
                       {info.waterLevel.riverName ? ` · ${info.waterLevel.riverName}` : ''}
                       {info.waterLevel.distanceKm !== null ? ` (${info.waterLevel.distanceKm} km away)` : ''}
@@ -396,8 +407,8 @@ export const AnalyticsDashboardPage: React.FC = () => {
                 </div>
 
                 <div className="text-right">
-                  <span className="block text-xs font-medium text-slate-200">Latest Level</span>
-                  <span className="tabular-nums text-lg font-bold text-[#00D9FF]">
+                  <span className="block text-xs font-semibold text-[#555555]">Latest Level</span>
+                  <span className="tabular-nums text-lg font-bold text-[#277FA8]">
                     {info.waterLevel.latestLevelM !== null ? `${info.waterLevel.latestLevelM.toFixed(2)} m` : 'Unavailable'}
                   </span>
                 </div>
@@ -407,43 +418,46 @@ export const AnalyticsDashboardPage: React.FC = () => {
                 {waterSeries.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={waterSeries}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.14)" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E8E9E6" />
                       <XAxis
                         dataKey="timestamp"
-                        tick={{ fontSize: 10, fill: '#e2e8f0', fontWeight: 500 }}
+                        stroke="#E8E9E6"
+                        tick={{ fontSize: 10, fill: '#454545', fontWeight: 500 }}
                         tickFormatter={(v: string) => v.slice(5, 16)}
                       />
-                      <YAxis domain={['auto', 'auto']} tick={{ fontSize: 10, fill: '#e2e8f0', fontWeight: 500 }} unit=" m" />
+                      <YAxis domain={['auto', 'auto']} stroke="#E8E9E6" tick={{ fontSize: 10, fill: '#454545', fontWeight: 500 }} unit=" m" />
                       <RechartsTooltip
                         contentStyle={{
-                          backgroundColor: '#040915',
-                          borderColor: 'rgba(0,217,255,0.5)',
-                          color: '#F4FAFF',
+                          backgroundColor: '#FFFFFF',
+                          borderColor: '#E8E9E6',
+                          borderRadius: '10px',
+                          color: '#202020',
                           fontSize: 12,
-                          fontWeight: 500,
+                          fontWeight: 600,
+                          boxShadow: '0 4px 14px rgba(32,32,32,0.08)',
                         }}
                       />
                       <Area
                         type="monotone"
                         dataKey="value"
-                        stroke="#00D9FF"
-                        fill="#00D9FF"
-                        fillOpacity={0.22}
+                        stroke="#277FA8"
+                        fill="#277FA8"
+                        fillOpacity={0.14}
                         name="Water Level (m)"
                       />
                     </AreaChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="flex h-full items-center justify-center rounded-xl border border-white/15 bg-[#050a18]/90 text-sm font-medium text-slate-200">
+                  <div className="flex h-full items-center justify-center rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] text-sm font-medium text-[#555555]">
                     Water-level time-series data is unavailable for this station.
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="mt-4 space-y-1 border-t border-[#00D9FF]/15 pt-3 text-xs font-medium text-slate-200">
+            <div className="mt-4 space-y-1 border-t border-[#E8E9E6] pt-3 text-xs font-medium text-[#555555]">
               <div>Source: Telangana River Water-Level Telemetry</div>
-              <div className="tabular-nums text-[#F4FAFF]">
+              <div className="tabular-nums font-semibold text-[#202020]">
                 Latest timestamp: {info.waterLevel.latestTimestamp} (Archived)
               </div>
             </div>
@@ -452,20 +466,22 @@ export const AnalyticsDashboardPage: React.FC = () => {
           {/* 4. RIVER DISCHARGE */}
           <SpatialCard
             revealMode="none"
+            floatSeed={5}
+            floatAmplitude={3.5}
             variants={scrollRiseVariants}
             tiltDegrees={1.4}
             aria-labelledby="heading-river-discharge"
-            className="flex flex-col justify-between rounded-3xl border border-white/20 bg-[#050a18]/90 p-6 shadow-[0_20px_50px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-2xl transition-colors hover:border-white/35 sm:p-7"
+            className="flex flex-col justify-between rounded-2xl border border-[#E8E9E6] bg-white p-6 shadow-[0_1px_2px_rgba(32,32,32,0.03)] transition-colors hover:border-[#347F76]/35 sm:p-7"
           >
             <div>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <Activity className="h-6 w-6 text-[#00D9FF]" />
+                  <Activity className="h-6 w-6 text-[#347F76]" />
                   <div>
-                    <h2 id="heading-river-discharge" className="text-base font-bold tracking-wide text-[#F4FAFF] sm:text-lg">
+                    <h2 id="heading-river-discharge" className="font-sans text-lg font-semibold leading-[1.2] tracking-tight text-[#202020] sm:text-xl">
                       River Discharge
                     </h2>
-                    <p className="text-xs font-medium text-slate-200">
+                    <p className="text-xs font-medium text-[#454545]">
                       {info.historicalDischargeNote.stationName}
                       {info.historicalDischargeNote.riverName
                         ? ` · ${info.historicalDischargeNote.riverName}`
@@ -478,8 +494,8 @@ export const AnalyticsDashboardPage: React.FC = () => {
                 </div>
 
                 <div className="text-right">
-                  <span className="block text-xs font-medium text-slate-200">Latest Archived Flow</span>
-                  <span className="tabular-nums text-lg font-bold text-[#00D9FF]">
+                  <span className="block text-xs font-semibold text-[#555555]">Latest Archived Flow</span>
+                  <span className="tabular-nums text-lg font-bold text-[#347F76]">
                     {info.historicalDischargeNote.latestValueM3s !== null
                       ? `${info.historicalDischargeNote.latestValueM3s.toFixed(2)} m³/s`
                       : 'Unavailable'}
@@ -491,44 +507,47 @@ export const AnalyticsDashboardPage: React.FC = () => {
                 {dischargeSeries.length > 0 ? (
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={dischargeSeries}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.14)" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#E8E9E6" />
                       <XAxis
                         dataKey="timestamp"
-                        tick={{ fontSize: 10, fill: '#e2e8f0', fontWeight: 500 }}
+                        stroke="#E8E9E6"
+                        tick={{ fontSize: 10, fill: '#454545', fontWeight: 500 }}
                         tickFormatter={(v: string) => v.slice(2, 10)}
                       />
-                      <YAxis tick={{ fontSize: 10, fill: '#e2e8f0', fontWeight: 500 }} unit=" m³/s" />
+                      <YAxis stroke="#E8E9E6" tick={{ fontSize: 10, fill: '#454545', fontWeight: 500 }} unit=" m³/s" />
                       <RechartsTooltip
                         contentStyle={{
-                          backgroundColor: '#040915',
-                          borderColor: 'rgba(0,217,255,0.5)',
-                          color: '#F4FAFF',
+                          backgroundColor: '#FFFFFF',
+                          borderColor: '#E8E9E6',
+                          borderRadius: '10px',
+                          color: '#202020',
                           fontSize: 12,
-                          fontWeight: 500,
+                          fontWeight: 600,
+                          boxShadow: '0 4px 14px rgba(32,32,32,0.08)',
                         }}
                       />
                       <Bar
                         dataKey="value"
-                        fill="#00D9FF"
+                        fill="#347F76"
                         radius={[3, 3, 0, 0]}
                         name="River Discharge (m³/s)"
                       />
                     </BarChart>
                   </ResponsiveContainer>
                 ) : (
-                  <div className="flex h-full items-center justify-center rounded-xl border border-white/15 bg-[#050a18]/90 text-sm font-medium text-slate-200">
+                  <div className="flex h-full items-center justify-center rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] text-sm font-medium text-[#555555]">
                     River discharge time-series data is unavailable for this station.
                   </div>
                 )}
               </div>
             </div>
 
-            <div className="mt-4 space-y-1 border-t border-[#00D9FF]/15 pt-3 text-xs font-medium text-slate-200">
-              <div className="flex items-center gap-1.5 text-amber-300">
+            <div className="mt-4 space-y-1 border-t border-[#E8E9E6] pt-3 text-xs font-medium text-[#555555]">
+              <div className="flex items-center gap-1.5 font-semibold text-[#277FA8]">
                 <Droplets className="h-3.5 w-3.5 shrink-0" />
                 <span>Historical Archive Only ({info.historicalDischargeNote.dateRange}) — Not Current</span>
               </div>
-              <div className="tabular-nums text-[#F4FAFF]">
+              <div className="tabular-nums font-semibold text-[#202020]">
                 Latest archived timestamp: {info.historicalDischargeNote.latestTimestamp} ({info.historicalDischargeNote.obsCount} records)
               </div>
             </div>

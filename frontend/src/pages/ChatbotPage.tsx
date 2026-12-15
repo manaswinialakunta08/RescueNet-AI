@@ -52,33 +52,33 @@ export const ChatbotPage: React.FC = () => {
   };
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-[#020308] text-white">
-      <FloatingAtmosphere variant="minimal" showEclipseRing />
+    <div className="relative flex h-full w-full flex-col overflow-hidden bg-white text-[#202020]">
+      <FloatingAtmosphere variant="minimal" />
 
-      {/* Minimal Header */}
+      {/* Minimal Claude-Style Header */}
       <motion.div
         initial="hidden"
         animate="visible"
         variants={pageRevealVariants}
-        className="relative z-10 border-b border-white/15 bg-[#040814]/90 backdrop-blur-md"
+        className="relative z-10 border-b border-[#E8E9E6] bg-white/95 backdrop-blur-sm"
       >
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
           <div className="flex flex-wrap items-center gap-3">
-            <h1 className="text-lg font-bold tracking-wide text-[#F4FAFF] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-xl">
+            <h1 className="font-serif text-lg font-bold leading-[1.12] tracking-[-0.025em] text-[#202020] sm:text-xl">
               Ask RescueNet AI
             </h1>
             {selectedLocation ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#060d1f]/90 px-3 py-1 text-xs font-medium text-[#F4FAFF]">
-                <MapPin className="h-3.5 w-3.5 text-[#00D9FF]" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCEFEB] bg-[#DCEFEB]/75 px-3 py-1 text-xs font-semibold text-[#347F76]">
+                <MapPin className="h-3.5 w-3.5 text-[#347F76]" />
                 {selectedLocation.place_name || selectedLocation.district}
               </span>
             ) : (
               <motion.div {...buttonLift}>
                 <Link
                   to="/map"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#060d1f]/90 px-3 py-1 text-xs font-medium text-[#F4FAFF] transition hover:border-[#00D9FF]/60 hover:text-[#00D9FF]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E9E6] bg-[#F7F7F5] px-3 py-1 text-xs font-semibold text-[#454545] transition hover:border-[#347F76]/40 hover:bg-[#DCEFEB]/40 hover:text-[#202020]"
                 >
-                  <MapPin className="h-3.5 w-3.5 text-[#00D9FF]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#347F76]" />
                   Select location
                 </Link>
               </motion.div>
@@ -90,9 +90,9 @@ export const ChatbotPage: React.FC = () => {
               type="button"
               onClick={clearChat}
               {...buttonLift}
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#060d1f]/90 px-3 py-1.5 text-xs font-semibold text-slate-100 transition hover:border-white/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E9E6] bg-[#F7F7F5] px-3 py-1.5 text-xs font-semibold text-[#454545] transition hover:bg-[#E8E9E6]/60 hover:text-[#202020]"
             >
-              <Trash2 className="h-3.5 w-3.5 text-[#00D9FF]" />
+              <Trash2 className="h-3.5 w-3.5 text-[#555555]" />
               Clear
             </motion.button>
           )}
@@ -102,12 +102,12 @@ export const ChatbotPage: React.FC = () => {
       {/* Centered Welcome State or Spacious Conversation Area */}
       {chatMessages.length === 0 && !sending ? (
         <div className="relative z-10 flex flex-1 items-center justify-center px-4 text-center">
-          <SpatialFloat seed={1} amplitude={4}>
+          <SpatialFloat seed={1} amplitude={3.5}>
             <motion.p
               initial="hidden"
               animate="visible"
               variants={pageRevealVariants}
-              className="rounded-3xl bg-[#020308]/72 px-7 py-4 text-xl font-bold tracking-wide text-[#F4FAFF] shadow-[0_12px_36px_rgba(0,0,0,0.75)] backdrop-blur-md drop-shadow-[0_2px_16px_rgba(0,0,0,0.95)] sm:text-2xl"
+              className="rounded-2xl border border-[#E8E9E6] bg-[#F7F7F5] px-7 py-4 text-xl font-semibold tracking-tight text-[#202020] shadow-sm sm:text-2xl"
             >
               Hello! How can I help you?
             </motion.p>
@@ -117,7 +117,7 @@ export const ChatbotPage: React.FC = () => {
         <div className="relative z-10 flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
           <div className="mx-auto flex max-w-3xl flex-col space-y-6">
             <AnimatePresence initial={false}>
-              {chatMessages.map((msg) => {
+              {chatMessages.map((msg, idx) => {
                 const isUser = msg.role === 'user';
                 return (
                   <motion.div
@@ -128,24 +128,26 @@ export const ChatbotPage: React.FC = () => {
                     className={`flex items-start gap-3.5 ${isUser ? 'justify-end' : 'justify-start'}`}
                   >
                     {!isUser && (
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-[#060d1f]/90 text-[#00D9FF]">
+                      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DCEFEB] bg-[#DCEFEB]/70 text-[#347F76]">
                         <Bot className="h-4 w-4" />
                       </div>
                     )}
 
-                    <div
-                      className={`max-w-[82%] rounded-2xl px-4 py-3.5 text-sm font-medium leading-relaxed text-[#F4FAFF] shadow-[0_12px_32px_rgba(0,0,0,0.75)] backdrop-blur-xl sm:text-[15px] ${
-                        isUser
-                          ? 'border border-[#00D9FF]/40 bg-[#081a30]/92'
-                          : 'border border-white/20 bg-[#060d1f]/92'
-                      }`}
-                    >
-                      <div className="whitespace-pre-line">{msg.content}</div>
-                    </div>
+                    <SpatialFloat seed={idx + 2} amplitude={2}>
+                      <div
+                        className={`text-sm leading-relaxed text-[#202020] transition-transform duration-200 hover:-translate-y-0.5 sm:text-[15px] ${
+                          isUser
+                            ? 'max-w-xl rounded-2xl border border-[#E8E9E6] bg-[#F7F7F5] px-4 py-3 font-medium text-[#202020]'
+                            : 'max-w-2xl py-1 font-medium text-[#202020]'
+                        }`}
+                      >
+                        <div className="whitespace-pre-line">{msg.content}</div>
+                      </div>
+                    </SpatialFloat>
 
                     {isUser && (
-                      <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-[#060d1f]/90 text-[#00D9FF]">
-                        <User className="h-4 w-4 text-[#00D9FF]" />
+                      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#E8E9E6] bg-[#F7F7F5] text-[#454545]">
+                        <User className="h-4 w-4" />
                       </div>
                     )}
                   </motion.div>
@@ -160,10 +162,10 @@ export const ChatbotPage: React.FC = () => {
                   animate="visible"
                   className="flex items-start gap-3.5"
                 >
-                  <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-white/25 bg-[#060d1f]/90 text-[#00D9FF]">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DCEFEB] bg-[#DCEFEB]/70 text-[#347F76]">
                     <Bot className="h-4 w-4" />
                   </div>
-                  <div className="rounded-2xl border border-white/20 bg-[#060d1f]/92 px-4 py-3 text-sm font-medium text-slate-100">
+                  <div className="py-1 text-sm font-medium text-[#555555]">
                     Thinking...
                   </div>
                 </motion.div>
@@ -175,35 +177,37 @@ export const ChatbotPage: React.FC = () => {
         </div>
       )}
 
-      {/* Message Input Fixed at the Bottom */}
-      <div className="relative z-10 border-t border-white/15 bg-[#040814]/92 px-4 py-4 backdrop-blur-md sm:px-6">
+      {/* Elegant Rounded Input Composer */}
+      <div className="relative z-10 border-t border-[#E8E9E6] bg-white/95 px-4 py-4 sm:px-6">
         <div className="mx-auto max-w-3xl">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void handleSend();
-            }}
-            className="flex items-center gap-2.5 rounded-full border border-white/25 bg-[#060d1f]/95 p-2 shadow-[0_14px_38px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)] transition focus-within:border-[#00D9FF]/75 focus-within:shadow-[0_14px_42px_rgba(0,217,255,0.2)]"
-          >
-            <input
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Type your message..."
-              aria-label="Ask RescueNet AI"
-              className="flex-1 bg-transparent px-4 py-2 text-sm font-medium text-[#F4FAFF] placeholder-slate-300 focus:outline-none sm:text-[15px]"
-            />
-            <motion.button
-              type="submit"
-              disabled={!input.trim() || sending}
-              aria-label="Send message"
-              {...buttonLift}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2.5 text-sm font-bold tracking-wide text-[#020308] shadow-[0_0_20px_rgba(255,255,255,0.28)] transition hover:bg-[#F4FAFF] disabled:opacity-45"
+          <SpatialFloat seed={3} amplitude={2}>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void handleSend();
+              }}
+              className="flex items-center gap-2 rounded-2xl border border-[#E8E9E6] bg-white p-2 shadow-[0_2px_10px_rgba(32,32,32,0.03)] transition hover:-translate-y-0.5 focus-within:border-[#347F76]/60 focus-within:shadow-[0_4px_14px_rgba(32,32,32,0.06)]"
             >
-              <Send className="h-4 w-4" />
-              <span className="hidden sm:inline">Send</span>
-            </motion.button>
-          </form>
+              <input
+                type="text"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Type your message..."
+                aria-label="Ask RescueNet AI"
+                className="flex-1 bg-transparent px-3.5 py-2 text-sm font-medium text-[#202020] placeholder-[#686868] focus:outline-none sm:text-[15px]"
+              />
+              <motion.button
+                type="submit"
+                disabled={!input.trim() || sending}
+                aria-label="Send message"
+                {...buttonLift}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#347F76] px-4 text-xs font-semibold text-white transition hover:bg-[#2B6B63] disabled:bg-[#E8E9E6] disabled:text-[#777777]"
+              >
+                <Send className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Send</span>
+              </motion.button>
+            </form>
+          </SpatialFloat>
         </div>
       </div>
     </div>

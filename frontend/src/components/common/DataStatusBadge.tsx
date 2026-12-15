@@ -2,12 +2,12 @@ import React from 'react';
 import type { DataProvenanceTag } from '../../types/api';
 
 const STYLE_MAP: Record<DataProvenanceTag, string> = {
-  'Current observation': 'border-emerald-400/35 bg-emerald-500/10 text-emerald-200',
-  'Archived observation': 'border-sky-400/35 bg-sky-500/10 text-sky-200',
-  Forecast: 'border-cyan-400/40 bg-cyan-500/15 text-cyan-200',
-  'Historical record': 'border-slate-500/40 bg-slate-800/80 text-slate-200',
-  'Official reference': 'border-teal-400/35 bg-teal-500/10 text-teal-200',
-  Unavailable: 'border-amber-400/35 bg-amber-500/10 text-amber-200',
+  'Current observation': 'border-[#DCEFEB] bg-[#DCEFEB] text-[#347F76]',
+  'Archived observation': 'border-[#E8F2F7] bg-[#E8F2F7] text-[#277FA8]',
+  Forecast: 'border-[#DCEFEB] bg-[#DCEFEB]/80 text-[#347F76]',
+  'Historical record': 'border-[#E8E9E6] bg-[#F7F7F5] text-[#454545]',
+  'Official reference': 'border-[#E8F2F7] bg-[#E8F2F7]/85 text-[#277FA8]',
+  Unavailable: 'border-[#E8E9E6] bg-[#F7F7F5] text-[#555555]',
 };
 
 export const DataStatusBadge: React.FC<{ label: DataProvenanceTag; detail?: string }> = ({
