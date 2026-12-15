@@ -1,7 +1,16 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ChevronDown, X } from 'lucide-react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Compass,
+  Loader2,
+  MapPin,
+  RefreshCw,
+  X,
+} from 'lucide-react';
 import { useRescueNet } from '../context/RescueNetContext';
 import {
   loadVerifiedAdminHierarchy,
@@ -15,9 +24,8 @@ import type {
   TelanganaAdminHierarchy,
 } from '../types/api';
 import { computeFeatureCentroid, findDistrictForCoordinates } from '../utils/geo';
-import { FloatingAtmosphere } from '../components/motion/FloatingAtmosphere';
 import { Navigation3DMap, type NavigationFocusTarget } from '../components/maps/Navigation3DMap';
-import { SMOOTH_EASE, SPATIAL_SPRING } from '../components/motion/spatialMotionPresets';
+import { SMOOTH_EASE } from '../components/motion/spatialMotionPresets';
 
 interface AutocompleteOption {
   id: string;
@@ -35,12 +43,15 @@ interface AutocompleteOption {
 interface AutocompleteFieldProps {
   id: string;
   label: string;
+  stepNumber?: string;
   placeholder: string;
   value: string;
   options: AutocompleteOption[];
   minCharsToShow: number;
   maxItems?: number;
   selectedLabel?: string | null;
+  helperBadge?: string | null;
+  isSelected?: boolean;
   promptWhenShort?: string;
   emptyMessage: string;
   disabled?: boolean;
@@ -50,12 +61,6 @@ interface AutocompleteFieldProps {
 }
 
 const MAX_VISIBLE_SUGGESTIONS = 15;
-
-const HEADING_WORDS = [
-  { text: 'SELECT', accent: false, glowIndices: [0, 5] },
-  { text: 'YOUR', accent: false, glowIndices: [] },
-  { text: 'LOCATION', accent: true, glowIndices: [0, 3, 7] },
-];
 
 // Verified alternate spellings for Telangana LGD districts
 const DISTRICT_SEARCH_ALIASES: Record<string, string[]> = {
@@ -121,12 +126,15 @@ export function filterAutocompleteOptions(
 const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
   id,
   label,
+  stepNumber,
   placeholder,
   value,
   options,
   minCharsToShow,
   maxItems = MAX_VISIBLE_SUGGESTIONS,
   selectedLabel = null,
+  helperBadge = null,
+  isSelected = false,
   promptWhenShort,
   emptyMessage,
   disabled = false,
@@ -217,13 +225,42 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
   };
 
   return (
-    <div ref={containerRef} className="flex flex-col">
-      <label
-        htmlFor={id}
-        className="mb-2 text-sm font-semibold tracking-wide text-[#F4FAFF]"
-      >
-        {label}
-      </label>
+    <div ref={containerRef} className="relative flex flex-col focus-within:z-40">
+      <div className="mb-1.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          {stepNumber && (
+            <span
+              className={`inline-flex h-5 min-w-[20px] items-center justify-center rounded-md px-1.5 text-[11px] font-semibold transition-colors ${
+                isSelected
+                  ? 'bg-teal-500/20 text-teal-300 ring-1 ring-teal-400/40'
+                  : disabled
+                    ? 'bg-[#0F243D] text-slate-500'
+                    : 'bg-[#122B49] text-sky-300 ring-1 ring-sky-400/30'
+              }`}
+            >
+              {isSelected ? <Check className="h-3 w-3" /> : stepNumber}
+            </span>
+          )}
+          <label
+            htmlFor={id}
+            className={`text-sm font-semibold tracking-wide transition-colors ${
+              disabled ? 'text-slate-400' : 'text-[#F4FAFF]'
+            }`}
+          >
+            {label}
+          </label>
+        </div>
+
+        {helperBadge && (
+          <span
+            className={`text-xs font-medium ${
+              isSelected ? 'text-teal-300' : 'text-slate-400'
+            }`}
+          >
+            {helperBadge}
+          </span>
+        )}
+      </div>
 
       <div className="relative">
         <input
@@ -250,10 +287,16 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
             onInputChange(e.target.value);
             setOpen(true);
           }}
-          className="h-12 w-full rounded-xl border border-white/25 bg-[#030712]/95 pl-4 pr-14 text-base font-medium text-[#F4FAFF] placeholder-slate-300 shadow-[inset_0_2px_8px_rgba(0,0,0,0.75)] transition duration-200 hover:border-white/45 focus:border-[#00D9FF]/80 focus:bg-[#050b18] focus:shadow-[0_0_20px_rgba(0,217,255,0.22)] focus:outline-none disabled:cursor-not-allowed disabled:opacity-45"
+          className={`h-11 w-full rounded-xl border pl-3.5 pr-14 text-sm font-medium transition-colors duration-150 focus:outline-none sm:text-[15px] ${
+            disabled
+              ? 'cursor-not-allowed border-[#162C46] bg-[#06101E] text-slate-500 placeholder-slate-500'
+              : isSelected
+                ? 'border-teal-400/55 bg-[#091D35] text-[#F4FAFF] placeholder-slate-400 hover:border-teal-400/80 focus:border-teal-300 focus:ring-2 focus:ring-teal-400/20'
+                : 'border-[#24466E] bg-[#071426] text-[#F4FAFF] placeholder-slate-400 hover:border-sky-400/55 focus:border-teal-400 focus:bg-[#09192F] focus:ring-2 focus:ring-teal-400/20'
+          }`}
         />
 
-        <div className="absolute inset-y-0 right-3 flex items-center gap-1">
+        <div className="absolute inset-y-0 right-2.5 flex items-center gap-0.5">
           {value && !disabled && (
             <button
               type="button"
@@ -264,9 +307,9 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
                 setOpen(false);
                 setActiveIndex(-1);
               }}
-              className="rounded-lg p-1 text-slate-200 transition hover:bg-white/10 hover:text-white"
+              className="rounded-lg p-1.5 text-slate-300 transition hover:bg-[#143052] hover:text-white"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
           <button
@@ -282,10 +325,10 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
                 openDropdown();
               }
             }}
-            className="rounded-lg p-1 text-[#00D9FF]/80 transition hover:text-[#00D9FF] disabled:opacity-40"
+            className="rounded-lg p-1.5 text-teal-300/85 transition hover:text-teal-200 disabled:text-slate-600"
           >
             <ChevronDown
-              className={`h-5 w-5 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+              className={`h-4 w-4 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
             />
           </button>
         </div>
@@ -296,26 +339,26 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
               id={`${id}-listbox`}
               role="listbox"
               aria-label={label}
-              initial={{ opacity: 0, y: -6, scale: 0.985 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -4, scale: 0.985 }}
-              transition={{ duration: 0.18, ease: SMOOTH_EASE }}
-              className="absolute left-0 right-0 top-full z-40 mt-2 max-h-64 overflow-y-auto rounded-2xl border border-white/30 bg-[#050b1a]/98 p-1.5 shadow-2xl backdrop-blur-xl"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.14, ease: SMOOTH_EASE }}
+              className="absolute left-0 right-0 top-full z-50 mt-1.5 max-h-60 w-full overflow-y-auto rounded-xl border border-[#24466E] bg-[#08172B] p-1.5 shadow-[0_16px_36px_rgba(2,6,23,0.8)]"
             >
               {needsMoreChars ? (
-                <li className="px-3.5 py-3 text-sm font-medium text-slate-200">
+                <li className="px-3 py-2.5 text-xs font-medium text-slate-300 sm:text-sm">
                   {promptWhenShort || `Type at least ${minCharsToShow} letters to search.`}
                 </li>
               ) : filtered.length > 0 ? (
                 filtered.map((opt, idx) => {
-                  const isSelected = normalizeSearchText(opt.label) === normalizeSearchText(value);
+                  const isItemSelected = normalizeSearchText(opt.label) === normalizeSearchText(value);
                   const isHighlighted = idx === activeIndex;
                   return (
                     <li
                       key={opt.id}
                       id={`${id}-option-${idx}`}
                       role="option"
-                      aria-selected={isSelected || isHighlighted}
+                      aria-selected={isItemSelected || isHighlighted}
                     >
                       <button
                         type="button"
@@ -324,22 +367,28 @@ const AutocompleteField: React.FC<AutocompleteFieldProps> = ({
                           setOpen(false);
                           setActiveIndex(-1);
                         }}
-                        className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-left text-sm transition ${
-                          isHighlighted
-                            ? 'bg-white/15 text-[#F4FAFF]'
-                            : 'text-[#F4FAFF] hover:bg-white/10 hover:text-white'
+                        className={`flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2.5 text-left text-sm transition-colors ${
+                          isItemSelected
+                            ? 'bg-teal-500/15 text-teal-200'
+                            : isHighlighted
+                              ? 'bg-[#122D4F] text-[#F4FAFF]'
+                              : 'text-[#F4FAFF] hover:bg-[#102744]'
                         }`}
                       >
-                        <span className="font-semibold">{opt.label}</span>
+                        <span className="truncate font-medium">{opt.label}</span>
                         {opt.meta && (
-                          <span className="ml-3 shrink-0 text-xs font-medium text-[#00D9FF]">{opt.meta}</span>
+                          <span className="shrink-0 text-xs font-medium text-teal-300/90">
+                            {opt.meta}
+                          </span>
                         )}
                       </button>
                     </li>
                   );
                 })
               ) : (
-                <li className="px-3.5 py-3 text-sm font-medium text-slate-200">{emptyMessage}</li>
+                <li className="px-3 py-2.5 text-xs font-medium text-slate-300 sm:text-sm">
+                  {emptyMessage}
+                </li>
               )}
             </motion.ul>
           )}
@@ -811,273 +860,314 @@ export const LocationSelectionPage: React.FC = () => {
     navigate('/dashboard');
   };
 
-  const shouldReduceMotion = useReducedMotion();
-  const CONTROLLED_SPRING = SPATIAL_SPRING;
-  const GLASS_CARD_CLASS =
-    'pointer-events-auto relative w-[92%] sm:w-[78%] md:w-[44%] lg:w-[42%] rounded-2xl border border-white/25 bg-[#050a18]/90 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl transition-colors duration-200 hover:border-white/45 hover:shadow-[0_24px_55px_rgba(0,217,255,0.16)] focus-within:z-50 focus-within:border-[#00D9FF]/60';
+  const shouldReduceMotion = Boolean(useReducedMotion());
+  const loadedDistrictCount = staticData?.districts.features.length ?? 0;
+  const loadedStationCount = staticData
+    ? staticData.stations.rainfall.length +
+      staticData.stations.water_level.length +
+      staticData.stations.discharge.length
+    : 0;
+
+  const activeLocationLabel = activeVillageOpt
+    ? `${activeVillageOpt.label}, ${activeMandalEntry?.name}, ${activeDistrictEntry?.name}`
+    : activeMandalEntry
+      ? `${activeMandalEntry.name} Mandal, ${activeDistrictEntry?.name}`
+      : activeDistrictEntry
+        ? `${activeDistrictEntry.name} District, Telangana`
+        : 'Telangana State Overview';
 
   return (
     <div
-      className="relative h-full w-full overflow-x-hidden overflow-y-auto bg-[#020308] text-white"
-      style={{ perspective: '1200px' }}
+      className="relative h-full w-full overflow-x-hidden overflow-y-auto bg-[#071426] text-[#F4FAFF]"
+      style={{
+        backgroundImage:
+          'radial-gradient(circle at 85% 15%, rgba(20, 184, 166, 0.08), transparent 42%), radial-gradient(circle at 15% 85%, rgba(14, 165, 233, 0.07), transparent 45%)',
+      }}
     >
-      {/* Realistic 3D Watershed & Glowing Water-Stream Navigation Map Background */}
-      <Navigation3DMap
-        districts={staticData?.districts ?? null}
-        stations={staticData?.stations ?? null}
-        focusTarget={mapFocusTarget}
-        selectedCoords={mapSelectedCoords}
-        onCurrentLocation={handleCurrentLocation}
-      />
-
-      {/* Subtle blue-violet halo & atmospheric particles */}
-      <FloatingAtmosphere variant="minimal" showEclipseRing />
-
-      <LayoutGroup>
-        <div className="pointer-events-none relative z-10 mx-auto flex min-h-full max-w-5xl flex-col justify-center px-5 pb-8 pt-16 sm:px-8 sm:pt-10 lg:py-8">
-          {/* 1. Futuristic Top Heading with Staggered Per-Letter Animation */}
-          <motion.header
-            layout="position"
-            transition={CONTROLLED_SPRING}
-            className="pointer-events-auto mx-auto mb-6 w-fit max-w-full rounded-3xl bg-[#020308]/72 px-6 py-3 text-center shadow-[0_12px_36px_rgba(0,0,0,0.72)] backdrop-blur-md sm:mb-8"
-          >
-          <motion.h1
-            aria-label="SELECT YOUR LOCATION"
-            initial="hidden"
-            animate="visible"
-            variants={{
-              hidden: {},
-              visible: {
-                transition: { staggerChildren: shouldReduceMotion ? 0 : 0.035 },
-              },
-            }}
-            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-2xl font-bold uppercase tracking-[0.14em] sm:text-3xl lg:text-[2.35rem]"
-          >
-            {HEADING_WORDS.map((word) => (
-              <span key={word.text} className="inline-flex">
-                {word.text.split('').map((char, cIdx) => {
-                  const isGlow = word.accent || word.glowIndices.includes(cIdx);
-                  return (
-                    <motion.span
-                      key={`${word.text}-${cIdx}`}
-                      aria-hidden="true"
-                      variants={{
-                        hidden: shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, y: 18, rotateX: 38, scale: 0.9 },
-                        visible: {
-                          opacity: 1,
-                          y: 0,
-                          rotateX: 0,
-                          scale: 1,
-                          transition: { type: 'spring', stiffness: 210, damping: 22 },
-                        },
-                      }}
-                      className={`inline-block ${
-                        word.accent ? 'text-[#00D9FF]' : 'text-[#F4FAFF]'
-                      } ${isGlow ? 'drop-shadow-[0_2px_16px_rgba(0,217,255,0.6)]' : 'drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]'}`}
-                    >
-                      {char}
-                    </motion.span>
-                  );
-                })}
-              </span>
-            ))}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.45 }}
-            className="mx-auto mt-3 max-w-lg text-sm font-medium text-[#F4FAFF] drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] sm:text-base"
-          >
-            Choose a Telangana district, mandal, or village to explore local environmental conditions.
-          </motion.p>
-          </motion.header>
-
-        {/* Center 3D Glassmorphic Diagonal Zigzag Form Area */}
-        <motion.form
-          layout="position"
-          transition={CONTROLLED_SPRING}
-          onSubmit={handleSubmit}
-          noValidate
-          className="pointer-events-none w-full pb-2"
-        >
-          <div
-            className="mx-auto flex w-full max-w-4xl flex-col gap-5 sm:gap-6 md:gap-7"
-            style={{ transformStyle: 'preserve-3d' }}
-          >
-            {/* 1. District — LEFT side */}
-            <motion.div
-              key="step-district"
-              layout="position"
-              initial={
-                shouldReduceMotion
-                  ? { opacity: 0 }
-                  : { opacity: 0, x: 72, y: -16, rotateY: -16, rotateZ: 1.5 }
-              }
-              animate={{ opacity: 1, x: 0, y: 0, rotateY: 0, rotateZ: 0 }}
-              transition={CONTROLLED_SPRING}
-              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-              style={{ transformStyle: 'preserve-3d' }}
-              className={`${GLASS_CARD_CLASS} z-30 self-start`}
-            >
-              <AutocompleteField
-                id="district-select"
-                label="District"
-                placeholder="Select a district"
-                value={districtInput}
-                options={districtOptions}
-                minCharsToShow={0}
-                maxItems={40}
-                selectedLabel={activeDistrictEntry?.name ?? null}
-                emptyMessage="No matching Telangana district found."
-                onInputChange={handleDistrictChange}
-                onSelect={handleDistrictSelect}
-                onClear={() => handleDistrictChange('')}
-              />
-            </motion.div>
-
-            <AnimatePresence>
-              {/* 2. Mandal — RIGHT side, significantly lower than District */}
-              {isDistrictValid && (
-                <motion.div
-                  key="step-mandal"
-                  layout="position"
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, x: 72, y: -14, rotateY: -14, rotateZ: 1.5 }
-                  }
-                  animate={{ opacity: 1, x: 0, y: 0, rotateY: 0, rotateZ: 0 }}
-                  exit={{ opacity: 0, x: 24, transition: { duration: 0.15 } }}
-                  transition={CONTROLLED_SPRING}
-                  whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-                  style={{ transformStyle: 'preserve-3d' }}
-                  className={`${GLASS_CARD_CLASS} z-20 self-end`}
-                >
-                  <AutocompleteField
-                    id="mandal-select"
-                    label="Mandal"
-                    placeholder="Select or type mandal"
-                    value={mandalInput}
-                    options={mandalOptions}
-                    minCharsToShow={0}
-                    maxItems={35}
-                    selectedLabel={activeMandalEntry?.name ?? null}
-                    emptyMessage="No matching mandal found in this district."
-                    onInputChange={handleMandalChange}
-                    onSelect={handleMandalSelect}
-                    onClear={() => handleMandalChange('')}
-                  />
-                </motion.div>
-              )}
-
-              {/* 3. Place / Village — LEFT side, significantly lower than Mandal */}
-              {isMandalValid && (
-                <motion.div
-                  key="step-village"
-                  layout="position"
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: 52, rotateX: 14, scale: 0.96 }
-                  }
-                  animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 18, transition: { duration: 0.15 } }}
-                  transition={CONTROLLED_SPRING}
-                  whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-                  style={{ transformStyle: 'preserve-3d' }}
-                  className={`${GLASS_CARD_CLASS} z-10 self-start`}
-                >
-                  <AutocompleteField
-                    id="place-select"
-                    label="Place / Village"
-                    placeholder="Select or type place / village"
-                    value={villageInput}
-                    options={combinedVillageOptions}
-                    minCharsToShow={0}
-                    maxItems={25}
-                    selectedLabel={selectedVillageOpt?.label ?? null}
-                    emptyMessage="No matching village or place found in this mandal."
-                    onInputChange={(val) => {
-                      setVillageInput(val);
-                      setSelectedVillageOpt(null);
-                      setErrorMsg(null);
-                    }}
-                    onSelect={(opt) => {
-                      setVillageInput(opt.label);
-                      setSelectedVillageOpt(opt);
-                      setErrorMsg(null);
-                    }}
-                    onClear={() => {
-                      setVillageInput('');
-                      setSelectedVillageOpt(null);
-                      setRemotePlaceOptions([]);
-                      setErrorMsg(null);
-                    }}
-                  />
-                </motion.div>
-              )}
-            </AnimatePresence>
+      <div className="mx-auto flex min-h-full max-w-6xl flex-col justify-center px-4 pb-20 pt-6 sm:px-6 sm:py-8 lg:px-8">
+        {/* Top Header */}
+        <header className="mb-6 sm:mb-7">
+          <div className="inline-flex items-center gap-2 rounded-full border border-teal-400/25 bg-[#0B1E36] px-3 py-1 text-xs font-medium text-teal-300">
+            <MapPin className="h-3.5 w-3.5 text-teal-400" />
+            <span>Telangana Environmental &amp; Flood Monitoring</span>
           </div>
+          <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[#F4FAFF] sm:text-3xl">
+            Select Your Location
+          </h1>
+          <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-[15px]">
+            Choose a district, mandal, and village or place to explore local environmental conditions and flood data.
+          </p>
+        </header>
 
-          {(errorMsg || directoryError) && (
-            <div
-              role="alert"
-              className="pointer-events-auto mt-8 flex flex-col items-center gap-3 text-center text-sm font-medium text-amber-300"
-            >
-              <p>{directoryError || errorMsg}</p>
-              {directoryError && (
-                <button
-                  type="button"
-                  onClick={loadDirectories}
-                  className="rounded-full border border-white/30 bg-white/10 px-4 py-1.5 text-xs font-semibold text-white transition hover:border-white/60 hover:bg-white/20"
+        {/* Balanced Two-Column Workspace */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          {/* Left Panel: Structured Location Selection Form */}
+          <form
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col justify-between rounded-2xl border border-[#1E3A5F] bg-[#0B1B32]/95 p-5 shadow-[0_14px_34px_rgba(2,6,23,0.45)] sm:p-6 lg:col-span-6"
+          >
+            <div>
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#1A3554] pb-4">
+                <div>
+                  <h2 className="text-base font-semibold text-[#F4FAFF]">
+                    Administrative Selection
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-300">
+                    Select sequentially from district to local village or place.
+                  </p>
+                </div>
+                {districtOptions.length > 0 && (
+                  <span className="rounded-lg border border-[#24466E] bg-[#071426] px-2.5 py-1 text-xs font-medium text-sky-300">
+                    {districtOptions.length} Districts
+                  </span>
+                )}
+              </div>
+
+              {directoryLoading && !adminHierarchy && !directoryError && (
+                <div
+                  role="status"
+                  className="mb-4 flex items-center gap-2.5 rounded-xl border border-sky-400/25 bg-[#081A30] px-3.5 py-2.5 text-xs font-medium text-sky-200"
                 >
-                  Retry
-                </button>
+                  <Loader2 className={`h-4 w-4 shrink-0 text-teal-300 ${shouldReduceMotion ? '' : 'animate-spin'}`} />
+                  <span>Loading Telangana district and mandal directory...</span>
+                </div>
               )}
-            </div>
-          )}
 
-          {directoryLoading && !adminHierarchy && !directoryError && (
-            <p className="mt-5 text-center text-xs font-medium text-slate-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
-              Loading Telangana district directory...
-            </p>
-          )}
-
-          {/* 4. Explore Dashboard — CENTERED at the bottom, below all three fields */}
-          <AnimatePresence>
-            {isAllValid && (
-              <motion.div
-                key="step-explore-cta"
-                layout="position"
-                initial={
-                  shouldReduceMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: -32, rotateX: -12, scale: 0.96 }
-                }
-                animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -14, transition: { duration: 0.15 } }}
-                transition={CONTROLLED_SPRING}
-                className="mt-7 flex w-full justify-center sm:mt-8"
-              >
-                <motion.button
-                  type="submit"
-                  disabled={!isAllValid}
-                  whileHover={shouldReduceMotion ? undefined : { scale: 1.025, y: -2 }}
-                  whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
-                  className="pointer-events-auto inline-flex h-12 w-full max-w-sm items-center justify-center gap-2.5 rounded-full border border-white/80 bg-white px-8 text-base font-semibold tracking-wide text-[#020308] shadow-[0_0_28px_rgba(255,255,255,0.28)] transition hover:bg-indigo-50 hover:shadow-[0_0_38px_rgba(129,140,248,0.48)] focus:outline-none focus:ring-2 focus:ring-white/60 disabled:cursor-not-allowed disabled:opacity-45"
+              {(errorMsg || directoryError) && (
+                <div
+                  role="alert"
+                  className="mb-4 flex flex-col gap-2.5 rounded-xl border border-amber-400/35 bg-amber-950/35 px-3.5 py-3 text-xs font-medium text-amber-200 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  Explore Dashboard
-                  <ArrowRight className="h-4 w-4" />
-                </motion.button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.form>
+                  <p className="leading-relaxed">{directoryError || errorMsg}</p>
+                  {directoryError && (
+                    <button
+                      type="button"
+                      onClick={loadDirectories}
+                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-amber-300/40 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-100 transition hover:bg-amber-400/20"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      Retry
+                    </button>
+                  )}
+                </div>
+              )}
+
+              <div className="space-y-4">
+                <AutocompleteField
+                  id="district-select"
+                  label="District"
+                  stepNumber="01"
+                  placeholder="Search or select a district"
+                  value={districtInput}
+                  options={districtOptions}
+                  minCharsToShow={0}
+                  maxItems={40}
+                  selectedLabel={activeDistrictEntry?.name ?? null}
+                  isSelected={isDistrictValid}
+                  helperBadge={
+                    isDistrictValid
+                      ? activeDistrictEntry?.name
+                      : districtOptions.length > 0
+                        ? `${districtOptions.length} available`
+                        : directoryLoading
+                          ? 'Loading...'
+                          : null
+                  }
+                  emptyMessage={
+                    directoryLoading && districtOptions.length === 0
+                      ? 'Loading Telangana districts...'
+                      : 'No matching Telangana district found.'
+                  }
+                  onInputChange={handleDistrictChange}
+                  onSelect={handleDistrictSelect}
+                  onClear={() => handleDistrictChange('')}
+                />
+
+                <AutocompleteField
+                  id="mandal-select"
+                  label="Mandal"
+                  stepNumber="02"
+                  placeholder={
+                    isDistrictValid
+                      ? `Search or select a mandal in ${activeDistrictEntry?.name}`
+                      : 'Select a district first'
+                  }
+                  value={mandalInput}
+                  options={mandalOptions}
+                  minCharsToShow={0}
+                  maxItems={35}
+                  selectedLabel={activeMandalEntry?.name ?? null}
+                  isSelected={isMandalValid}
+                  helperBadge={
+                    isMandalValid
+                      ? activeMandalEntry?.name
+                      : isDistrictValid
+                        ? `${mandalOptions.length} mandals`
+                        : 'Waiting for district'
+                  }
+                  disabled={!isDistrictValid}
+                  emptyMessage="No matching mandal found in this district."
+                  onInputChange={handleMandalChange}
+                  onSelect={handleMandalSelect}
+                  onClear={() => handleMandalChange('')}
+                />
+
+                <AutocompleteField
+                  id="place-select"
+                  label="Place / Village"
+                  stepNumber="03"
+                  placeholder={
+                    isMandalValid
+                      ? `Search or select a place in ${activeMandalEntry?.name}`
+                      : 'Select a mandal first'
+                  }
+                  value={villageInput}
+                  options={combinedVillageOptions}
+                  minCharsToShow={0}
+                  maxItems={25}
+                  selectedLabel={activeVillageOpt?.label ?? null}
+                  isSelected={isAllValid}
+                  helperBadge={
+                    isAllValid
+                      ? activeVillageOpt?.label
+                      : isMandalValid
+                        ? `${localVillageOptions.length} places`
+                        : 'Waiting for mandal'
+                  }
+                  disabled={!isMandalValid}
+                  emptyMessage="No matching village or place found in this mandal."
+                  onInputChange={(val) => {
+                    setVillageInput(val);
+                    setSelectedVillageOpt(null);
+                    setErrorMsg(null);
+                  }}
+                  onSelect={(opt) => {
+                    setVillageInput(opt.label);
+                    setSelectedVillageOpt(opt);
+                    setErrorMsg(null);
+                  }}
+                  onClear={() => {
+                    setVillageInput('');
+                    setSelectedVillageOpt(null);
+                    setRemotePlaceOptions([]);
+                    setErrorMsg(null);
+                  }}
+                />
+              </div>
+
+              {/* Clear Selected Location Summary Strip */}
+              <div className="mt-5 rounded-xl border border-[#193352] bg-[#071426]/85 p-3">
+                <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  Selected Location Summary
+                </p>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  <div className="rounded-lg border border-[#152B45] bg-[#0A192D] px-2.5 py-2">
+                    <span className="block text-[11px] text-slate-400">District</span>
+                    <span
+                      className={`mt-0.5 block truncate text-xs font-semibold ${
+                        activeDistrictEntry ? 'text-teal-300' : 'text-slate-500'
+                      }`}
+                    >
+                      {activeDistrictEntry?.name ?? 'Not selected'}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-[#152B45] bg-[#0A192D] px-2.5 py-2">
+                    <span className="block text-[11px] text-slate-400">Mandal</span>
+                    <span
+                      className={`mt-0.5 block truncate text-xs font-semibold ${
+                        activeMandalEntry ? 'text-teal-300' : 'text-slate-500'
+                      }`}
+                    >
+                      {activeMandalEntry?.name ?? 'Not selected'}
+                    </span>
+                  </div>
+                  <div className="rounded-lg border border-[#152B45] bg-[#0A192D] px-2.5 py-2">
+                    <span className="block text-[11px] text-slate-400">Place / Village</span>
+                    <span
+                      className={`mt-0.5 block truncate text-xs font-semibold ${
+                        activeVillageOpt ? 'text-teal-300' : 'text-slate-500'
+                      }`}
+                    >
+                      {activeVillageOpt?.label ?? 'Not selected'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Action Bar */}
+            <div className="mt-5 flex flex-col gap-3 border-t border-[#1A3554] pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-slate-300">
+                {isAllValid
+                  ? 'Location verified. Continue to open the environmental dashboard.'
+                  : 'Complete all three fields to continue.'}
+              </p>
+              <button
+                type="submit"
+                disabled={!isAllValid}
+                className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-teal-400 px-6 text-sm font-semibold text-[#04131F] shadow-sm transition duration-150 hover:bg-teal-300 focus:outline-none focus:ring-2 focus:ring-teal-300/60 disabled:cursor-not-allowed disabled:bg-[#162D48] disabled:text-slate-400 disabled:shadow-none sm:w-auto"
+              >
+                Continue
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </form>
+
+          {/* Right Panel: Balanced Geographical Map Preview */}
+          <section
+            aria-label="Telangana geographical map preview"
+            className="flex flex-col overflow-hidden rounded-2xl border border-[#1E3A5F] bg-[#0B1B32]/95 shadow-[0_14px_34px_rgba(2,6,23,0.45)] lg:col-span-6"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A3554] px-4 py-3 sm:px-5">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-teal-400/25 bg-[#081A30] text-teal-300">
+                  <Compass className="h-4 w-4" />
+                </span>
+                <div>
+                  <h2 className="text-sm font-semibold text-[#F4FAFF]">
+                    Geographical Preview
+                  </h2>
+                  <p className="text-xs text-slate-300">
+                    Telangana Basin &amp; Administrative View
+                  </p>
+                </div>
+              </div>
+
+              <span className="rounded-lg border border-[#24466E] bg-[#071426] px-2.5 py-1 text-xs font-medium text-teal-300">
+                {loadedStationCount > 0
+                  ? `${loadedStationCount} Stations`
+                  : loadedDistrictCount > 0
+                    ? `${loadedDistrictCount} Districts`
+                    : 'Preview Mode'}
+              </span>
+            </div>
+
+            <div className="relative h-[280px] w-full flex-1 bg-[#061121] sm:h-[340px] lg:min-h-[390px]">
+              <Navigation3DMap
+                contained
+                districts={staticData?.districts ?? null}
+                stations={staticData?.stations ?? null}
+                focusTarget={mapFocusTarget}
+                selectedCoords={mapSelectedCoords}
+                onCurrentLocation={handleCurrentLocation}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#1A3554] bg-[#071426]/90 px-4 py-3 text-xs sm:px-5">
+              <div className="flex min-w-0 items-center gap-2 text-slate-200">
+                <MapPin className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                <span className="truncate font-medium">{activeLocationLabel}</span>
+              </div>
+              <span className="shrink-0 font-medium tabular-nums text-teal-300">
+                {mapSelectedCoords
+                  ? `${mapSelectedCoords.lat.toFixed(4)}° N, ${mapSelectedCoords.lon.toFixed(4)}° E`
+                  : 'Select a location to center'}
+              </span>
+            </div>
+          </section>
+        </div>
       </div>
-      </LayoutGroup>
     </div>
   );
 };

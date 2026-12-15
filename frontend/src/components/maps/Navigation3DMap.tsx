@@ -27,6 +27,7 @@ interface Navigation3DMapProps {
   focusTarget?: NavigationFocusTarget | null;
   selectedCoords?: { lat: number; lon: number } | null;
   onCurrentLocation?: (lat: number, lon: number) => void;
+  contained?: boolean;
 }
 
 const TERRAIN_WIDTH = 28;
@@ -400,7 +401,13 @@ const WatershedSceneContent: React.FC<SceneContentProps> = memo(
 WatershedSceneContent.displayName = 'WatershedSceneContent';
 
 export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
-  ({ stations = null, focusTarget = null, selectedCoords = null, onCurrentLocation }) => {
+  ({
+    stations = null,
+    focusTarget = null,
+    selectedCoords = null,
+    onCurrentLocation,
+    contained = false,
+  }) => {
     const shouldReduceMotion = Boolean(useReducedMotion());
     const [webglOk] = useState(() => hasWebGL());
     const [zoomFactor, setZoomFactor] = useState(1.0);
@@ -458,7 +465,11 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
 
     return (
       <div
-        className="fixed inset-0 z-0 overflow-hidden bg-[#020308]"
+        className={
+          contained
+            ? 'relative h-full w-full overflow-hidden bg-[#061121]'
+            : 'fixed inset-0 z-0 overflow-hidden bg-[#020308]'
+        }
         onPointerDown={(e) => {
           dragRef.current = { active: true, lastX: e.clientX };
         }}
@@ -498,8 +509,9 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            background:
-              'radial-gradient(ellipse at 54% 4%, rgba(59,130,246,0.22) 0%, rgba(124,58,237,0.14) 28%, rgba(2,3,8,0.18) 58%, rgba(2,3,8,0.78) 100%)',
+            background: contained
+              ? 'radial-gradient(ellipse at 50% 35%, rgba(20,184,166,0.06) 0%, rgba(7,20,38,0.18) 65%, rgba(6,17,33,0.72) 100%)'
+              : 'radial-gradient(ellipse at 54% 4%, rgba(59,130,246,0.22) 0%, rgba(124,58,237,0.14) 28%, rgba(2,3,8,0.18) 58%, rgba(2,3,8,0.78) 100%)',
           }}
         />
 
@@ -508,7 +520,11 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
           onClick={handleResetCompass}
           aria-label="Reset map orientation"
           title="Reset orientation"
-          className="pointer-events-auto fixed left-5 top-[82px] z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/65 text-[#00D9FF] shadow-[0_0_24px_rgba(59,130,246,0.25)] backdrop-blur-md transition hover:border-white/60 hover:bg-black/90 sm:left-7 sm:h-12 sm:w-12"
+          className={
+            contained
+              ? 'pointer-events-auto absolute left-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-xl border border-[#24466E] bg-[#071426]/85 text-[#00D9FF] shadow-md backdrop-blur-md transition hover:border-teal-400/60 hover:bg-[#0B1B32]'
+              : 'pointer-events-auto fixed left-5 top-[82px] z-20 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/65 text-[#00D9FF] shadow-[0_0_24px_rgba(59,130,246,0.25)] backdrop-blur-md transition hover:border-white/60 hover:bg-black/90 sm:left-7 sm:h-12 sm:w-12'
+          }
         >
           <svg
             ref={compassSvgRef}
@@ -531,7 +547,13 @@ export const Navigation3DMap: React.FC<Navigation3DMapProps> = memo(
           </svg>
         </button>
 
-        <div className="pointer-events-auto fixed right-5 top-[82px] z-20 flex flex-col overflow-hidden rounded-2xl border border-white/25 bg-black/65 shadow-[0_0_24px_rgba(59,130,246,0.2)] backdrop-blur-md sm:right-7">
+        <div
+          className={
+            contained
+              ? 'pointer-events-auto absolute right-3 top-3 z-20 flex flex-col overflow-hidden rounded-xl border border-[#24466E] bg-[#071426]/85 shadow-md backdrop-blur-md'
+              : 'pointer-events-auto fixed right-5 top-[82px] z-20 flex flex-col overflow-hidden rounded-2xl border border-white/25 bg-black/65 shadow-[0_0_24px_rgba(59,130,246,0.2)] backdrop-blur-md sm:right-7'
+          }
+        >
           <button
             type="button"
             onClick={() => handleZoom(0.16)}

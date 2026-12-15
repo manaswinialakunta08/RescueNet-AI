@@ -33,9 +33,9 @@ export const Navbar: React.FC = () => {
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-white/25 bg-[#040814]/88 px-3.5 py-2 shadow-[0_12px_40px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-2xl sm:px-5">
         <Link to="/" className="group flex shrink-0 items-center">
           <img
-            src="/rescuenet-logo.jpg"
-            alt="RescueNet-AI"
-            className="h-12 w-[155px] object-contain sm:h-[54px] sm:w-[180px] lg:h-[62px] lg:w-[200px]"
+            src="/rescuenet-r-logo.png"
+            alt="RescueNet-AI R monogram logo"
+            className="h-10 w-10 object-contain sm:h-11 sm:w-11 lg:h-12 lg:w-12"
           />
           <span className="sr-only">RescueNet-AI</span>
         </Link>

@@ -169,6 +169,8 @@ describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
       </MemoryRouter>
     );
     expect(screen.getByText(/RescueNet/i)).toBeInTheDocument();
+    const logoImg = screen.getByRole('img', { name: /RescueNet-AI R monogram logo/i });
+    expect(logoImg).toHaveAttribute('src', '/rescuenet-r-logo.png');
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: 'Enter Location' })).toHaveAttribute('href', '/map');
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
@@ -373,92 +375,98 @@ describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
       </RescueNetProvider>
     );
 
-    expect(screen.getByRole('heading', { name: 'SELECT YOUR LOCATION' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Select Your Location' })).toBeInTheDocument();
     const districtInput = screen.getByLabelText('District');
-    // Step 1: Only District input is visible initially
-    expect(screen.queryByLabelText('Mandal')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Place / Village')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Explore Dashboard/i })).not.toBeInTheDocument();
+    // Step 1: Mandal, Place / Village, and Continue start disabled until parent is selected
+    expect(screen.getByLabelText('Mandal')).toBeDisabled();
+    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
 
     // Type alias spelling ('Jagitial' -> matches 'Jagtial')
     await user.type(districtInput, 'Jagitial');
     expect(await screen.findByRole('button', { name: 'Jagtial' })).toBeInTheDocument();
     await user.clear(districtInput);
 
-    // Select Mulugu via typing + keyboard ArrowDown + Enter -> reveals Step 2 (Mandal)
+    // Select Mulugu via typing + keyboard ArrowDown + Enter -> enables Step 2 (Mandal)
     await user.type(districtInput, 'Mulugu');
     await screen.findByRole('button', { name: 'Mulugu' });
     await user.keyboard('{ArrowDown}{Enter}');
     expect(districtInput).toHaveValue('Mulugu');
 
-    const mandalInput = await screen.findByLabelText('Mandal');
-    expect(screen.queryByLabelText('Place / Village')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Explore Dashboard/i })).not.toBeInTheDocument();
+    const mandalInput = screen.getByLabelText('Mandal');
+    expect(mandalInput).toBeEnabled();
+    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
 
     // Clicking Mandal shows mandals belonging to the selected district right away
     await user.click(mandalInput);
     expect(await screen.findByRole('button', { name: /Venkatapuram/i })).toBeInTheDocument();
 
-    // Unknown search shows empty state message and keeps Place / Village hidden
+    // Unknown search shows empty state message and keeps Place / Village disabled
     await user.type(mandalInput, 'zzqq');
     expect(await screen.findByText('No matching mandal found in this district.')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Place / Village')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
     await user.clear(mandalInput);
 
-    // Type 2+ letters (case-insensitive) and select Venkatapuram -> reveals Step 3 (Place / Village)
+    // Type 2+ letters (case-insensitive) and select Venkatapuram -> enables Step 3 (Place / Village)
     await user.type(mandalInput, 'VEN');
     const venkatOption = await screen.findByRole('button', { name: /Venkatapuram/i });
     await user.click(venkatOption);
 
-    const villageInput = await screen.findByLabelText('Place / Village');
-    expect(screen.queryByRole('button', { name: /Explore Dashboard/i })).not.toBeInTheDocument();
+    const villageInput = screen.getByLabelText('Place / Village');
+    expect(villageInput).toBeEnabled();
+    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
 
     await user.type(villageInput, 'kath');
     expect(await screen.findByRole('button', { name: /A\. Kathigudem/i })).toBeInTheDocument();
 
-    // Clearing District resets and hides Mandal and Place / Village cleanly
+    // Clearing District resets and disables Mandal and Place / Village cleanly
     await user.click(screen.getByRole('button', { name: 'Clear District' }));
     await waitFor(() => {
-      expect(screen.queryByLabelText('Mandal')).not.toBeInTheDocument();
-      expect(screen.queryByLabelText('Place / Village')).not.toBeInTheDocument();
+      expect(screen.getByLabelText('Mandal')).toHaveValue('');
+      expect(screen.getByLabelText('Mandal')).toBeDisabled();
+      expect(screen.getByLabelText('Place / Village')).toHaveValue('');
+      expect(screen.getByLabelText('Place / Village')).toBeDisabled();
     });
 
     // Select Hyderabad -> verify Hyderabad mandals load strictly for Hyderabad
     await user.type(districtInput, 'Hyder');
     await user.click(await screen.findByRole('button', { name: 'Hyderabad' }));
-    const hydMandalInput = await screen.findByLabelText('Mandal');
+    const hydMandalInput = screen.getByLabelText('Mandal');
+    expect(hydMandalInput).toBeEnabled();
     await user.type(hydMandalInput, 'Ame');
     expect(await screen.findByRole('button', { name: /Ameerpet/i })).toBeInTheDocument();
 
-    // Invalid cross-district mandal ('Venkatapuram' belongs to Mulugu, NOT Hyderabad) does NOT reveal Village or Explore Dashboard
+    // Invalid cross-district mandal ('Venkatapuram' belongs to Mulugu, NOT Hyderabad) keeps Village and Continue disabled
     await user.clear(hydMandalInput);
     await user.type(hydMandalInput, 'Venkatapuram');
-    expect(screen.queryByLabelText('Place / Village')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Explore Dashboard/i })).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
 
-    // Complete valid flow: Mulugu -> Venkatapuram -> A. Kathigudem -> Explore Dashboard -> Dashboard
+    // Complete valid flow: Mulugu -> Venkatapuram -> A. Kathigudem -> Continue -> Dashboard
     await user.click(screen.getByRole('button', { name: 'Clear District' }));
     await waitFor(() => {
-      expect(screen.queryByLabelText('Mandal')).not.toBeInTheDocument();
+      expect(screen.getByLabelText('Mandal')).toBeDisabled();
     });
     await user.type(districtInput, 'Mulugu');
     await user.click(await screen.findByRole('button', { name: 'Mulugu' }));
-    const muluguMandalInput = await screen.findByLabelText('Mandal');
+    const muluguMandalInput = screen.getByLabelText('Mandal');
     await user.type(muluguMandalInput, 'Venkat');
     await user.click(await screen.findByRole('button', { name: /Venkatapuram/i }));
 
-    const muluguVillageInput = await screen.findByLabelText('Place / Village');
+    const muluguVillageInput = screen.getByLabelText('Place / Village');
+    expect(muluguVillageInput).toBeEnabled();
     await user.type(muluguVillageInput, 'FakePlaceXYZ');
-    expect(screen.queryByRole('button', { name: /Explore Dashboard/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
 
     await user.clear(muluguVillageInput);
     await user.type(muluguVillageInput, 'Kathigudem');
     await user.click(await screen.findByRole('button', { name: /A\. Kathigudem/i }));
 
-    // Step 4: Explore Dashboard button reveals once all three fields are valid
-    const exploreBtn = await screen.findByRole('button', { name: /Explore Dashboard/i });
-    expect(exploreBtn).toBeEnabled();
-    await user.click(exploreBtn);
+    // Step 4: Continue button enables once all three fields are valid
+    const continueBtn = screen.getByRole('button', { name: /Continue/i });
+    expect(continueBtn).toBeEnabled();
+    await user.click(continueBtn);
 
     expect(await screen.findByRole('heading', { name: 'A. Kathigudem' })).toBeInTheDocument();
     expect(screen.getByText(/Venkatapuram Mandal, Mulugu District, Telangana/i)).toBeInTheDocument();
@@ -775,8 +783,10 @@ describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
     // Fresh mount ignores & clears prior sessionStorage location
     const districtInput = await screen.findByLabelText('District');
     expect(districtInput).toHaveValue('');
-    expect(screen.queryByLabelText('Mandal')).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Place / Village')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Mandal')).toHaveValue('');
+    expect(screen.getByLabelText('Mandal')).toBeDisabled();
+    expect(screen.getByLabelText('Place / Village')).toHaveValue('');
+    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
     expect(window.sessionStorage.getItem('rescuenet_selected_location_v1')).toBeNull();
 
     unmount();
