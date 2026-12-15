@@ -1,0 +1,82 @@
+{
+  "station": "BAYYARAM",
+  "total_modeling_rows": 937,
+  "strict_chronological_no_overlap": true,
+  "naive_70_15_15_audit": [
+    {
+      "split": "naive_train_70pct",
+      "rows": 655,
+      "start_date": "2003-01-02",
+      "end_date": "2005-09-07",
+      "positive_current_rows": 2,
+      "positive_target_rows": 2,
+      "zero_target_pct": 99.69,
+      "target_mean_m3_s": 0.0865,
+      "target_max_m3_s": 33.35,
+      "positive_target_mean_m3_s": 28.3225
+    },
+    {
+      "split": "naive_val_15pct",
+      "rows": 141,
+      "start_date": "2005-09-08",
+      "end_date": "2006-03-15",
+      "positive_current_rows": 7,
+      "positive_target_rows": 7,
+      "zero_target_pct": 95.04,
+      "target_mean_m3_s": 0.616,
+      "target_max_m3_s": 54.05,
+      "positive_target_mean_m3_s": 12.4081
+    },
+    {
+      "split": "naive_test_15pct",
+      "rows": 141,
+      "start_date": "2006-03-16",
+      "end_date": "2008-03-30",
+      "positive_current_rows": 15,
+      "positive_target_rows": 15,
+      "zero_target_pct": 89.36,
+      "target_mean_m3_s": 10.5576,
+      "target_max_m3_s": 274.9091,
+      "positive_target_mean_m3_s": 99.2412
+    }
+  ],
+  "adjusted_chronological_split": [
+    {
+      "split": "train",
+      "rows": 722,
+      "start_date": "2003-01-02",
+      "end_date": "2005-12-31",
+      "positive_current_rows": 9,
+      "positive_target_rows": 9,
+      "zero_target_pct": 98.75,
+      "target_mean_m3_s": 0.1988,
+      "target_max_m3_s": 54.05,
+      "positive_target_mean_m3_s": 15.9447
+    },
+    {
+      "split": "val",
+      "rows": 155,
+      "start_date": "2006-01-01",
+      "end_date": "2006-08-13",
+      "positive_current_rows": 5,
+      "positive_target_rows": 5,
+      "zero_target_pct": 96.77,
+      "target_mean_m3_s": 1.3129,
+      "target_max_m3_s": 64.7037,
+      "positive_target_mean_m3_s": 40.6985
+    },
+    {
+      "split": "test",
+      "rows": 60,
+      "start_date": "2006-09-18",
+      "end_date": "2008-03-30",
+      "positive_current_rows": 10,
+      "positive_target_rows": 10,
+      "zero_target_pct": 83.33,
+      "target_mean_m3_s": 21.4188,
+      "target_max_m3_s": 274.9091,
+      "positive_target_mean_m3_s": 128.5126
+    }
+  ],
+  "adjustment_justification": "Naive 70% splits right inside the Sept 2005 monsoon pulse (2005-09-12), leaving only 3 positive training targets. Adjusting the split boundaries to 2005-12-31 (Train) and 2006-09-09 (Val) preserves intact flood/flow waves inside each chronological partition (9 / 5 / 10 positive targets) without leakage."
+}

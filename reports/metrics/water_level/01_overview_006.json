@@ -1,0 +1,560 @@
+{
+  "dataset_tag": "006",
+  "file_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\water_levels\\rwl_tel_hr_telangana_sw_006_2021_2025.csv",
+  "file_size_bytes": 148418744,
+  "shape": {
+    "rows": 897783,
+    "columns": 23
+  },
+  "columns": [
+    "SlNo",
+    "Station",
+    "Agency",
+    "State LGD Code",
+    "State",
+    "District LGD Code",
+    "District",
+    "Tehsil",
+    "Block",
+    "Village",
+    "River",
+    "Basin",
+    "Tributary",
+    "Subtributary",
+    "SubSubtributary",
+    "Local River",
+    "Latitude",
+    "Longitude",
+    "Is_DischargeDataAvailable",
+    "RL_of_zeroGauge",
+    "MeanSeaLevel",
+    "Data Acquisition Time",
+    "River Water Level Telemetry Hourly (meter)"
+  ],
+  "dtypes": {
+    "SlNo": "int64",
+    "Station": "str",
+    "Agency": "str",
+    "State LGD Code": "int64",
+    "State": "str",
+    "District LGD Code": "int64",
+    "District": "str",
+    "Tehsil": "str",
+    "Block": "str",
+    "Village": "str",
+    "River": "str",
+    "Basin": "str",
+    "Tributary": "str",
+    "Subtributary": "str",
+    "SubSubtributary": "str",
+    "Local River": "str",
+    "Latitude": "float64",
+    "Longitude": "float64",
+    "Is_DischargeDataAvailable": "str",
+    "RL_of_zeroGauge": "int64",
+    "MeanSeaLevel": "float64",
+    "Data Acquisition Time": "str",
+    "River Water Level Telemetry Hourly (meter)": "float64"
+  },
+  "nan_missing_counts": {
+    "SlNo": 0,
+    "Station": 0,
+    "Agency": 0,
+    "State LGD Code": 0,
+    "State": 0,
+    "District LGD Code": 0,
+    "District": 0,
+    "Tehsil": 0,
+    "Block": 0,
+    "Village": 0,
+    "River": 0,
+    "Basin": 0,
+    "Tributary": 0,
+    "Subtributary": 0,
+    "SubSubtributary": 0,
+    "Local River": 0,
+    "Latitude": 0,
+    "Longitude": 0,
+    "Is_DischargeDataAvailable": 0,
+    "RL_of_zeroGauge": 0,
+    "MeanSeaLevel": 0,
+    "Data Acquisition Time": 0,
+    "River Water Level Telemetry Hourly (meter)": 573
+  },
+  "placeholder_missing_counts": {
+    "Block": {
+      "dash": 897783,
+      "empty": 0
+    },
+    "Village": {
+      "dash": 897783,
+      "empty": 0
+    },
+    "Subtributary": {
+      "dash": 897783,
+      "empty": 0
+    },
+    "SubSubtributary": {
+      "dash": 897783,
+      "empty": 0
+    },
+    "Local River": {
+      "dash": 897783,
+      "empty": 0
+    }
+  },
+  "unparsed_timestamps": 0,
+  "date_range": {
+    "filename_implied": "2021-2025",
+    "actual_min": "2021-01-02 23:00:00",
+    "actual_max": "2025-12-31 23:00:00",
+    "years_present": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "counts": {
+    "unique_slno": 897783,
+    "unique_stations": 26,
+    "unique_districts": 11,
+    "unique_timestamps": 42984,
+    "exact_duplicate_extra_rows_excl_slno": 153208,
+    "repeated_station_ts_extra_rows": 217911
+  },
+  "sampling_frequency_hours": {
+    "total_intervals": 679846,
+    "median_interval_hr": 1.0,
+    "min_interval_hr": 0.016666666666666666,
+    "max_interval_hr": 8808.0,
+    "pct_exact_1h": 95.55737622932253,
+    "top_intervals_hours": {
+      "1.0": 649643,
+      "2.0": 12768,
+      "3.0": 4088,
+      "4.0": 1983,
+      "0.25": 1592,
+      "0.4166666666666667": 1197,
+      "0.5833333333333334": 1194,
+      "5.0": 1025
+    }
+  },
+  "numeric_summary": {
+    "SlNo": {
+      "count": 897783.0,
+      "mean": 448892.0,
+      "std": 259167.772699462,
+      "min": 1.0,
+      "1%": 8978.82,
+      "5%": 44890.100000000006,
+      "25%": 224446.5,
+      "50%": 448892.0,
+      "75%": 673337.5,
+      "95%": 852893.8999999999,
+      "99%": 888805.1799999999,
+      "max": 897783.0,
+      "nunique": 897783,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "State LGD Code": {
+      "count": 897783.0,
+      "mean": 36.0,
+      "std": 0.0,
+      "min": 36.0,
+      "1%": 36.0,
+      "5%": 36.0,
+      "25%": 36.0,
+      "50%": 36.0,
+      "75%": 36.0,
+      "95%": 36.0,
+      "99%": 36.0,
+      "max": 36.0,
+      "nunique": 1,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "District LGD Code": {
+      "count": 897783.0,
+      "mean": 629.2243014180486,
+      "std": 83.87103169438137,
+      "min": 501.0,
+      "1%": 501.0,
+      "5%": 501.0,
+      "25%": 509.0,
+      "50%": 681.0,
+      "75%": 687.0,
+      "95%": 690.0,
+      "99%": 692.0,
+      "max": 692.0,
+      "nunique": 11,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "Latitude": {
+      "count": 897783.0,
+      "mean": 18.471084493085925,
+      "std": 0.6788305885362066,
+      "min": 17.16788889,
+      "1%": 17.16788889,
+      "5%": 17.20555556,
+      "25%": 17.86888889,
+      "50%": 18.53888889,
+      "75%": 19.04838611,
+      "95%": 19.41253056,
+      "99%": 19.70307778,
+      "max": 19.70307778,
+      "nunique": 26,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "Longitude": {
+      "count": 897783.0,
+      "mean": 79.47680305500239,
+      "std": 0.950627932382225,
+      "min": 77.71206667,
+      "1%": 77.71206667,
+      "5%": 77.86576667,
+      "25%": 78.67055556,
+      "50%": 79.44108056,
+      "75%": 80.42888889,
+      "95%": 80.71388889,
+      "99%": 80.87165,
+      "max": 80.87165,
+      "nunique": 26,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "RL_of_zeroGauge": {
+      "count": 897783.0,
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "1%": 0.0,
+      "5%": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "95%": 0.0,
+      "99%": 0.0,
+      "max": 0.0,
+      "nunique": 1,
+      "zero_count": 897783,
+      "negative_count": 0
+    },
+    "MeanSeaLevel": {
+      "count": 897783.0,
+      "mean": 243.5593387934501,
+      "std": 160.60808007706257,
+      "min": 72.0,
+      "1%": 72.0,
+      "5%": 73.0,
+      "25%": 122.2,
+      "50%": 192.0,
+      "75%": 323.0,
+      "95%": 583.0,
+      "99%": 656.0,
+      "max": 656.0,
+      "nunique": 25,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "River Water Level Telemetry Hourly (meter)": {
+      "count": 897210.0,
+      "mean": 16716.481723806024,
+      "std": 11090895.159542084,
+      "min": 0.001,
+      "1%": 0.083,
+      "5%": 0.395,
+      "25%": 68.094,
+      "50%": 130.389,
+      "75%": 226.41,
+      "95%": 413.256,
+      "99%": 513.02,
+      "max": 7428462000.0,
+      "nunique": 29312,
+      "zero_count": 0,
+      "negative_count": 0
+    }
+  },
+  "categorical_summary": {
+    "Station": {
+      "nunique": 26,
+      "top_values": {
+        "Asifabad": 43850,
+        "Saddarmat Barrage": 42638,
+        "ChinnaBellal Kadam Project": 41369,
+        "Palemvagu": 39653,
+        "Mallaruvagu Gourarapuvagu": 38651,
+        "Nagulapeta": 37864,
+        "Koulasanala": 37820,
+        "Yousufnagar": 36958,
+        "Nallavagu": 36875,
+        "Boggulavagu Project": 36111,
+        "Masaipet": 35498,
+        "Mandalapadu": 34983,
+        "Lingapalle": 34523,
+        "Sri Komaram Bheem Project": 33372,
+        "Shanigaram": 33328
+      }
+    },
+    "Agency": {
+      "nunique": 1,
+      "top_values": {
+        "Telangana SW": 897783
+      }
+    },
+    "State": {
+      "nunique": 1,
+      "top_values": {
+        "Telangana": 897783
+      }
+    },
+    "District": {
+      "nunique": 11,
+      "top_values": {
+        "BHUPALPALLY": 179404,
+        "ADILABAD": 175883,
+        "NIRMAL": 105543,
+        "BHADRADRI": 93278,
+        "JAGITYAL": 74822,
+        "KAMAREDDY": 74695,
+        "KHAMMAM": 67619,
+        "MEDAK": 35498,
+        "SIDDIPET": 33328,
+        "MAHABUBABAD": 30205,
+        "MANCHERIAL": 27508
+      }
+    },
+    "Tehsil": {
+      "nunique": 17,
+      "top_values": {
+        "BHUPALPALLY": 179404,
+        "NIRMAL": 105543,
+        "Korutla": 74822,
+        "ASIFABAD": 64462,
+        "BHADRADRI": 62254,
+        "JAINAD": 43850,
+        "Bichkunda ": 37820,
+        "Pitlam ": 36875,
+        "MEDAK": 35498,
+        "PENUBALLI": 34983,
+        "CHENNUR": 34523,
+        "SIDDIPET": 33328,
+        "TALLAMADUGU": 33048,
+        "WYRA": 32636,
+        "Yanambile": 31024
+      }
+    },
+    "Block": {
+      "nunique": 1,
+      "top_values": {
+        "-": 897783
+      }
+    },
+    "Village": {
+      "nunique": 1,
+      "top_values": {
+        "-": 897783
+      }
+    },
+    "River": {
+      "nunique": 1,
+      "top_values": {
+        "Godavari": 897783
+      }
+    },
+    "Basin": {
+      "nunique": 1,
+      "top_values": {
+        "Godavari": 897783
+      }
+    },
+    "Tributary": {
+      "nunique": 1,
+      "top_values": {
+        "Wardha": 897783
+      }
+    },
+    "Subtributary": {
+      "nunique": 1,
+      "top_values": {
+        "-": 897783
+      }
+    },
+    "SubSubtributary": {
+      "nunique": 1,
+      "top_values": {
+        "-": 897783
+      }
+    },
+    "Local River": {
+      "nunique": 1,
+      "top_values": {
+        "-": 897783
+      }
+    },
+    "Is_DischargeDataAvailable": {
+      "nunique": 1,
+      "top_values": {
+        "No": 897783
+      }
+    }
+  },
+  "head_3": [
+    {
+      "SlNo": 1,
+      "Station": "Asifabad",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 501,
+      "District": "ADILABAD",
+      "Tehsil": "JAINAD",
+      "Block": "-",
+      "Village": "-",
+      "River": "Godavari",
+      "Basin": "Godavari",
+      "Tributary": "Wardha",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "-",
+      "Latitude": 19.359175,
+      "Longitude": 79.30605278,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 284.6,
+      "Data Acquisition Time": "02-08-2021 09:00",
+      "River Water Level Telemetry Hourly (meter)": 30.0
+    },
+    {
+      "SlNo": 2,
+      "Station": "Asifabad",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 501,
+      "District": "ADILABAD",
+      "Tehsil": "JAINAD",
+      "Block": "-",
+      "Village": "-",
+      "River": "Godavari",
+      "Basin": "Godavari",
+      "Tributary": "Wardha",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "-",
+      "Latitude": 19.359175,
+      "Longitude": 79.30605278,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 284.6,
+      "Data Acquisition Time": "02-08-2021 12:00",
+      "River Water Level Telemetry Hourly (meter)": 30.0
+    },
+    {
+      "SlNo": 3,
+      "Station": "Asifabad",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 501,
+      "District": "ADILABAD",
+      "Tehsil": "JAINAD",
+      "Block": "-",
+      "Village": "-",
+      "River": "Godavari",
+      "Basin": "Godavari",
+      "Tributary": "Wardha",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "-",
+      "Latitude": 19.359175,
+      "Longitude": 79.30605278,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 284.6,
+      "Data Acquisition Time": "02-08-2021 12:00",
+      "River Water Level Telemetry Hourly (meter)": 30.0
+    }
+  ],
+  "tail_3": [
+    {
+      "SlNo": 897781,
+      "Station": "Yousufnagar",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 681,
+      "District": "JAGITYAL",
+      "Tehsil": "Korutla",
+      "Block": "-",
+      "Village": "-",
+      "River": "Godavari",
+      "Basin": "Godavari",
+      "Tributary": "Wardha",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "-",
+      "Latitude": 18.87583333,
+      "Longitude": 78.67055556,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 656.0,
+      "Data Acquisition Time": "31-12-2025 21:00",
+      "River Water Level Telemetry Hourly (meter)": 281.779
+    },
+    {
+      "SlNo": 897782,
+      "Station": "Yousufnagar",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 681,
+      "District": "JAGITYAL",
+      "Tehsil": "Korutla",
+      "Block": "-",
+      "Village": "-",
+      "River": "Godavari",
+      "Basin": "Godavari",
+      "Tributary": "Wardha",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "-",
+      "Latitude": 18.87583333,
+      "Longitude": 78.67055556,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 656.0,
+      "Data Acquisition Time": "31-12-2025 22:00",
+      "River Water Level Telemetry Hourly (meter)": 281.779
+    },
+    {
+      "SlNo": 897783,
+      "Station": "Yousufnagar",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 681,
+      "District": "JAGITYAL",
+      "Tehsil": "Korutla",
+      "Block": "-",
+      "Village": "-",
+      "River": "Godavari",
+      "Basin": "Godavari",
+      "Tributary": "Wardha",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "-",
+      "Latitude": 18.87583333,
+      "Longitude": 78.67055556,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 656.0,
+      "Data Acquisition Time": "31-12-2025 23:00",
+      "River Water Level Telemetry Hourly (meter)": 281.779
+    }
+  ]
+}

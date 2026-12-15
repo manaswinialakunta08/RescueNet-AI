@@ -1,0 +1,518 @@
+{
+  "dataset_tag": "007",
+  "file_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\water_levels\\rwl_tel_hr_telangana_sw_007_2021_2025.csv",
+  "file_size_bytes": 6863694,
+  "shape": {
+    "rows": 42184,
+    "columns": 23
+  },
+  "columns": [
+    "SlNo",
+    "Station",
+    "Agency",
+    "State LGD Code",
+    "State",
+    "District LGD Code",
+    "District",
+    "Tehsil",
+    "Block",
+    "Village",
+    "River",
+    "Basin",
+    "Tributary",
+    "Subtributary",
+    "SubSubtributary",
+    "Local River",
+    "Latitude",
+    "Longitude",
+    "Is_DischargeDataAvailable",
+    "RL_of_zeroGauge",
+    "MeanSeaLevel",
+    "Data Acquisition Time",
+    "River Water Level Telemetry Hourly (meter)"
+  ],
+  "dtypes": {
+    "SlNo": "int64",
+    "Station": "str",
+    "Agency": "str",
+    "State LGD Code": "int64",
+    "State": "str",
+    "District LGD Code": "int64",
+    "District": "str",
+    "Tehsil": "str",
+    "Block": "str",
+    "Village": "str",
+    "River": "str",
+    "Basin": "str",
+    "Tributary": "str",
+    "Subtributary": "str",
+    "SubSubtributary": "str",
+    "Local River": "str",
+    "Latitude": "float64",
+    "Longitude": "float64",
+    "Is_DischargeDataAvailable": "str",
+    "RL_of_zeroGauge": "int64",
+    "MeanSeaLevel": "float64",
+    "Data Acquisition Time": "str",
+    "River Water Level Telemetry Hourly (meter)": "float64"
+  },
+  "nan_missing_counts": {
+    "SlNo": 0,
+    "Station": 0,
+    "Agency": 0,
+    "State LGD Code": 0,
+    "State": 0,
+    "District LGD Code": 0,
+    "District": 0,
+    "Tehsil": 0,
+    "Block": 0,
+    "Village": 0,
+    "River": 0,
+    "Basin": 0,
+    "Tributary": 0,
+    "Subtributary": 0,
+    "SubSubtributary": 0,
+    "Local River": 0,
+    "Latitude": 0,
+    "Longitude": 0,
+    "Is_DischargeDataAvailable": 0,
+    "RL_of_zeroGauge": 0,
+    "MeanSeaLevel": 0,
+    "Data Acquisition Time": 0,
+    "River Water Level Telemetry Hourly (meter)": 45
+  },
+  "placeholder_missing_counts": {
+    "Block": {
+      "dash": 42184,
+      "empty": 0
+    },
+    "Village": {
+      "dash": 42184,
+      "empty": 0
+    },
+    "Subtributary": {
+      "dash": 42184,
+      "empty": 0
+    },
+    "SubSubtributary": {
+      "dash": 42184,
+      "empty": 0
+    }
+  },
+  "unparsed_timestamps": 0,
+  "date_range": {
+    "filename_implied": "2021-2025",
+    "actual_min": "2021-01-19 10:00:00",
+    "actual_max": "2025-12-15 21:00:00",
+    "years_present": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "counts": {
+    "unique_slno": 42184,
+    "unique_stations": 1,
+    "unique_districts": 1,
+    "unique_timestamps": 30288,
+    "exact_duplicate_extra_rows_excl_slno": 11367,
+    "repeated_station_ts_extra_rows": 11896
+  },
+  "sampling_frequency_hours": {
+    "total_intervals": 30287,
+    "median_interval_hr": 1.0,
+    "min_interval_hr": 0.016666666666666666,
+    "max_interval_hr": 1575.0,
+    "pct_exact_1h": 94.58183379007495,
+    "top_intervals_hours": {
+      "1.0": 28646,
+      "2.0": 642,
+      "0.25": 253,
+      "3.0": 155,
+      "0.5833333333333334": 99,
+      "0.4166666666666667": 99,
+      "4.0": 62,
+      "5.0": 50
+    }
+  },
+  "numeric_summary": {
+    "SlNo": {
+      "count": 42184.0,
+      "mean": 21092.5,
+      "std": 12177.61621445949,
+      "min": 1.0,
+      "1%": 422.83,
+      "5%": 2110.15,
+      "25%": 10546.75,
+      "50%": 21092.5,
+      "75%": 31638.25,
+      "95%": 40074.85,
+      "99%": 41762.17,
+      "max": 42184.0,
+      "nunique": 42184,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "State LGD Code": {
+      "count": 42184.0,
+      "mean": 36.0,
+      "std": 0.0,
+      "min": 36.0,
+      "1%": 36.0,
+      "5%": 36.0,
+      "25%": 36.0,
+      "50%": 36.0,
+      "75%": 36.0,
+      "95%": 36.0,
+      "99%": 36.0,
+      "max": 36.0,
+      "nunique": 1,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "District LGD Code": {
+      "count": 42184.0,
+      "mean": 518.0,
+      "std": 0.0,
+      "min": 518.0,
+      "1%": 518.0,
+      "5%": 518.0,
+      "25%": 518.0,
+      "50%": 518.0,
+      "75%": 518.0,
+      "95%": 518.0,
+      "99%": 518.0,
+      "max": 518.0,
+      "nunique": 1,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "Latitude": {
+      "count": 42184.0,
+      "mean": 17.412222219999997,
+      "std": 3.552755789278937e-15,
+      "min": 17.41222222,
+      "1%": 17.41222222,
+      "5%": 17.41222222,
+      "25%": 17.41222222,
+      "50%": 17.41222222,
+      "75%": 17.41222222,
+      "95%": 17.41222222,
+      "99%": 17.41222222,
+      "max": 17.41222222,
+      "nunique": 1,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "Longitude": {
+      "count": 42184.0,
+      "mean": 78.20138888999998,
+      "std": 2.8422046314231494e-14,
+      "min": 78.20138889,
+      "1%": 78.20138889,
+      "5%": 78.20138889,
+      "25%": 78.20138889,
+      "50%": 78.20138889,
+      "75%": 78.20138889,
+      "95%": 78.20138889,
+      "99%": 78.20138889,
+      "max": 78.20138889,
+      "nunique": 1,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "RL_of_zeroGauge": {
+      "count": 42184.0,
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "1%": 0.0,
+      "5%": 0.0,
+      "25%": 0.0,
+      "50%": 0.0,
+      "75%": 0.0,
+      "95%": 0.0,
+      "99%": 0.0,
+      "max": 0.0,
+      "nunique": 1,
+      "zero_count": 42184,
+      "negative_count": 0
+    },
+    "MeanSeaLevel": {
+      "count": 42184.0,
+      "mean": 294.0,
+      "std": 0.0,
+      "min": 294.0,
+      "1%": 294.0,
+      "5%": 294.0,
+      "25%": 294.0,
+      "50%": 294.0,
+      "75%": 294.0,
+      "95%": 294.0,
+      "99%": 294.0,
+      "max": 294.0,
+      "nunique": 1,
+      "zero_count": 0,
+      "negative_count": 0
+    },
+    "River Water Level Telemetry Hourly (meter)": {
+      "count": 42139.0,
+      "mean": 408.4747851396569,
+      "std": 228.23840777592474,
+      "min": 0.007,
+      "1%": 0.19,
+      "5%": 0.269,
+      "25%": 309.539,
+      "50%": 538.95,
+      "75%": 539.25,
+      "95%": 543.659,
+      "99%": 544.789,
+      "max": 1017.789,
+      "nunique": 2286,
+      "zero_count": 0,
+      "negative_count": 0
+    }
+  },
+  "categorical_summary": {
+    "Station": {
+      "nunique": 1,
+      "top_values": {
+        "Poduttur": 42184
+      }
+    },
+    "Agency": {
+      "nunique": 1,
+      "top_values": {
+        "Telangana SW": 42184
+      }
+    },
+    "State": {
+      "nunique": 1,
+      "top_values": {
+        "Telangana": 42184
+      }
+    },
+    "District": {
+      "nunique": 1,
+      "top_values": {
+        "RANGA REDDY": 42184
+      }
+    },
+    "Tehsil": {
+      "nunique": 1,
+      "top_values": {
+        "RANGA REDDY": 42184
+      }
+    },
+    "Block": {
+      "nunique": 1,
+      "top_values": {
+        "-": 42184
+      }
+    },
+    "Village": {
+      "nunique": 1,
+      "top_values": {
+        "-": 42184
+      }
+    },
+    "River": {
+      "nunique": 1,
+      "top_values": {
+        "Krishna": 42184
+      }
+    },
+    "Basin": {
+      "nunique": 1,
+      "top_values": {
+        "Krishna": 42184
+      }
+    },
+    "Tributary": {
+      "nunique": 1,
+      "top_values": {
+        "Musi": 42184
+      }
+    },
+    "Subtributary": {
+      "nunique": 1,
+      "top_values": {
+        "-": 42184
+      }
+    },
+    "SubSubtributary": {
+      "nunique": 1,
+      "top_values": {
+        "-": 42184
+      }
+    },
+    "Local River": {
+      "nunique": 1,
+      "top_values": {
+        "Musi": 42184
+      }
+    },
+    "Is_DischargeDataAvailable": {
+      "nunique": 1,
+      "top_values": {
+        "No": 42184
+      }
+    }
+  },
+  "head_3": [
+    {
+      "SlNo": 1,
+      "Station": "Poduttur",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 518,
+      "District": "RANGA REDDY",
+      "Tehsil": "RANGA REDDY",
+      "Block": "-",
+      "Village": "-",
+      "River": "Krishna",
+      "Basin": "Krishna",
+      "Tributary": "Musi",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "Musi",
+      "Latitude": 17.41222222,
+      "Longitude": 78.20138889,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 294.0,
+      "Data Acquisition Time": "19-01-2021 10:00",
+      "River Water Level Telemetry Hourly (meter)": NaN
+    },
+    {
+      "SlNo": 2,
+      "Station": "Poduttur",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 518,
+      "District": "RANGA REDDY",
+      "Tehsil": "RANGA REDDY",
+      "Block": "-",
+      "Village": "-",
+      "River": "Krishna",
+      "Basin": "Krishna",
+      "Tributary": "Musi",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "Musi",
+      "Latitude": 17.41222222,
+      "Longitude": 78.20138889,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 294.0,
+      "Data Acquisition Time": "08-03-2021 06:00",
+      "River Water Level Telemetry Hourly (meter)": NaN
+    },
+    {
+      "SlNo": 3,
+      "Station": "Poduttur",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 518,
+      "District": "RANGA REDDY",
+      "Tehsil": "RANGA REDDY",
+      "Block": "-",
+      "Village": "-",
+      "River": "Krishna",
+      "Basin": "Krishna",
+      "Tributary": "Musi",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "Musi",
+      "Latitude": 17.41222222,
+      "Longitude": 78.20138889,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 294.0,
+      "Data Acquisition Time": "16-03-2021 05:25",
+      "River Water Level Telemetry Hourly (meter)": NaN
+    }
+  ],
+  "tail_3": [
+    {
+      "SlNo": 42182,
+      "Station": "Poduttur",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 518,
+      "District": "RANGA REDDY",
+      "Tehsil": "RANGA REDDY",
+      "Block": "-",
+      "Village": "-",
+      "River": "Krishna",
+      "Basin": "Krishna",
+      "Tributary": "Musi",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "Musi",
+      "Latitude": 17.41222222,
+      "Longitude": 78.20138889,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 294.0,
+      "Data Acquisition Time": "11-10-2025 05:00",
+      "River Water Level Telemetry Hourly (meter)": 543.659
+    },
+    {
+      "SlNo": 42183,
+      "Station": "Poduttur",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 518,
+      "District": "RANGA REDDY",
+      "Tehsil": "RANGA REDDY",
+      "Block": "-",
+      "Village": "-",
+      "River": "Krishna",
+      "Basin": "Krishna",
+      "Tributary": "Musi",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "Musi",
+      "Latitude": 17.41222222,
+      "Longitude": 78.20138889,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 294.0,
+      "Data Acquisition Time": "11-10-2025 06:00",
+      "River Water Level Telemetry Hourly (meter)": 543.659
+    },
+    {
+      "SlNo": 42184,
+      "Station": "Poduttur",
+      "Agency": "Telangana SW",
+      "State LGD Code": 36,
+      "State": "Telangana",
+      "District LGD Code": 518,
+      "District": "RANGA REDDY",
+      "Tehsil": "RANGA REDDY",
+      "Block": "-",
+      "Village": "-",
+      "River": "Krishna",
+      "Basin": "Krishna",
+      "Tributary": "Musi",
+      "Subtributary": "-",
+      "SubSubtributary": "-",
+      "Local River": "Musi",
+      "Latitude": 17.41222222,
+      "Longitude": 78.20138889,
+      "Is_DischargeDataAvailable": "No",
+      "RL_of_zeroGauge": 0,
+      "MeanSeaLevel": 294.0,
+      "Data Acquisition Time": "15-12-2025 21:00",
+      "River Water Level Telemetry Hourly (meter)": 0.962
+    }
+  ]
+}

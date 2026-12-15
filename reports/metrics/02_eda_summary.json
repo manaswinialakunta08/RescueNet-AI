@@ -1,0 +1,216 @@
+{
+  "overall_stats": {
+    "count": 72223,
+    "mean": 170.47646179194993,
+    "median": 272.0,
+    "mode": [
+      0.5
+    ],
+    "std": 166.40034046984414,
+    "variance": 27689.073308480052,
+    "min": -448.5,
+    "q1": 1.0,
+    "q3": 331.5,
+    "iqr": 330.5,
+    "p95": 363.5,
+    "p99": 381.0,
+    "max": 3406.0,
+    "skewness": 0.28779099965451255,
+    "kurtosis": 2.1912725173679415,
+    "zero_count": 0,
+    "negative_count": 19,
+    "gt_50_count": 37268,
+    "gt_100_count": 37034,
+    "gt_200_count": 36797
+  },
+  "regime_0_to_50_stats": {
+    "count": 34936,
+    "mean": 2.909105220975498,
+    "median": 1.0,
+    "mode": [
+      0.5
+    ],
+    "std": 5.357705904170234,
+    "variance": 28.705012555580584,
+    "min": 0.5,
+    "q1": 0.5,
+    "q3": 2.5,
+    "iqr": 2.0,
+    "p95": 12.5,
+    "p99": 29.5,
+    "max": 50.0,
+    "skewness": 4.228930817494266,
+    "kurtosis": 22.29081829526817,
+    "zero_count": 0,
+    "negative_count": 0,
+    "gt_50_count": 0,
+    "gt_100_count": 0,
+    "gt_200_count": 0
+  },
+  "regime_gt_50_stats": {
+    "count": 37268,
+    "mean": 327.78666684555117,
+    "median": 330.5,
+    "mode": [
+      331.5,
+      334.0
+    ],
+    "std": 49.56028052984891,
+    "variance": 2456.221406197321,
+    "min": 50.5,
+    "q1": 312.0,
+    "q3": 347.0,
+    "iqr": 35.0,
+    "p95": 371.0,
+    "p99": 390.0,
+    "max": 3406.0,
+    "skewness": 16.37978922181112,
+    "kurtosis": 778.0508869339246,
+    "zero_count": 0,
+    "negative_count": 0,
+    "gt_50_count": 37268,
+    "gt_100_count": 37034,
+    "gt_200_count": 36797
+  },
+  "station_groups": {
+    "group_a_count": 15,
+    "group_a_stations": [
+      "Boggulawagu",
+      "Ghanpur Lake_1",
+      "Kaddam project",
+      "Laknawaram lake",
+      "Lower Manair Dam_1",
+      "Mathadivagu Project",
+      "Mid manair balancing reservoir",
+      "Nizam Sagar project",
+      "Pocharam Project",
+      "Ramappa Lake_1",
+      "Satnala project",
+      "Suddavagu_1",
+      "Upper Manair",
+      "Vattivagu Project",
+      "Yellampalli Project_1"
+    ],
+    "group_b_count": 23,
+    "group_b_stations": [
+      "AKBR",
+      "Dindi_2",
+      "Dummugudem",
+      "Gollavagu_1",
+      "Gudipally Gattu reservoir",
+      "Jonnalaboguda",
+      "Jurala Project",
+      "Kinnerasani project",
+      "Koilsagar_1",
+      "Komaram Bheem Project_1",
+      "Kondapochamma Resrvoir",
+      "Kotipally Project",
+      "Lanka sagar",
+      "Nagarjuna Sagar_1",
+      "PP Rao project_1",
+      "Paleru_2",
+      "SRSP",
+      "Sangambanda",
+      "Singur_1",
+      "Srirangapuram Balancing Reservoir",
+      "Wyra Project_1",
+      "Yellur_1",
+      "peddavagu_1"
+    ]
+  },
+  "interval_by_regime": {
+    "0-50": {
+      "n": 34919,
+      "pct_exact_1h": 40.94905352386953,
+      "pct_sub_hourly": 8.127380509178385,
+      "pct_zero_dt": 16.140210200750307,
+      "median_dt_hr": 1.0
+    },
+    ">50": {
+      "n": 37266,
+      "pct_exact_1h": 60.39285139269038,
+      "pct_sub_hourly": 0.06171845650190522,
+      "pct_zero_dt": 1.0492137605323888,
+      "median_dt_hr": 1.0
+    }
+  },
+  "specific_shift_months_check": [
+    {
+      "year_month": "2023-09",
+      "n_obs": 3035,
+      "active_stations": 24,
+      "mean_val": 221.0192751235585,
+      "median_val": 328.5,
+      "q25_val": 3.0,
+      "q75_val": 338.5,
+      "max_val": 402.5,
+      "pct_gt50": 65.20593080724876
+    },
+    {
+      "year_month": "2023-10",
+      "n_obs": 2057,
+      "active_stations": 25,
+      "mean_val": 282.0986874088478,
+      "median_val": 333.0,
+      "q25_val": 317.0,
+      "q75_val": 355.0,
+      "max_val": 491.0,
+      "pct_gt50": 82.64462809917356
+    },
+    {
+      "year_month": "2024-12",
+      "n_obs": 6875,
+      "active_stations": 35,
+      "mean_val": 310.3197818181818,
+      "median_val": 319.5,
+      "q25_val": 301.0,
+      "q75_val": 337.0,
+      "max_val": 500.0,
+      "pct_gt50": 97.67272727272727
+    },
+    {
+      "year_month": "2025-02",
+      "n_obs": 6293,
+      "active_stations": 26,
+      "mean_val": 330.17034800572065,
+      "median_val": 334.0,
+      "q25_val": 313.0,
+      "q75_val": 359.0,
+      "max_val": 2077.0,
+      "pct_gt50": 98.44271412680756
+    },
+    {
+      "year_month": "2025-04",
+      "n_obs": 939,
+      "active_stations": 35,
+      "mean_val": 5.420127795527157,
+      "median_val": 1.0,
+      "q25_val": 0.5,
+      "q75_val": 3.0,
+      "max_val": 479.5,
+      "pct_gt50": 1.2779552715654952
+    },
+    {
+      "year_month": "2025-08",
+      "n_obs": 5193,
+      "active_stations": 38,
+      "mean_val": 4.8200462160600805,
+      "median_val": 1.0,
+      "q25_val": 0.5,
+      "q75_val": 3.0,
+      "max_val": 639.5,
+      "pct_gt50": 1.3287117273252456
+    },
+    {
+      "year_month": "2025-11",
+      "n_obs": 373,
+      "active_stations": 35,
+      "mean_val": 66.828418230563,
+      "median_val": 1.0,
+      "q25_val": 0.5,
+      "q75_val": 3.0,
+      "max_val": 3406.0,
+      "pct_gt50": 6.970509383378016
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+season,obs,positive_obs,mean_m3_s,median_m3_s,max_m3_s
+NE_Monsoon_Oct_Dec,222,8,0.2846210882882883,0.0,31.499998
+SW_Monsoon_Jun_Sep,183,34,11.810318765573772,0.0,275.625
+Summer_Mar_May,368,2,0.6787900625000001,0.0,198.40001
+Winter_Jan_Feb,204,0,0.0,0.0,0.0

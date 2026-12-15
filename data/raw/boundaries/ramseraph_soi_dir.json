@@ -1,0 +1,34 @@
+[
+  {
+    "name": "collect_villages.py",
+    "path": "soi/collect_villages.py",
+    "sha": "caf973810c6cedfa506a2c675f738a0306a8939e",
+    "size": 4399,
+    "url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/soi/collect_villages.py?ref=main",
+    "html_url": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/soi/collect_villages.py",
+    "git_url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/caf973810c6cedfa506a2c675f738a0306a8939e",
+    "download_url": "https://raw.githubusercontent.com/ramSeraph/indian_admin_boundaries/main/soi/collect_villages.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/soi/collect_villages.py?ref=main",
+      "git": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/caf973810c6cedfa506a2c675f738a0306a8939e",
+      "html": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/soi/collect_villages.py"
+    }
+  },
+  {
+    "name": "scrape_villages.py",
+    "path": "soi/scrape_villages.py",
+    "sha": "afa33483f0807012ab815fe229235e55eb853279",
+    "size": 15216,
+    "url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/soi/scrape_villages.py?ref=main",
+    "html_url": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/soi/scrape_villages.py",
+    "git_url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/afa33483f0807012ab815fe229235e55eb853279",
+    "download_url": "https://raw.githubusercontent.com/ramSeraph/indian_admin_boundaries/main/soi/scrape_villages.py",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/soi/scrape_villages.py?ref=main",
+      "git": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/afa33483f0807012ab815fe229235e55eb853279",
+      "html": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/soi/scrape_villages.py"
+    }
+  }
+]

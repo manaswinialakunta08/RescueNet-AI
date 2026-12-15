@@ -1,0 +1,31 @@
+run_id,station,district,water_level_m,n_obs,start_ts,end_ts,duration_hours,category
+111494,Mandamarri,MANCHERIAL,188.531,4935,2022-12-03 12:00:00,2023-07-04 11:00:00,5111.0,5_severe_flatline_ge_168_obs
+187721,Palemvagu,BHUPALPALLY,2.755,3607,2021-10-18 17:00:00,2022-03-28 11:00:00,3858.0,5_severe_flatline_ge_168_obs
+58114,Gaddenna Suddavagu,NIRMAL,339.523,3556,2023-02-27 16:00:00,2023-07-27 13:00:00,3597.0,5_severe_flatline_ge_168_obs
+183077,Nallavagu,KAMAREDDY,412.247,3339,2025-07-24 18:00:00,2025-12-31 18:00:00,3840.0,5_severe_flatline_ge_168_obs
+96157,Mallaruvagu Gourarapuvagu,BHUPALPALLY,74.742,3227,2025-07-31 14:00:00,2025-12-31 23:00:00,3681.0,5_severe_flatline_ge_168_obs
+111506,Mandamarri,MANCHERIAL,184.569,2661,2025-06-17 17:00:00,2025-10-27 14:00:00,3165.0,5_severe_flatline_ge_168_obs
+107035,Mandalapadu,KHAMMAM,119.142,2613,2025-03-11 18:00:00,2025-09-13 07:00:00,4453.0,5_severe_flatline_ge_168_obs
+32948,Bhutaram,BHUPALPALLY,76.919,2555,2025-09-06 10:00:00,2025-12-31 23:00:00,2797.0,5_severe_flatline_ge_168_obs
+212244,Palwai Purushotham Rao Project,ADILABAD,138.949,2486,2024-09-26 17:00:00,2025-01-29 09:00:00,2992.0,5_severe_flatline_ge_168_obs
+212271,Palwai Purushotham Rao Project,ADILABAD,137.973,2381,2025-09-10 12:00:00,2025-12-31 23:00:00,2699.0,5_severe_flatline_ge_168_obs
+57530,ChinnaBellal Kadam Project,NIRMAL,182.548,2230,2025-09-06 16:00:00,2025-12-31 23:00:00,2791.0,5_severe_flatline_ge_168_obs
+91588,Lingapalle,ADILABAD,131.134,1922,2025-09-11 10:00:00,2025-12-08 22:00:00,2124.0,5_severe_flatline_ge_168_obs
+58110,Gaddenna Suddavagu,NIRMAL,339.523,1870,2022-11-30 12:00:00,2023-02-21 12:00:00,1992.0,5_severe_flatline_ge_168_obs
+245531,Sri Komaram Bheem Project,ADILABAD,192.634,1841,2024-04-10 13:00:00,2024-07-06 09:00:00,2084.0,5_severe_flatline_ge_168_obs
+174380,Nagulapeta,JAGITYAL,301.751,1694,2025-01-28 09:00:00,2025-04-17 12:00:00,1899.0,5_severe_flatline_ge_168_obs
+119987,Masaipet,MEDAK,512.39,1685,2025-03-31 10:00:00,2025-07-02 09:00:00,2231.0,5_severe_flatline_ge_168_obs
+26351,Bayyaram,MAHABUBABAD,156.022,1539,2025-03-20 11:00:00,2025-06-25 07:00:00,2324.0,5_severe_flatline_ge_168_obs
+57529,ChinnaBellal Kadam Project,NIRMAL,181.149,1491,2025-05-04 18:00:00,2025-09-01 12:00:00,2874.0,5_severe_flatline_ge_168_obs
+96153,Mallaruvagu Gourarapuvagu,BHUPALPALLY,73.811,1461,2025-03-22 09:00:00,2025-06-06 21:00:00,1836.0,5_severe_flatline_ge_168_obs
+111507,Mandamarri,MANCHERIAL,184.869,1457,2025-10-27 15:00:00,2025-12-31 23:00:00,1568.0,5_severe_flatline_ge_168_obs
+286456,Yousufnagar,JAGITYAL,0.519,1433,2021-06-20 07:00:00,2021-09-11 15:00:00,2000.0,5_severe_flatline_ge_168_obs
+212270,Palwai Purushotham Rao Project,ADILABAD,136.973,1377,2025-06-21 08:15:00,2025-09-10 10:00:00,1945.75,5_severe_flatline_ge_168_obs
+183076,Nallavagu,KAMAREDDY,411.377,1358,2025-05-18 12:00:00,2025-07-24 17:00:00,1613.0,5_severe_flatline_ge_168_obs
+111502,Mandamarri,MANCHERIAL,186.466,1350,2025-01-29 17:00:00,2025-04-09 09:00:00,1672.0,5_severe_flatline_ge_168_obs
+183072,Nallavagu,KAMAREDDY,411.377,1348,2025-03-03 17:00:00,2025-05-09 18:00:00,1609.0,5_severe_flatline_ge_168_obs
+174352,Nagulapeta,JAGITYAL,301.725,1333,2024-04-28 14:00:00,2024-07-04 13:00:00,1607.0,5_severe_flatline_ge_168_obs
+212267,Palwai Purushotham Rao Project,ADILABAD,136.856,1333,2025-04-09 13:00:00,2025-06-20 10:00:00,1725.0,5_severe_flatline_ge_168_obs
+58117,Gaddenna Suddavagu,NIRMAL,325.572,1316,2024-07-28 15:00:00,2024-10-01 07:00:00,1552.0,5_severe_flatline_ge_168_obs
+245557,Sri Komaram Bheem Project,ADILABAD,192.589,1308,2025-01-29 08:00:00,2025-04-12 12:00:00,1756.0,5_severe_flatline_ge_168_obs
+50052,ChinnaBellal Kadam Project,NIRMAL,19.0,1301,2021-11-24 10:00:00,2022-01-18 08:00:00,1318.0,5_severe_flatline_ge_168_obs

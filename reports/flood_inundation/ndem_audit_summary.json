@@ -1,0 +1,63 @@
+{
+  "raw_shapefile": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\flood_inundation\\NDEM_All_India_Flood_Innundation_1998_to_2022.shp\\NDEM_All_India_Flood_Innundation_1998_to_2022.shp",
+  "prj_crs": "GEOGCS[\"GCS_WGS_84_CRS84\",DATUM[\"D_WGS_1984\",SPHEROID[\"WGS_1984\",6378137.0,298.257223563]],PRIMEM[\"Greenwich\",0.0],UNIT[\"Degree\",0.0174532925199433]]",
+  "shp_header": {
+    "file_code": 9994,
+    "file_bytes_reported": 41434012,
+    "file_bytes_actual": 41434012,
+    "version": 1000,
+    "shape_type_code": 5,
+    "shape_type_name": "Polygon",
+    "bbox_wgs84": [
+      70.0933752,
+      8.09586356,
+      96.16520076,
+      34.43559496
+    ]
+  },
+  "shx_record_count": 122388,
+  "dbf_record_count": 122388,
+  "shx_dbf_match": true,
+  "attribute_columns": [
+    "id",
+    "gridcode",
+    "xmin",
+    "ymin",
+    "xmax",
+    "ymax"
+  ],
+  "has_event_dates": false,
+  "has_flood_depths": false,
+  "has_district_or_state_column": false,
+  "missing_values": {
+    "id": 0,
+    "gridcode": 0,
+    "xmin": 0,
+    "ymin": 0,
+    "xmax": 0,
+    "ymax": 0
+  },
+  "gridcode_value_counts": {
+    "1": 122388
+  },
+  "duplicate_id_count": 0,
+  "duplicate_bbox_count": 0,
+  "invalid_bbox_count": 0,
+  "national_bbox_area_km2_stats": {
+    "min": 0.0021721601501348436,
+    "median": 0.09804654370318058,
+    "mean": 4.68922312321919,
+    "p95": 3.7551293178654013,
+    "max": 58714.554998115615
+  },
+  "telangana_coarse_bbox_wgs84": {
+    "lon_min": 77.2,
+    "lat_min": 15.8,
+    "lon_max": 81.85,
+    "lat_max": 19.95
+  },
+  "telangana_bbox_candidate_count": 6519,
+  "telangana_bbox_candidate_pct": 5.327,
+  "telangana_candidate_bbox_area_km2_sum": 18405.491965736303,
+  "blocker_note": "Authoritative Telangana district boundary shapefile/GeoJSON is missing from data/raw/boundaries/. Candidate polygons inside [77.20..81.85E, 15.80..19.95N] include bordering portions of Andhra Pradesh, Maharashtra, Chhattisgarh, and Karnataka and MUST NOT be reported as official district flood counts."
+}

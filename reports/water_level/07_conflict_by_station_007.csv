@@ -1,0 +1,2 @@
+station_clean,dedup_rows,conflict_pairs,median_diff,max_diff,exact_int_diff_pairs,mixed_lt5_gt50_pairs,conflict_pair_pct
+Poduttur,30817,529,100.899,1012.0,24,4,1.72

@@ -1,0 +1,143 @@
+{
+  "schema_comparison": {
+    "exact_same_columns_and_order": true,
+    "exact_same_dtypes": true,
+    "columns_006_count": 23,
+    "columns_007_count": 23
+  },
+  "station_overlap": {
+    "006_count": 26,
+    "007_count": 1,
+    "rainfall_count": 38,
+    "overlap_006_007_exact": [],
+    "overlap_006_007_normalized": [],
+    "overlap_wl_rainfall_exact": [],
+    "overlap_wl_rainfall_normalized": []
+  },
+  "timestamp_overlap": {
+    "006_range": [
+      "2021-01-02 23:00:00",
+      "2025-12-31 23:00:00"
+    ],
+    "007_range": [
+      "2021-01-19 10:00:00",
+      "2025-12-15 21:00:00"
+    ],
+    "rainfall_range": [
+      "2023-05-30 06:00:00",
+      "2025-12-31 22:00:00"
+    ],
+    "006_unique_ts": 42984,
+    "007_unique_ts": 30288,
+    "shared_006_007_ts": 29912,
+    "shared_006_rainfall_ts": 13932,
+    "shared_007_rainfall_ts": 11385
+  },
+  "basin_and_datum_comparison": {
+    "006": {
+      "rivers": [
+        "Godavari"
+      ],
+      "basins": [
+        "Godavari"
+      ],
+      "tributaries": [
+        "Wardha"
+      ],
+      "unit_column": "River Water Level Telemetry Hourly (meter)",
+      "rl_zero_gauge_unique": [
+        0
+      ],
+      "msl_range": [
+        72.0,
+        656.0
+      ],
+      "wl_q25_med_q75": [
+        68.094,
+        130.389,
+        226.41
+      ]
+    },
+    "007": {
+      "rivers": [
+        "Krishna"
+      ],
+      "basins": [
+        "Krishna"
+      ],
+      "tributaries": [
+        "Musi"
+      ],
+      "unit_column": "River Water Level Telemetry Hourly (meter)",
+      "rl_zero_gauge_unique": [
+        0
+      ],
+      "msl_range": [
+        294.0,
+        294.0
+      ],
+      "wl_q25_med_q75": [
+        309.539,
+        538.95,
+        539.25
+      ]
+    }
+  },
+  "nearest_rf_stations_summary": {
+    "within_5km_count": 4,
+    "within_15km_count": 12,
+    "min_distance_km": 0.86,
+    "max_distance_km": 55.33,
+    "closest_5_pairs": [
+      {
+        "wl_dataset": "006",
+        "wl_station": "Palwai Purushotham Rao Project",
+        "wl_district": "ADILABAD",
+        "nearest_rf_station": "PP Rao project_1",
+        "nearest_rf_district": "KUMURAM BHEEM",
+        "distance_km": 0.86
+      },
+      {
+        "wl_dataset": "006",
+        "wl_station": "Wyra",
+        "wl_district": "KHAMMAM",
+        "nearest_rf_station": "Wyra Project_1",
+        "nearest_rf_district": "KHAMMAM",
+        "distance_km": 3.8
+      },
+      {
+        "wl_dataset": "006",
+        "wl_station": "Lingapalle",
+        "wl_district": "ADILABAD",
+        "nearest_rf_station": "Gollavagu_1",
+        "nearest_rf_district": "MANCHERIAL",
+        "distance_km": 4.14
+      },
+      {
+        "wl_dataset": "006",
+        "wl_station": "Boggulavagu Project",
+        "wl_district": "BHUPALPALLY",
+        "nearest_rf_station": "Boggulawagu",
+        "nearest_rf_district": "BHUPALPALLY",
+        "distance_km": 4.3
+      },
+      {
+        "wl_dataset": "006",
+        "wl_station": "Nallavagu",
+        "wl_district": "KAMAREDDY",
+        "nearest_rf_station": "Nizam Sagar project",
+        "nearest_rf_district": "KAMAREDDY",
+        "distance_km": 5.44
+      }
+    ]
+  },
+  "combination_verdict": {
+    "can_combine_structurally": true,
+    "safe_to_combine_raw_directly": false,
+    "reasons": [
+      "_006 (Godavari basin, 26 stations) and _007 (Krishna basin, 1 station) share identical 23-column schema, dtypes, and 'meter' column label, with zero overlapping stations and 29,500+ overlapping timestamps.",
+      "However, raw concatenation without cleaning would mix 164,575 exact duplicates, 65,232 conflicting (station, timestamp) pairs, corrupted 7.428e9 m values, and multi-regime datum shifts (e.g. Poduttur sitting at ~539m vs <5m vs ~309m, above its 294m MeanSeaLevel).",
+      "Recommended: Clean and resolve datum/regime issues per-station first, then combine with explicit `source_dataset` ('006'/'007') and `basin` identifiers if building a multi-basin dataset, or keep separate by basin (Godavari vs Krishna)."
+    ]
+  }
+}

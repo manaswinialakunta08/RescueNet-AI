@@ -1,0 +1,12 @@
+{
+  "feature_count": 33,
+  "unique_lgd_codes": 33,
+  "unique_official_districts": 33,
+  "ring_closure_errors": 0,
+  "total_calculated_area_km2": 114939.13,
+  "reference_official_telangana_area_km2": 112077.0,
+  "area_diff_pct": 2.554,
+  "telemetry_stations_checked": 71,
+  "telemetry_stations_inside_telangana": 70,
+  "telemetry_stations_outside_telangana": 1
+}

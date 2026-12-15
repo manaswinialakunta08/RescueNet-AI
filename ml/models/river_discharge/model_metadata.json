@@ -1,0 +1,101 @@
+{
+  "dataset": "Telangana River Discharge (Manual Daily)",
+  "primary_target_mode": "abs",
+  "selected_primary_model": "GradientBoosting_Tuned",
+  "selected_primary_stage": "tuned",
+  "secondary_delta_model": "DecisionTree_Tuned",
+  "best_cv_config_primary": {
+    "params": {
+      "learning_rate": 0.08,
+      "max_depth": 2,
+      "min_samples_leaf": 2,
+      "n_estimators": 100
+    },
+    "cv_mean_mae": 0.1650177689897762,
+    "cv_mean_rmse": 1.2266977716414276
+  },
+  "station": "BAYYARAM",
+  "target_column": "Target_Next_Day_Discharge_m3_s",
+  "target_unit": "m3/sec",
+  "feature_columns": [
+    "q_current",
+    "q_lag_1d",
+    "q_diff_1d",
+    "q_pct_change_1d_safe",
+    "has_positive_current",
+    "has_positive_lag1",
+    "q_win3d_mean_obs",
+    "q_win3d_std_obs",
+    "q_win3d_min_obs",
+    "q_win3d_max_obs",
+    "obs_count_win3d",
+    "q_win7d_mean_obs",
+    "q_win7d_std_obs",
+    "q_win7d_min_obs",
+    "q_win7d_max_obs",
+    "obs_count_win7d",
+    "q_win14d_mean_obs",
+    "q_win14d_std_obs",
+    "q_win14d_min_obs",
+    "q_win14d_max_obs",
+    "obs_count_win14d",
+    "q_ratio_to_win7d_mean",
+    "day",
+    "month",
+    "dayofyear",
+    "doy_sin",
+    "doy_cos",
+    "month_sin",
+    "month_cos",
+    "is_sw_monsoon_jun_sep",
+    "is_ne_monsoon_oct_dec"
+  ],
+  "split_date_ranges": [
+    {
+      "split": "train",
+      "rows": 722,
+      "start_date": "2003-01-02",
+      "end_date": "2005-12-31",
+      "positive_current_rows": 9,
+      "positive_target_rows": 9,
+      "zero_target_pct": 98.75,
+      "target_mean_m3_s": 0.1988,
+      "target_max_m3_s": 54.05,
+      "positive_target_mean_m3_s": 15.9447
+    },
+    {
+      "split": "val",
+      "rows": 155,
+      "start_date": "2006-01-01",
+      "end_date": "2006-08-13",
+      "positive_current_rows": 5,
+      "positive_target_rows": 5,
+      "zero_target_pct": 96.77,
+      "target_mean_m3_s": 1.3129,
+      "target_max_m3_s": 64.7037,
+      "positive_target_mean_m3_s": 40.6985
+    },
+    {
+      "split": "test",
+      "rows": 60,
+      "start_date": "2006-09-18",
+      "end_date": "2008-03-30",
+      "positive_current_rows": 10,
+      "positive_target_rows": 10,
+      "zero_target_pct": 83.33,
+      "target_mean_m3_s": 21.4188,
+      "target_max_m3_s": 274.9091,
+      "positive_target_mean_m3_s": 128.5126
+    }
+  ],
+  "train_max_target_m3_s": 54.050007,
+  "test_max_target_m3_s": 274.9091,
+  "reproducibility_max_diff": 0.0,
+  "audit": {
+    "strict_chronological_no_overlap": true,
+    "all_inputs_finite": true,
+    "test_used_for_selection": false,
+    "vardhamankot_all_zero_rows_excluded_from_metrics": 1033
+  },
+  "scope_disclaimer": "Forecasts next-day manual river discharge (m3/sec) for BAYYARAM ONLY. Does NOT predict floods or issue flood-risk warnings; official danger thresholds and flood labels are not present in this dataset, and records end in March 2008."
+}

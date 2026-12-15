@@ -1,0 +1,82 @@
+[
+  {
+    "name": "Admin2.cpg",
+    "path": "States/Admin2.cpg",
+    "sha": "3ad133c048f2189041151425a73485649e6c32c0",
+    "size": 5,
+    "url": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.cpg?ref=master",
+    "html_url": "https://github.com/datameet/maps/blob/master/States/Admin2.cpg",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/blobs/3ad133c048f2189041151425a73485649e6c32c0",
+    "download_url": "https://raw.githubusercontent.com/datameet/maps/master/States/Admin2.cpg",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.cpg?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/blobs/3ad133c048f2189041151425a73485649e6c32c0",
+      "html": "https://github.com/datameet/maps/blob/master/States/Admin2.cpg"
+    }
+  },
+  {
+    "name": "Admin2.dbf",
+    "path": "States/Admin2.dbf",
+    "sha": "e99210ff126116937312ae6f4c590d026af15f3f",
+    "size": 1902,
+    "url": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.dbf?ref=master",
+    "html_url": "https://github.com/datameet/maps/blob/master/States/Admin2.dbf",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/blobs/e99210ff126116937312ae6f4c590d026af15f3f",
+    "download_url": "https://raw.githubusercontent.com/datameet/maps/master/States/Admin2.dbf",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.dbf?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/blobs/e99210ff126116937312ae6f4c590d026af15f3f",
+      "html": "https://github.com/datameet/maps/blob/master/States/Admin2.dbf"
+    }
+  },
+  {
+    "name": "Admin2.prj",
+    "path": "States/Admin2.prj",
+    "sha": "f45cbadf0074d8b7b2669559a93bc50bb95f82d4",
+    "size": 145,
+    "url": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.prj?ref=master",
+    "html_url": "https://github.com/datameet/maps/blob/master/States/Admin2.prj",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/blobs/f45cbadf0074d8b7b2669559a93bc50bb95f82d4",
+    "download_url": "https://raw.githubusercontent.com/datameet/maps/master/States/Admin2.prj",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.prj?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/blobs/f45cbadf0074d8b7b2669559a93bc50bb95f82d4",
+      "html": "https://github.com/datameet/maps/blob/master/States/Admin2.prj"
+    }
+  },
+  {
+    "name": "Admin2.shp",
+    "path": "States/Admin2.shp",
+    "sha": "f59605fefeb40c9ce7ab23b8a420d68f540e6f81",
+    "size": 17142832,
+    "url": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.shp?ref=master",
+    "html_url": "https://github.com/datameet/maps/blob/master/States/Admin2.shp",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/blobs/f59605fefeb40c9ce7ab23b8a420d68f540e6f81",
+    "download_url": "https://raw.githubusercontent.com/datameet/maps/master/States/Admin2.shp",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.shp?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/blobs/f59605fefeb40c9ce7ab23b8a420d68f540e6f81",
+      "html": "https://github.com/datameet/maps/blob/master/States/Admin2.shp"
+    }
+  },
+  {
+    "name": "Admin2.shx",
+    "path": "States/Admin2.shx",
+    "sha": "9d4eadc22501cf514e564e54ac566d154aaef9c5",
+    "size": 388,
+    "url": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.shx?ref=master",
+    "html_url": "https://github.com/datameet/maps/blob/master/States/Admin2.shx",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/blobs/9d4eadc22501cf514e564e54ac566d154aaef9c5",
+    "download_url": "https://raw.githubusercontent.com/datameet/maps/master/States/Admin2.shx",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/States/Admin2.shx?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/blobs/9d4eadc22501cf514e564e54ac566d154aaef9c5",
+      "html": "https://github.com/datameet/maps/blob/master/States/Admin2.shx"
+    }
+  }
+]

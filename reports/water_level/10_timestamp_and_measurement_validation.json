@@ -1,0 +1,150 @@
+{
+  "006": {
+    "dataset_tag": "006",
+    "raw_checks": {
+      "raw_rows": 897783,
+      "invalid_unparseable_timestamps": 0,
+      "duplicate_station_timestamp_rows_raw": 435818,
+      "out_of_chronological_order_steps_in_raw_slno": 0,
+      "negative_readings": 0,
+      "zero_readings": 0,
+      "extreme_gt_1000m": 20,
+      "extreme_gt_10000m": 2
+    },
+    "provisional_cleaned_checks": {
+      "rows": 615006,
+      "off_hour_timestamps": 4856,
+      "interval_counts": {
+        "total_intervals": 614980,
+        "sub_hourly_lt_1h": 4876,
+        "exact_1h": 573887,
+        "gap_gt_1h_to_6h": 28933,
+        "gap_gt_6h_to_24h": 5583,
+        "gap_gt_24h": 1701,
+        "max_gap_hours": 8808.0
+      },
+      "expected_hourly_slots_sum": 1032587,
+      "on_hour_obs_sum": 610150,
+      "missing_hourly_slots_sum": 422437,
+      "overall_on_hour_completeness_pct": 59.09,
+      "precision_overall": {
+        "0_decimals_integer": 18976,
+        "1_decimal": 28307,
+        "2_decimals": 283783,
+        "3_decimals": 283940,
+        "gt_3_decimals": 0
+      },
+      "precision_by_year": {
+        "2021": {
+          "0_decimals_integer": 3365,
+          "1_decimal": 1261,
+          "2_decimals": 6552,
+          "3_decimals": 59385,
+          "gt_3_decimals": 0
+        },
+        "2022": {
+          "0_decimals_integer": 8177,
+          "1_decimal": 3695,
+          "2_decimals": 25840,
+          "3_decimals": 87419,
+          "gt_3_decimals": 0
+        },
+        "2023": {
+          "0_decimals_integer": 3693,
+          "1_decimal": 10799,
+          "2_decimals": 119810,
+          "3_decimals": 48299,
+          "gt_3_decimals": 0
+        },
+        "2024": {
+          "0_decimals_integer": 1312,
+          "1_decimal": 7114,
+          "2_decimals": 56921,
+          "3_decimals": 31016,
+          "gt_3_decimals": 0
+        },
+        "2025": {
+          "0_decimals_integer": 2429,
+          "1_decimal": 5438,
+          "2_decimals": 74660,
+          "3_decimals": 57821,
+          "gt_3_decimals": 0
+        }
+      }
+    }
+  },
+  "007": {
+    "dataset_tag": "007",
+    "raw_checks": {
+      "raw_rows": 42184,
+      "invalid_unparseable_timestamps": 0,
+      "duplicate_station_timestamp_rows_raw": 23792,
+      "out_of_chronological_order_steps_in_raw_slno": 0,
+      "negative_readings": 0,
+      "zero_readings": 0,
+      "extreme_gt_1000m": 3,
+      "extreme_gt_10000m": 0
+    },
+    "provisional_cleaned_checks": {
+      "rows": 29728,
+      "off_hour_timestamps": 352,
+      "interval_counts": {
+        "total_intervals": 29727,
+        "sub_hourly_lt_1h": 478,
+        "exact_1h": 27831,
+        "gap_gt_1h_to_6h": 1236,
+        "gap_gt_6h_to_24h": 141,
+        "gap_gt_24h": 41,
+        "max_gap_hours": 1575.0
+      },
+      "expected_hourly_slots_sum": 39741,
+      "on_hour_obs_sum": 29376,
+      "missing_hourly_slots_sum": 10365,
+      "overall_on_hour_completeness_pct": 73.92,
+      "precision_overall": {
+        "0_decimals_integer": 802,
+        "1_decimal": 2310,
+        "2_decimals": 20023,
+        "3_decimals": 6593,
+        "gt_3_decimals": 0
+      },
+      "precision_by_year": {
+        "2021": {
+          "0_decimals_integer": 8,
+          "1_decimal": 739,
+          "2_decimals": 142,
+          "3_decimals": 1694,
+          "gt_3_decimals": 0
+        },
+        "2022": {
+          "0_decimals_integer": 34,
+          "1_decimal": 146,
+          "2_decimals": 1522,
+          "3_decimals": 4898,
+          "gt_3_decimals": 0
+        },
+        "2023": {
+          "0_decimals_integer": 399,
+          "1_decimal": 408,
+          "2_decimals": 7411,
+          "3_decimals": 0,
+          "gt_3_decimals": 0
+        },
+        "2024": {
+          "0_decimals_integer": 182,
+          "1_decimal": 650,
+          "2_decimals": 6352,
+          "3_decimals": 0,
+          "gt_3_decimals": 0
+        },
+        "2025": {
+          "0_decimals_integer": 179,
+          "1_decimal": 367,
+          "2_decimals": 4596,
+          "3_decimals": 1,
+          "gt_3_decimals": 0
+        }
+      }
+    }
+  }
+}

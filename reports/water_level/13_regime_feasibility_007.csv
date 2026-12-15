@@ -1,0 +1,3 @@
+regime_segment,processed_rows,on_hour_rows,span_hours,missing_hourly_slots,gaps_gt_1h_count,valid_consecutive_1h_pairs,longest_continuous_1h_streak,longest_clean_1h_streak,usable_1h_with_24h_history_all,usable_clean_1h_with_6h_history,usable_clean_1h_with_24h_history,excluded_by_flags_or_gaps_24h,pct_usable_clean_24h,pct_flatline_ge24h,pct_lt_5m_regime,diff_1h_raw_std,diff_1h_clean_std,diff_1h_clean_p99_abs,diff_1h_clean_pct_zero,feasibility_verdict
+Poduttur_Post_2022_11_12,21716,21706,27101,5395,991,20717,752,752,12845,15095,10326,11390,47.55,11.71,0.0,21.6187,1.0445,5.82,39.43,Moderate
+Poduttur_Pre_2022_11_12,8012,7670,12640,4970,427,7562,281,281,4174,5541,3649,4363,45.54,4.51,89.18,17.9397,1.1855,5.7063,10.95,Low (Flatline/Regime Limited)

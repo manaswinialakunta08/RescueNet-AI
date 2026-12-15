@@ -1,0 +1,449 @@
+{
+  "primary": {
+    "experiment_key": "007_delta",
+    "dataset_tag": "007",
+    "selected_strategy": "007_post_delta",
+    "target_mode": "delta",
+    "selected_ml_model": "HistGradientBoosting_Tuned",
+    "selected_model_source_path": "C:\\Users\\ASUS\\RescueNet-AI\\ml\\models\\water_level\\tuned\\007_post_delta\\HistGradientBoosting_Tuned.joblib",
+    "feature_names_in_order": [
+      "wl_current",
+      "wl_lag_1h",
+      "wl_lag_2h",
+      "wl_lag_3h",
+      "wl_lag_6h",
+      "wl_lag_12h",
+      "wl_lag_24h",
+      "wl_diff_1h",
+      "wl_diff_3h",
+      "wl_diff_6h",
+      "wl_diff_24h",
+      "rate_of_rise_3h",
+      "rate_of_rise_6h",
+      "wl_rolling_mean_6h",
+      "wl_rolling_std_6h",
+      "wl_rolling_min_6h",
+      "wl_rolling_max_6h",
+      "wl_rolling_mean_24h",
+      "wl_rolling_std_24h",
+      "wl_rolling_min_24h",
+      "wl_rolling_max_24h",
+      "hour",
+      "day",
+      "month",
+      "dayofweek",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "is_sw_monsoon_jun_sep"
+    ],
+    "numeric_features": [
+      "wl_current",
+      "wl_lag_1h",
+      "wl_lag_2h",
+      "wl_lag_3h",
+      "wl_lag_6h",
+      "wl_lag_12h",
+      "wl_lag_24h",
+      "wl_diff_1h",
+      "wl_diff_3h",
+      "wl_diff_6h",
+      "wl_diff_24h",
+      "rate_of_rise_3h",
+      "rate_of_rise_6h",
+      "wl_rolling_mean_6h",
+      "wl_rolling_std_6h",
+      "wl_rolling_min_6h",
+      "wl_rolling_max_6h",
+      "wl_rolling_mean_24h",
+      "wl_rolling_std_24h",
+      "wl_rolling_min_24h",
+      "wl_rolling_max_24h",
+      "hour",
+      "day",
+      "month",
+      "dayofweek",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "is_sw_monsoon_jun_sep"
+    ],
+    "categorical_features": [],
+    "known_stations": [
+      "Poduttur"
+    ],
+    "validation_metrics_persistence": {
+      "val_mae": 0.0629745300181934,
+      "val_rmse": 0.4627835069310963,
+      "val_r2": 0.2696101116081826
+    },
+    "validation_metrics_selected_ml": {
+      "val_mae": 0.1169884584773574,
+      "val_rmse": 0.4380862299987213,
+      "val_r2": 0.34548709839115466
+    },
+    "test_clean_n": 1582,
+    "test_clean_metrics_persistence": {
+      "mae": 0.24084070796460183,
+      "mse": 0.9461363501896267,
+      "rmse": 0.972695404630672,
+      "r2": 0.41602863437373505
+    },
+    "test_clean_metrics_ml": {
+      "mae": 0.29491258996026126,
+      "mse": 0.73120673256214,
+      "rmse": 0.8551062697478834,
+      "r2": 0.5486868313601407
+    },
+    "test_clean_delta_metrics_persistence": {
+      "mae": 0.24084070796460183,
+      "mse": 0.9461363501896267,
+      "rmse": 0.972695404630672,
+      "r2": -1.3836892690743952e-05
+    },
+    "test_clean_delta_metrics_ml": {
+      "mae": 0.29491258996026126,
+      "mse": 0.73120673256214,
+      "rmse": 0.8551062697478834,
+      "r2": 0.2271548915283922
+    },
+    "test_moving_n": 1395,
+    "test_moving_metrics_persistence": {
+      "mae": 0.2731254480286739,
+      "mse": 1.072966097491032,
+      "rmse": 1.0358407684055653,
+      "r2": 0.35237327492642756
+    },
+    "test_moving_metrics_ml": {
+      "mae": 0.3210693303958263,
+      "mse": 0.7984991132765986,
+      "rmse": 0.8935877759216487,
+      "r2": 0.5180375531764672
+    },
+    "test_all_rows_n": 1864,
+    "test_all_rows_metrics_persistence": {
+      "mae": 1.5340702789699572,
+      "mse": 462.34853553809023,
+      "rmse": 21.50229140203644,
+      "r2": 0.004357442844056703
+    },
+    "test_all_rows_metrics_ml": {
+      "mae": 1.7266807687498964,
+      "mse": 462.92309720666674,
+      "rmse": 21.515647729191578,
+      "r2": 0.003120155375892497
+    },
+    "ml_beats_persistence_test_clean_mae": false,
+    "ml_beats_persistence_test_clean_rmse": true,
+    "residual_quantiles_ml": {
+      "p01": -2.320093500376629,
+      "p05": -0.7150872968266753,
+      "p25": -0.15040575749472396,
+      "p50": -0.038003541080854575,
+      "p75": 0.012317535310074845,
+      "p95": 0.3271066606910317,
+      "p99": 3.7647396464619387
+    },
+    "scope_disclaimer": "Forecasts next-hour river water level (meters) ONLY. Does NOT predict floods, overflows, or issue flood-risk warnings; flood labels and danger thresholds are not present in this dataset."
+  },
+  "absolute_experiment": {
+    "experiment_key": "007_abs",
+    "dataset_tag": "007",
+    "selected_strategy": "007_post_abs",
+    "target_mode": "absolute",
+    "selected_ml_model": "ExtraTrees_Tuned",
+    "selected_model_source_path": "C:\\Users\\ASUS\\RescueNet-AI\\ml\\models\\water_level\\tuned\\007_post_abs\\ExtraTrees_Tuned.joblib",
+    "feature_names_in_order": [
+      "wl_current",
+      "wl_lag_1h",
+      "wl_lag_2h",
+      "wl_lag_3h",
+      "wl_lag_6h",
+      "wl_lag_12h",
+      "wl_lag_24h",
+      "wl_diff_1h",
+      "wl_diff_3h",
+      "wl_diff_6h",
+      "wl_diff_24h",
+      "rate_of_rise_3h",
+      "rate_of_rise_6h",
+      "wl_rolling_mean_6h",
+      "wl_rolling_std_6h",
+      "wl_rolling_min_6h",
+      "wl_rolling_max_6h",
+      "wl_rolling_mean_24h",
+      "wl_rolling_std_24h",
+      "wl_rolling_min_24h",
+      "wl_rolling_max_24h",
+      "hour",
+      "day",
+      "month",
+      "dayofweek",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "is_sw_monsoon_jun_sep"
+    ],
+    "numeric_features": [
+      "wl_current",
+      "wl_lag_1h",
+      "wl_lag_2h",
+      "wl_lag_3h",
+      "wl_lag_6h",
+      "wl_lag_12h",
+      "wl_lag_24h",
+      "wl_diff_1h",
+      "wl_diff_3h",
+      "wl_diff_6h",
+      "wl_diff_24h",
+      "rate_of_rise_3h",
+      "rate_of_rise_6h",
+      "wl_rolling_mean_6h",
+      "wl_rolling_std_6h",
+      "wl_rolling_min_6h",
+      "wl_rolling_max_6h",
+      "wl_rolling_mean_24h",
+      "wl_rolling_std_24h",
+      "wl_rolling_min_24h",
+      "wl_rolling_max_24h",
+      "hour",
+      "day",
+      "month",
+      "dayofweek",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "is_sw_monsoon_jun_sep"
+    ],
+    "categorical_features": [],
+    "known_stations": [
+      "Poduttur"
+    ],
+    "validation_metrics_persistence": {
+      "val_mae": 0.0629745300181934,
+      "val_rmse": 0.4627835069310963,
+      "val_r2": 0.2696101116081826
+    },
+    "validation_metrics_selected_ml": {
+      "val_mae": 0.13366255108452557,
+      "val_rmse": 0.4573582593930465,
+      "val_r2": 0.28663457019652894
+    },
+    "test_clean_n": 1582,
+    "test_clean_metrics_persistence": {
+      "mae": 0.24084070796460183,
+      "mse": 0.9461363501896267,
+      "rmse": 0.972695404630672,
+      "r2": 0.41602863437373505
+    },
+    "test_clean_metrics_ml": {
+      "mae": 0.8107800892465257,
+      "mse": 1.479492476315915,
+      "rmse": 1.2163438972247589,
+      "r2": 0.08683220800593028
+    },
+    "test_clean_delta_metrics_persistence": {
+      "mae": 0.24084070796460183,
+      "mse": 0.9461363501896267,
+      "rmse": 0.972695404630672,
+      "r2": -1.3836892690743952e-05
+    },
+    "test_clean_delta_metrics_ml": {
+      "mae": 0.8107800892465257,
+      "mse": 1.479492476315915,
+      "rmse": 1.2163438972247589,
+      "r2": -0.5637417879547904
+    },
+    "test_moving_n": 1395,
+    "test_moving_metrics_persistence": {
+      "mae": 0.2731254480286739,
+      "mse": 1.072966097491032,
+      "rmse": 1.0358407684055653,
+      "r2": 0.35237327492642756
+    },
+    "test_moving_metrics_ml": {
+      "mae": 0.882560571072191,
+      "mse": 1.620575504749083,
+      "rmse": 1.2730182656777094,
+      "r2": 0.021844204277039148
+    },
+    "test_all_rows_n": 1864,
+    "test_all_rows_metrics_persistence": {
+      "mae": 1.5340702789699572,
+      "mse": 462.34853553809023,
+      "rmse": 21.50229140203644,
+      "r2": 0.004357442844056703
+    },
+    "test_all_rows_metrics_ml": {
+      "mae": 2.179972902907598,
+      "mse": 464.8359870805103,
+      "rmse": 21.560055358938907,
+      "r2": -0.0009991494756622643
+    },
+    "ml_beats_persistence_test_clean_mae": false,
+    "ml_beats_persistence_test_clean_rmse": false,
+    "residual_quantiles_ml": {
+      "p01": -3.113837865474658,
+      "p05": -1.9611305943819388,
+      "p25": -1.3570448047905757,
+      "p50": -0.4410313862403541,
+      "p75": -0.07157206484151857,
+      "p95": 0.21477804669692815,
+      "p99": 3.683321674001847
+    },
+    "scope_disclaimer": "Forecasts next-hour river water level (meters) ONLY. Does NOT predict floods, overflows, or issue flood-risk warnings; flood labels and danger thresholds are not present in this dataset."
+  },
+  "delta_experiment": {
+    "experiment_key": "007_delta",
+    "dataset_tag": "007",
+    "selected_strategy": "007_post_delta",
+    "target_mode": "delta",
+    "selected_ml_model": "HistGradientBoosting_Tuned",
+    "selected_model_source_path": "C:\\Users\\ASUS\\RescueNet-AI\\ml\\models\\water_level\\tuned\\007_post_delta\\HistGradientBoosting_Tuned.joblib",
+    "feature_names_in_order": [
+      "wl_current",
+      "wl_lag_1h",
+      "wl_lag_2h",
+      "wl_lag_3h",
+      "wl_lag_6h",
+      "wl_lag_12h",
+      "wl_lag_24h",
+      "wl_diff_1h",
+      "wl_diff_3h",
+      "wl_diff_6h",
+      "wl_diff_24h",
+      "rate_of_rise_3h",
+      "rate_of_rise_6h",
+      "wl_rolling_mean_6h",
+      "wl_rolling_std_6h",
+      "wl_rolling_min_6h",
+      "wl_rolling_max_6h",
+      "wl_rolling_mean_24h",
+      "wl_rolling_std_24h",
+      "wl_rolling_min_24h",
+      "wl_rolling_max_24h",
+      "hour",
+      "day",
+      "month",
+      "dayofweek",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "is_sw_monsoon_jun_sep"
+    ],
+    "numeric_features": [
+      "wl_current",
+      "wl_lag_1h",
+      "wl_lag_2h",
+      "wl_lag_3h",
+      "wl_lag_6h",
+      "wl_lag_12h",
+      "wl_lag_24h",
+      "wl_diff_1h",
+      "wl_diff_3h",
+      "wl_diff_6h",
+      "wl_diff_24h",
+      "rate_of_rise_3h",
+      "rate_of_rise_6h",
+      "wl_rolling_mean_6h",
+      "wl_rolling_std_6h",
+      "wl_rolling_min_6h",
+      "wl_rolling_max_6h",
+      "wl_rolling_mean_24h",
+      "wl_rolling_std_24h",
+      "wl_rolling_min_24h",
+      "wl_rolling_max_24h",
+      "hour",
+      "day",
+      "month",
+      "dayofweek",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "is_sw_monsoon_jun_sep"
+    ],
+    "categorical_features": [],
+    "known_stations": [
+      "Poduttur"
+    ],
+    "validation_metrics_persistence": {
+      "val_mae": 0.0629745300181934,
+      "val_rmse": 0.4627835069310963,
+      "val_r2": 0.2696101116081826
+    },
+    "validation_metrics_selected_ml": {
+      "val_mae": 0.1169884584773574,
+      "val_rmse": 0.4380862299987213,
+      "val_r2": 0.34548709839115466
+    },
+    "test_clean_n": 1582,
+    "test_clean_metrics_persistence": {
+      "mae": 0.24084070796460183,
+      "mse": 0.9461363501896267,
+      "rmse": 0.972695404630672,
+      "r2": 0.41602863437373505
+    },
+    "test_clean_metrics_ml": {
+      "mae": 0.29491258996026126,
+      "mse": 0.73120673256214,
+      "rmse": 0.8551062697478834,
+      "r2": 0.5486868313601407
+    },
+    "test_clean_delta_metrics_persistence": {
+      "mae": 0.24084070796460183,
+      "mse": 0.9461363501896267,
+      "rmse": 0.972695404630672,
+      "r2": -1.3836892690743952e-05
+    },
+    "test_clean_delta_metrics_ml": {
+      "mae": 0.29491258996026126,
+      "mse": 0.73120673256214,
+      "rmse": 0.8551062697478834,
+      "r2": 0.2271548915283922
+    },
+    "test_moving_n": 1395,
+    "test_moving_metrics_persistence": {
+      "mae": 0.2731254480286739,
+      "mse": 1.072966097491032,
+      "rmse": 1.0358407684055653,
+      "r2": 0.35237327492642756
+    },
+    "test_moving_metrics_ml": {
+      "mae": 0.3210693303958263,
+      "mse": 0.7984991132765986,
+      "rmse": 0.8935877759216487,
+      "r2": 0.5180375531764672
+    },
+    "test_all_rows_n": 1864,
+    "test_all_rows_metrics_persistence": {
+      "mae": 1.5340702789699572,
+      "mse": 462.34853553809023,
+      "rmse": 21.50229140203644,
+      "r2": 0.004357442844056703
+    },
+    "test_all_rows_metrics_ml": {
+      "mae": 1.7266807687498964,
+      "mse": 462.92309720666674,
+      "rmse": 21.515647729191578,
+      "r2": 0.003120155375892497
+    },
+    "ml_beats_persistence_test_clean_mae": false,
+    "ml_beats_persistence_test_clean_rmse": true,
+    "residual_quantiles_ml": {
+      "p01": -2.320093500376629,
+      "p05": -0.7150872968266753,
+      "p25": -0.15040575749472396,
+      "p50": -0.038003541080854575,
+      "p75": 0.012317535310074845,
+      "p95": 0.3271066606910317,
+      "p99": 3.7647396464619387
+    },
+    "scope_disclaimer": "Forecasts next-hour river water level (meters) ONLY. Does NOT predict floods, overflows, or issue flood-risk warnings; flood labels and danger thresholds are not present in this dataset."
+  }
+}

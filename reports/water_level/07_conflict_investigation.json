@@ -1,0 +1,61 @@
+{
+  "006": {
+    "dataset_tag": "006",
+    "raw_rows": 897783,
+    "exact_duplicates_removed_before_conflict_check": 153208,
+    "rows_after_exact_dedup": 744575,
+    "conflicting_pairs": 64703,
+    "conflicting_rows_after_dedup": 129406,
+    "conflicting_rows_in_raw_incl_dups": 129410,
+    "metadata_differences_within_conflicts": {},
+    "pair_characteristics": {
+      "has_nan_vs_value_pairs": 412,
+      "exact_integer_diff_pairs": 621,
+      "exact_integer_diff_pct": 0.96,
+      "mixed_lt5m_and_gt50m_pairs": 210,
+      "has_950_to_1050m_pairs": 176,
+      "slno_adjacent_gap_eq_1_pairs": 64699,
+      "slno_median_gap": 1.0
+    },
+    "diff_stats_meters": {
+      "count": 64703,
+      "min": 0.0,
+      "q25": 0.03100000000000591,
+      "median": 0.17700000000002092,
+      "mean": 26.735670587144337,
+      "q75": 1.0,
+      "max": 992.956
+    },
+    "audit_file": "C:\\Users\\ASUS\\RescueNet-AI\\data\\interim\\water_level\\audit\\rwl_006_conflicts_audit.csv"
+  },
+  "007": {
+    "dataset_tag": "007",
+    "raw_rows": 42184,
+    "exact_duplicates_removed_before_conflict_check": 11367,
+    "rows_after_exact_dedup": 30817,
+    "conflicting_pairs": 529,
+    "conflicting_rows_after_dedup": 1058,
+    "conflicting_rows_in_raw_incl_dups": 1058,
+    "metadata_differences_within_conflicts": {},
+    "pair_characteristics": {
+      "has_nan_vs_value_pairs": 14,
+      "exact_integer_diff_pairs": 24,
+      "exact_integer_diff_pct": 4.54,
+      "mixed_lt5m_and_gt50m_pairs": 4,
+      "has_950_to_1050m_pairs": 4,
+      "slno_adjacent_gap_eq_1_pairs": 529,
+      "slno_median_gap": 1.0
+    },
+    "diff_stats_meters": {
+      "count": 529,
+      "min": 0.0,
+      "q25": 0.17999999999994998,
+      "median": 100.899,
+      "mean": 122.74589981096408,
+      "q75": 239.76,
+      "max": 1012.0
+    },
+    "audit_file": "C:\\Users\\ASUS\\RescueNet-AI\\data\\interim\\water_level\\audit\\rwl_007_conflicts_audit.csv"
+  },
+  "resolution_decision": "Conflicting (station, timestamp) records share identical agency/station/datum metadata (zero metadata differences within conflicts) and exhibit frequent exact-integer offsets or mixed <5m vs >50m values. No reliable ground-truth selector exists in the data, so conflicting records are excluded from the modeling-ready dataset and preserved in audit CSVs."
+}

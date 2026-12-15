@@ -1,0 +1,15 @@
+{
+  "status": "NOT_READY_BLOCKED_MISSING_RAW_DATA",
+  "approved_for_application": false,
+  "raw_files_found": [],
+  "expected_raw_directory": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\imd_rainfall",
+  "required_formats": [
+    "IMD 0.25-deg x 0.25-deg daily gridded rainfall NetCDF (.nc) or binary (.grd/.ctl)",
+    "Optional station/district-clipped daily CSV extract derived from verified IMD grids"
+  ],
+  "missing_dependencies_in_env": [
+    "xarray",
+    "netCDF4"
+  ],
+  "blocker_explanation": "No IMD historical gridded rainfall files (.nc, .grd, .csv) exist anywhere inside C:\\Users\\ASUS\\RescueNet-AI\\data\\raw. Processing, EDA, feature engineering, baseline evaluation, and model training cannot run without raw official IMD files. No synthetic data will be generated."
+}

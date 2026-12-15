@@ -1,0 +1,324 @@
+{
+  "file_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\rainfall\\rainfall_tel_hr_telangana_sw_ts_2021_2025.csv",
+  "file_size_bytes": 9131690,
+  "shape": {
+    "rows": 72223,
+    "columns": 20
+  },
+  "columns": [
+    "SlNo",
+    "Station",
+    "Agency",
+    "State LGD Code",
+    "State",
+    "District LGD Code",
+    "District",
+    "Tehsil",
+    "Block",
+    "Village",
+    "River",
+    "Basin",
+    "Tributary",
+    "Subtributary",
+    "SubSubtributary",
+    "Local River",
+    "Latitude",
+    "Longitude",
+    "Data Acquisition Time",
+    "Telemetry Hourly Rainfall (mm)"
+  ],
+  "dtypes": {
+    "SlNo": "int64",
+    "Station": "str",
+    "Agency": "str",
+    "State LGD Code": "int64",
+    "State": "str",
+    "District LGD Code": "int64",
+    "District": "str",
+    "Tehsil": "str",
+    "Block": "str",
+    "Village": "str",
+    "River": "str",
+    "Basin": "str",
+    "Tributary": "str",
+    "Subtributary": "str",
+    "SubSubtributary": "str",
+    "Local River": "str",
+    "Latitude": "float64",
+    "Longitude": "float64",
+    "Data Acquisition Time": "str",
+    "Telemetry Hourly Rainfall (mm)": "float64"
+  },
+  "nan_missing_counts": {
+    "SlNo": 0,
+    "Station": 0,
+    "Agency": 0,
+    "State LGD Code": 0,
+    "State": 0,
+    "District LGD Code": 0,
+    "District": 0,
+    "Tehsil": 0,
+    "Block": 0,
+    "Village": 0,
+    "River": 0,
+    "Basin": 0,
+    "Tributary": 0,
+    "Subtributary": 0,
+    "SubSubtributary": 0,
+    "Local River": 0,
+    "Latitude": 0,
+    "Longitude": 0,
+    "Data Acquisition Time": 0,
+    "Telemetry Hourly Rainfall (mm)": 0
+  },
+  "placeholder_missing_counts": {
+    "Tehsil": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "Block": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "Village": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "River": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "Basin": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "Tributary": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "Subtributary": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "SubSubtributary": {
+      "dash": 72223,
+      "empty": 0
+    },
+    "Local River": {
+      "dash": 72223,
+      "empty": 0
+    }
+  },
+  "unparsed_timestamps": 0,
+  "date_range": {
+    "filename_implied": "2021-2025",
+    "actual_min": "2023-05-30 06:00:00",
+    "actual_max": "2025-12-31 22:00:00",
+    "years_present": [
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "counts": {
+    "unique_slno": 72223,
+    "unique_stations": 38,
+    "unique_districts": 22,
+    "unique_timestamps": 16534,
+    "unique_latitudes": 38,
+    "unique_longitudes": 37
+  },
+  "categorical_unique_values": {
+    "Agency": [
+      "Telangana SW"
+    ],
+    "State": [
+      "Telangana"
+    ],
+    "State LGD Code": [
+      36
+    ],
+    "Districts": [
+      "ADILABAD",
+      "BHADRADRI",
+      "BHUPALPALLY",
+      "JOGULAMBA(GADWAL)",
+      "KAMAREDDY",
+      "KARIMNAGAR",
+      "KHAMMAM",
+      "KUMURAM BHEEM",
+      "MAHBUBNAGAR",
+      "MANCHERIAL",
+      "MEDAK",
+      "MULUGU",
+      "NAGARKURNOOL",
+      "NALGONDA",
+      "NARAYANPET",
+      "NIRMAL",
+      "PEDDAPALLY",
+      "RAJANNA SIRCILLA",
+      "SANGA REDDY",
+      "SIDDIPET",
+      "VIKARABAD",
+      "WANAPARTHY"
+    ],
+    "Stations": [
+      "AKBR",
+      "Boggulawagu",
+      "Dindi_2",
+      "Dummugudem",
+      "Ghanpur Lake_1",
+      "Gollavagu_1",
+      "Gudipally Gattu reservoir",
+      "Jonnalaboguda",
+      "Jurala Project",
+      "Kaddam project",
+      "Kinnerasani project",
+      "Koilsagar_1",
+      "Komaram Bheem Project_1",
+      "Kondapochamma Resrvoir",
+      "Kotipally Project",
+      "Laknawaram lake",
+      "Lanka sagar",
+      "Lower Manair Dam_1",
+      "Mathadivagu Project",
+      "Mid manair balancing reservoir",
+      "Nagarjuna Sagar_1",
+      "Nizam Sagar project",
+      "PP Rao project_1",
+      "Paleru_2",
+      "Pocharam Project",
+      "Ramappa Lake_1",
+      "SRSP",
+      "Sangambanda",
+      "Satnala project",
+      "Singur_1",
+      "Srirangapuram Balancing Reservoir",
+      "Suddavagu_1",
+      "Upper Manair",
+      "Vattivagu Project",
+      "Wyra Project_1",
+      "Yellampalli Project_1",
+      "Yellur_1",
+      "peddavagu_1"
+    ]
+  },
+  "station_metadata_checks": {
+    "any_station_multiple_districts": false,
+    "any_station_multiple_coords": false,
+    "shared_longitudes": {
+      "80.657": [
+        "Kinnerasani project",
+        "Lanka sagar"
+      ]
+    },
+    "shared_latitudes": {},
+    "district_lgd_1to1": true
+  },
+  "rainfall_summary_stats": {
+    "count": 72223.0,
+    "mean": 170.47646179194993,
+    "std": 166.40034046984414,
+    "min": -448.5,
+    "1%": 0.5,
+    "5%": 0.5,
+    "25%": 1.0,
+    "50%": 272.0,
+    "75%": 331.5,
+    "95%": 363.5,
+    "99%": 381.0,
+    "max": 3406.0,
+    "variance": 27689.073308480052,
+    "iqr": 330.5,
+    "skewness": 0.28779099965451255,
+    "kurtosis": 2.1912725173679415,
+    "zero_count": 0,
+    "negative_count": 19
+  },
+  "sibling_datasets": {
+    "water_levels_006": {
+      "file": "rwl_tel_hr_telangana_sw_006_2021_2025.csv",
+      "size_bytes": 148418744,
+      "columns": [
+        "SlNo",
+        "Station",
+        "Agency",
+        "State LGD Code",
+        "State",
+        "District LGD Code",
+        "District",
+        "Tehsil",
+        "Block",
+        "Village",
+        "River",
+        "Basin",
+        "Tributary",
+        "Subtributary",
+        "SubSubtributary",
+        "Local River",
+        "Latitude",
+        "Longitude",
+        "Is_DischargeDataAvailable",
+        "RL_of_zeroGauge",
+        "MeanSeaLevel",
+        "Data Acquisition Time",
+        "River Water Level Telemetry Hourly (meter)"
+      ]
+    },
+    "water_levels_007": {
+      "file": "rwl_tel_hr_telangana_sw_007_2021_2025.csv",
+      "size_bytes": 6863694,
+      "columns": [
+        "SlNo",
+        "Station",
+        "Agency",
+        "State LGD Code",
+        "State",
+        "District LGD Code",
+        "District",
+        "Tehsil",
+        "Block",
+        "Village",
+        "River",
+        "Basin",
+        "Tributary",
+        "Subtributary",
+        "SubSubtributary",
+        "Local River",
+        "Latitude",
+        "Longitude",
+        "Is_DischargeDataAvailable",
+        "RL_of_zeroGauge",
+        "MeanSeaLevel",
+        "Data Acquisition Time",
+        "River Water Level Telemetry Hourly (meter)"
+      ]
+    },
+    "discharge": {
+      "file": "river_discharge_manual_daily_telangana_sw_ts_2001_2025.csv",
+      "size_bytes": 311771,
+      "columns": [
+        "SlNo",
+        "Station",
+        "Agency",
+        "State LGD Code",
+        "State",
+        "District LGD Code",
+        "District",
+        "Tehsil",
+        "Block",
+        "Village",
+        "River",
+        "Basin",
+        "Tributary",
+        "Subtributary",
+        "SubSubtributary",
+        "Local River",
+        "Latitude",
+        "Longitude",
+        "Data Acquisition Time",
+        "Manual Daily River Water Discharge (m3/sec)"
+      ]
+    }
+  }
+}

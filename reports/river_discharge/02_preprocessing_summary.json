@@ -1,0 +1,33 @@
+{
+  "raw_rows": 2120,
+  "cleaned_rows": 2120,
+  "rows_removed": 0,
+  "exact_duplicates_found": 0,
+  "conflicting_station_date_found": 0,
+  "negative_discharge_found": 0,
+  "dash_placeholders_converted_to_nan": {
+    "tributary": 1067,
+    "subtributary": 2120,
+    "sub_subtributary": 2120,
+    "local_river": 1033,
+    "block": 2120,
+    "village": 2120
+  },
+  "lowercase_krishna_standardized": 34,
+  "flag_counts": {
+    "flag_zero_discharge": 2070,
+    "positive_discharge_rows": 50,
+    "flag_high_discharge_candidate_ge50": 17,
+    "flag_time_0803_typo": 317,
+    "flag_offseason_march2008_pulse": 2,
+    "flag_sparse_monthly_station": 110,
+    "flag_all_zero_station": 1080,
+    "is_daily_monitoring_station": 2010,
+    "is_nonzero_daily_station_bayyaram": 977
+  },
+  "output_files": {
+    "cleaned_all": "C:\\Users\\ASUS\\RescueNet-AI\\data\\processed\\river_discharge\\river_discharge_cleaned.csv",
+    "daily_stations": "C:\\Users\\ASUS\\RescueNet-AI\\data\\processed\\river_discharge\\river_discharge_daily_stations.csv",
+    "bayyaram_only": "C:\\Users\\ASUS\\RescueNet-AI\\data\\processed\\river_discharge\\river_discharge_bayyaram_cleaned.csv"
+  }
+}

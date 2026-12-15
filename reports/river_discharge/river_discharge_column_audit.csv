@@ -1,0 +1,21 @@
+column_name,dtype,non_null_count,null_count,placeholder_dash_count,placeholder_dash_pct,unique_count,sample_values
+SlNo,int64,2120,0,0,0.0,2120,"1, 2, 3, 4"
+Station,str,2120,0,0,0.0,6,"BAYYARAM, BUTARAM, MANDALAPADU, MANGAPET"
+Agency,str,2120,0,0,0.0,1,Telangana SW
+State LGD Code,int64,2120,0,0,0.0,1,36
+State,str,2120,0,0,0.0,1,Telangana
+District LGD Code,int64,2120,0,0,0.0,5,"688, 687, 509, 522"
+District,str,2120,0,0,0.0,5,"MAHABUBABAD, BHUPALPALLY, KHAMMAM, WARANGAL RURAL"
+Tehsil,str,2120,0,0,0.0,6,"MAHABUBABAD, BHUPALPALLY, KHAMMAM(R), MANGAPET"
+Block,str,2120,0,2120,100.0,1,-
+Village,str,2120,0,2120,100.0,1,-
+River,str,2120,0,0,0.0,2,"Krishna, Godavari"
+Basin,str,2120,0,0,0.0,2,"Krishna, Godavari"
+Tributary,str,2120,0,1067,50.33,5,"Munneru, Lakhnavaram Vagu, Lothuvagu, Gowrarapuvagu"
+Subtributary,str,2120,0,2120,100.0,1,-
+SubSubtributary,str,2120,0,2120,100.0,1,-
+Local River,str,2120,0,1033,48.73,6,"Munneru, Lakhnavaram Vagu, Lothuvagu, Gowrarapuvagu"
+Latitude,float64,2120,0,0,0.0,6,"17.56805556, 18.35333333, 17.20472222, 18.27166667"
+Longitude,float64,2120,0,0,0.0,6,"80.0875, 80.40777778, 80.715, 80.52833333"
+Data Acquisition Time,str,2120,0,0,0.0,1512,"01-01-2003 08:30, 02-01-2003 08:30, 03-01-2003 08:30, 04-01-2003 08:30"
+Manual Daily River Water Discharge (m3/sec),float64,2120,0,0,0.0,51,"0.0, 24.280544, 13.236309, 23.295063"

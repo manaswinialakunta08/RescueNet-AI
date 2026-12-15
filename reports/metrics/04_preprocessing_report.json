@@ -1,0 +1,39 @@
+{
+  "datasets": {
+    "raw_read_only": "data/raw/rainfall/rainfall_tel_hr_telangana_sw_ts_2021_2025.csv",
+    "quality_checked": "C:\\Users\\ASUS\\RescueNet-AI\\data\\interim\\rainfall_quality_checked.csv",
+    "provisional_cleaned": "C:\\Users\\ASUS\\RescueNet-AI\\data\\interim\\rainfall_provisional_cleaned.csv",
+    "final_modeling_base": "C:\\Users\\ASUS\\RescueNet-AI\\data\\processed\\rainfall_modeling_base.csv"
+  },
+  "row_accounting": {
+    "raw_records": 72223,
+    "exact_duplicates_removed": 5599,
+    "provisional_cleaned_records": 66624,
+    "conflicting_station_ts_rows_excluded": 856,
+    "negative_value_rows_total_in_provisional": 19,
+    "overlap_conflict_and_negative": 0,
+    "net_excluded_from_provisional_to_modeling": 875,
+    "final_modeling_base_records": 65749,
+    "retention_pct_of_raw": 91.04
+  },
+  "retained_flagged_counts_in_modeling_base": {
+    "off_hour_timestamps": 2602,
+    "gt_50mm_extreme_or_regime_b": 36768,
+    "gt_100mm": 36583,
+    "gt_200mm": 36389,
+    "gt_500mm": 34
+  },
+  "columns_dropped_100pct_placeholder": [
+    "tehsil",
+    "block",
+    "village",
+    "river",
+    "basin",
+    "tributary",
+    "subtributary",
+    "sub_subtributary",
+    "local_river"
+  ],
+  "missing_timestamp_policy": "Missing hourly intervals are NOT imputed with 0.0 because raw dataset contains 0 zero readings (zero_count=0) and no source metadata confirms unrecorded hours equal 0 mm.",
+  "extreme_value_policy": "Extreme positive values (>50, >200, >500 mm) are preserved in final_modeling_base with explicit flags so modeling and error analysis quantify distribution-shift impact honestly."
+}

@@ -1,0 +1,539 @@
+{
+  "total_raw_records": 72223,
+  "exact_duplicate_groups_excl_slno": 5599,
+  "exact_duplicate_rows_involved": 11198,
+  "exact_duplicate_extra_rows": 5599,
+  "repeated_station_ts_rows": 12054,
+  "repeated_station_ts_pairs": 6027,
+  "conflicting_station_ts_rows": 856,
+  "conflicting_station_ts_pairs": 428,
+  "negative_count": 19,
+  "negative_stations": {
+    "Ghanpur Lake_1": 4,
+    "Ramappa Lake_1": 4,
+    "Boggulawagu": 3,
+    "Yellampalli Project_1": 3,
+    "Laknawaram lake": 1,
+    "Nizam Sagar project": 1,
+    "Suddavagu_1": 1,
+    "Upper Manair": 1,
+    "Vattivagu Project": 1
+  },
+  "negative_records": [
+    {
+      "sl_no": 2549,
+      "station": "Boggulawagu",
+      "district": "BHUPALPALLY",
+      "timestamp": "2024-07-10 09:30:00",
+      "rainfall_mm": -236.5
+    },
+    {
+      "sl_no": 3656,
+      "station": "Boggulawagu",
+      "district": "BHUPALPALLY",
+      "timestamp": "2024-12-12 21:00:00",
+      "rainfall_mm": -45.0
+    },
+    {
+      "sl_no": 3732,
+      "station": "Boggulawagu",
+      "district": "BHUPALPALLY",
+      "timestamp": "2024-12-24 04:30:00",
+      "rainfall_mm": -304.5
+    },
+    {
+      "sl_no": 8235,
+      "station": "Ghanpur Lake_1",
+      "district": "BHUPALPALLY",
+      "timestamp": "2024-07-05 02:30:00",
+      "rainfall_mm": -335.5
+    },
+    {
+      "sl_no": 8239,
+      "station": "Ghanpur Lake_1",
+      "district": "BHUPALPALLY",
+      "timestamp": "2024-07-05 19:00:00",
+      "rainfall_mm": -333.0
+    },
+    {
+      "sl_no": 8338,
+      "station": "Ghanpur Lake_1",
+      "district": "BHUPALPALLY",
+      "timestamp": "2024-07-16 18:00:00",
+      "rainfall_mm": -116.5
+    },
+    {
+      "sl_no": 8460,
+      "station": "Ghanpur Lake_1",
+      "district": "BHUPALPALLY",
+      "timestamp": "2024-07-25 14:00:00",
+      "rainfall_mm": -328.0
+    },
+    {
+      "sl_no": 23305,
+      "station": "Laknawaram lake",
+      "district": "MULUGU",
+      "timestamp": "2025-01-26 19:30:00",
+      "rainfall_mm": -313.0
+    },
+    {
+      "sl_no": 40531,
+      "station": "Nizam Sagar project",
+      "district": "KAMAREDDY",
+      "timestamp": "2025-02-11 04:00:00",
+      "rainfall_mm": -154.5
+    },
+    {
+      "sl_no": 49376,
+      "station": "Ramappa Lake_1",
+      "district": "MULUGU",
+      "timestamp": "2024-07-10 16:00:00",
+      "rainfall_mm": -366.5
+    },
+    {
+      "sl_no": 49389,
+      "station": "Ramappa Lake_1",
+      "district": "MULUGU",
+      "timestamp": "2024-07-12 06:30:00",
+      "rainfall_mm": -120.5
+    },
+    {
+      "sl_no": 49495,
+      "station": "Ramappa Lake_1",
+      "district": "MULUGU",
+      "timestamp": "2024-07-26 18:00:00",
+      "rainfall_mm": -325.0
+    },
+    {
+      "sl_no": 51110,
+      "station": "Ramappa Lake_1",
+      "district": "MULUGU",
+      "timestamp": "2025-02-08 22:00:00",
+      "rainfall_mm": -244.5
+    },
+    {
+      "sl_no": 57596,
+      "station": "Suddavagu_1",
+      "district": "NIRMAL",
+      "timestamp": "2024-07-14 05:00:00",
+      "rainfall_mm": -448.5
+    },
+    {
+      "sl_no": 60611,
+      "station": "Upper Manair",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2024-06-13 22:00:00",
+      "rainfall_mm": -247.5
+    },
+    {
+      "sl_no": 64216,
+      "station": "Vattivagu Project",
+      "district": "KUMURAM BHEEM",
+      "timestamp": "2024-07-12 23:30:00",
+      "rainfall_mm": -346.5
+    },
+    {
+      "sl_no": 69356,
+      "station": "Yellampalli Project_1",
+      "district": "PEDDAPALLY",
+      "timestamp": "2024-07-10 06:00:00",
+      "rainfall_mm": -246.0
+    },
+    {
+      "sl_no": 69367,
+      "station": "Yellampalli Project_1",
+      "district": "PEDDAPALLY",
+      "timestamp": "2024-07-11 21:00:00",
+      "rainfall_mm": -343.0
+    },
+    {
+      "sl_no": 70777,
+      "station": "Yellampalli Project_1",
+      "district": "PEDDAPALLY",
+      "timestamp": "2025-02-04 21:00:00",
+      "rainfall_mm": -410.0
+    }
+  ],
+  "zero_count": 0,
+  "gt_50mm_count": 37268,
+  "gt_100mm_count": 37034,
+  "gt_200mm_count": 36797,
+  "gt_500mm_count": 37,
+  "gt_500mm_records": [
+    {
+      "sl_no": 5275,
+      "station": "Boggulawagu",
+      "district": "BHUPALPALLY",
+      "timestamp": "2025-12-18 16:00:00",
+      "rainfall_mm": 702.0
+    },
+    {
+      "sl_no": 10952,
+      "station": "Gollavagu_1",
+      "district": "MANCHERIAL",
+      "timestamp": "2025-03-28 10:00:00",
+      "rainfall_mm": 516.0
+    },
+    {
+      "sl_no": 36704,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-10-12 18:00:00",
+      "rainfall_mm": 525.5
+    },
+    {
+      "sl_no": 36705,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-10-12 19:00:00",
+      "rainfall_mm": 1833.0
+    },
+    {
+      "sl_no": 36750,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-10-21 09:00:00",
+      "rainfall_mm": 1046.5
+    },
+    {
+      "sl_no": 36753,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-10-21 12:00:00",
+      "rainfall_mm": 2039.5
+    },
+    {
+      "sl_no": 36754,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-10-21 13:00:00",
+      "rainfall_mm": 2283.5
+    },
+    {
+      "sl_no": 36766,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-01 18:00:00",
+      "rainfall_mm": 733.0
+    },
+    {
+      "sl_no": 36768,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-01 20:00:00",
+      "rainfall_mm": 1171.0
+    },
+    {
+      "sl_no": 36769,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-01 21:00:00",
+      "rainfall_mm": 2160.0
+    },
+    {
+      "sl_no": 36771,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-02 00:00:00",
+      "rainfall_mm": 584.0
+    },
+    {
+      "sl_no": 36772,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-02 01:00:00",
+      "rainfall_mm": 593.0
+    },
+    {
+      "sl_no": 36783,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-02 16:00:00",
+      "rainfall_mm": 2254.0
+    },
+    {
+      "sl_no": 36784,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-02 17:00:00",
+      "rainfall_mm": 1674.5
+    },
+    {
+      "sl_no": 36789,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-02 23:00:00",
+      "rainfall_mm": 3406.0
+    },
+    {
+      "sl_no": 36790,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 00:00:00",
+      "rainfall_mm": 2048.5
+    },
+    {
+      "sl_no": 36791,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 01:00:00",
+      "rainfall_mm": 1382.0
+    },
+    {
+      "sl_no": 36792,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 02:00:00",
+      "rainfall_mm": 1076.0
+    },
+    {
+      "sl_no": 36793,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 03:00:00",
+      "rainfall_mm": 842.5
+    },
+    {
+      "sl_no": 36795,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 05:00:00",
+      "rainfall_mm": 574.0
+    },
+    {
+      "sl_no": 36796,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 06:00:00",
+      "rainfall_mm": 1174.5
+    },
+    {
+      "sl_no": 36797,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 07:00:00",
+      "rainfall_mm": 572.0
+    },
+    {
+      "sl_no": 36798,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 08:00:00",
+      "rainfall_mm": 1166.0
+    },
+    {
+      "sl_no": 36799,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-11-03 09:00:00",
+      "rainfall_mm": 811.0
+    },
+    {
+      "sl_no": 36875,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-12-08 06:00:00",
+      "rainfall_mm": 778.0
+    },
+    {
+      "sl_no": 36876,
+      "station": "Mid manair balancing reservoir",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2025-12-08 07:00:00",
+      "rainfall_mm": 653.5
+    },
+    {
+      "sl_no": 40600,
+      "station": "Nizam Sagar project",
+      "district": "KAMAREDDY",
+      "timestamp": "2025-02-14 11:00:00",
+      "rainfall_mm": 503.5
+    },
+    {
+      "sl_no": 40857,
+      "station": "Nizam Sagar project",
+      "district": "KAMAREDDY",
+      "timestamp": "2025-05-21 18:00:00",
+      "rainfall_mm": 661.0
+    },
+    {
+      "sl_no": 60222,
+      "station": "Upper Manair",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2024-03-22 20:00:00",
+      "rainfall_mm": 501.0
+    },
+    {
+      "sl_no": 60629,
+      "station": "Upper Manair",
+      "district": "RAJANNA SIRCILLA",
+      "timestamp": "2024-07-06 18:00:00",
+      "rainfall_mm": 510.0
+    },
+    {
+      "sl_no": 66063,
+      "station": "Vattivagu Project",
+      "district": "KUMURAM BHEEM",
+      "timestamp": "2025-02-16 16:00:00",
+      "rainfall_mm": 2077.0
+    },
+    {
+      "sl_no": 66064,
+      "station": "Vattivagu Project",
+      "district": "KUMURAM BHEEM",
+      "timestamp": "2025-02-16 17:00:00",
+      "rainfall_mm": 1894.0
+    },
+    {
+      "sl_no": 67682,
+      "station": "Wyra Project_1",
+      "district": "KHAMMAM",
+      "timestamp": "2025-07-02 16:00:00",
+      "rainfall_mm": 549.0
+    },
+    {
+      "sl_no": 67767,
+      "station": "Wyra Project_1",
+      "district": "KHAMMAM",
+      "timestamp": "2025-07-12 05:00:00",
+      "rainfall_mm": 552.5
+    },
+    {
+      "sl_no": 67843,
+      "station": "Wyra Project_1",
+      "district": "KHAMMAM",
+      "timestamp": "2025-08-07 23:00:00",
+      "rainfall_mm": 501.0
+    },
+    {
+      "sl_no": 67844,
+      "station": "Wyra Project_1",
+      "district": "KHAMMAM",
+      "timestamp": "2025-08-08 00:00:00",
+      "rainfall_mm": 624.0
+    },
+    {
+      "sl_no": 67853,
+      "station": "Wyra Project_1",
+      "district": "KHAMMAM",
+      "timestamp": "2025-08-08 07:00:00",
+      "rainfall_mm": 639.5
+    }
+  ],
+  "off_hour_timestamp_count": 2610,
+  "unique_station_timestamp_pairs": 66196,
+  "interval_distribution_unique_ts": {
+    "total_intervals": 66158,
+    "exact_1h_count": 36805,
+    "exact_1h_pct": 55.631971945947576,
+    "sub_hourly_count": 2861,
+    "sub_hourly_pct": 4.324495903745579,
+    "gt_1h_gap_count": 26492,
+    "gt_1h_gap_pct": 40.043532150306845,
+    "median_gap_hours": 1.0,
+    "p95_gap_hours": 31.0,
+    "max_gap_hours": 6174.0
+  },
+  "conflict_examples_top10": [
+    {
+      "station": "Wyra Project_1",
+      "timestamp": "2025-08-08 07:00:00",
+      "count": 2,
+      "values": [
+        127.5,
+        639.5
+      ],
+      "diff": 512.0
+    },
+    {
+      "station": "Nizam Sagar project",
+      "timestamp": "2025-05-21 18:00:00",
+      "count": 2,
+      "values": [
+        149.0,
+        661.0
+      ],
+      "diff": 512.0
+    },
+    {
+      "station": "Gollavagu_1",
+      "timestamp": "2025-03-28 10:00:00",
+      "count": 2,
+      "values": [
+        4.5,
+        516.0
+      ],
+      "diff": 511.5
+    },
+    {
+      "station": "Mid manair balancing reservoir",
+      "timestamp": "2024-07-24 05:00:00",
+      "count": 2,
+      "values": [
+        0.5,
+        497.5
+      ],
+      "diff": 497.0
+    },
+    {
+      "station": "Satnala project",
+      "timestamp": "2024-07-09 09:00:00",
+      "count": 2,
+      "values": [
+        0.5,
+        479.0
+      ],
+      "diff": 478.5
+    },
+    {
+      "station": "Mathadivagu Project",
+      "timestamp": "2024-06-11 13:00:00",
+      "count": 2,
+      "values": [
+        0.5,
+        404.0
+      ],
+      "diff": 403.5
+    },
+    {
+      "station": "Kaddam project",
+      "timestamp": "2024-03-29 12:00:00",
+      "count": 2,
+      "values": [
+        2.0,
+        391.0
+      ],
+      "diff": 389.0
+    },
+    {
+      "station": "Suddavagu_1",
+      "timestamp": "2024-05-23 18:00:00",
+      "count": 2,
+      "values": [
+        0.5,
+        387.0
+      ],
+      "diff": 386.5
+    },
+    {
+      "station": "Mathadivagu Project",
+      "timestamp": "2024-03-11 12:00:00",
+      "count": 2,
+      "values": [
+        0.5,
+        386.5
+      ],
+      "diff": 386.0
+    },
+    {
+      "station": "Vattivagu Project",
+      "timestamp": "2025-02-24 14:00:00",
+      "count": 2,
+      "values": [
+        0.5,
+        385.5
+      ],
+      "diff": 385.0
+    }
+  ]
+}

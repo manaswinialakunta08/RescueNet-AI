@@ -1,0 +1,93 @@
+{
+  "total_provisional_clean_rows": 615006,
+  "total_runs": 301471,
+  "category_breakdown": [
+    {
+      "category": "1_changing",
+      "n_runs": 254180,
+      "total_rows": 254180,
+      "median_duration_hr": 0.0,
+      "max_duration_hr": 0.0,
+      "pct_of_rows": 41.33
+    },
+    {
+      "category": "2_short_stable_2_to_5_obs",
+      "n_runs": 41132,
+      "total_rows": 103716,
+      "median_duration_hr": 1.0,
+      "max_duration_hr": 587.0,
+      "pct_of_rows": 16.86
+    },
+    {
+      "category": "3_moderate_stable_6_to_23_obs",
+      "n_runs": 5479,
+      "total_rows": 54698,
+      "median_duration_hr": 8.0,
+      "max_duration_hr": 354.0,
+      "pct_of_rows": 8.89
+    },
+    {
+      "category": "4_suspicious_24_to_167_obs",
+      "n_runs": 428,
+      "total_rows": 23602,
+      "median_duration_hr": 49.5,
+      "max_duration_hr": 1684.0,
+      "pct_of_rows": 3.84
+    },
+    {
+      "category": "5_severe_flatline_ge_168_obs",
+      "n_runs": 252,
+      "total_rows": 178810,
+      "median_duration_hr": 671.0,
+      "max_duration_hr": 5111.0,
+      "pct_of_rows": 29.07
+    }
+  ],
+  "longest_run": {
+    "run_id": 111494,
+    "station": "Mandamarri",
+    "district": "MANCHERIAL",
+    "water_level_m": 188.531,
+    "n_obs": 4935,
+    "start_ts": "2022-12-03 12:00:00",
+    "end_ts": "2023-07-04 11:00:00",
+    "duration_hours": 5111.0,
+    "category": "5_severe_flatline_ge_168_obs"
+  },
+  "stations_gt_50pct_flatline_ge24": [
+    {
+      "station": "Mandamarri",
+      "pct_suspicious_ge24": 75.73
+    },
+    {
+      "station": "Mallaruvagu Gourarapuvagu",
+      "pct_suspicious_ge24": 72.41
+    },
+    {
+      "station": "Sri Komaram Bheem Project",
+      "pct_suspicious_ge24": 61.74
+    },
+    {
+      "station": "ChinnaBellal Kadam Project",
+      "pct_suspicious_ge24": 55.32
+    },
+    {
+      "station": "Bhutaram",
+      "pct_suspicious_ge24": 55.14
+    }
+  ],
+  "most_dynamic_stations_lt_5pct_flatline": [
+    {
+      "station": "Boggulavagu Project",
+      "pct_suspicious_ge24": 2.93
+    },
+    {
+      "station": "Tallapaya Pogallapalli",
+      "pct_suspicious_ge24": 2.89
+    },
+    {
+      "station": "Wyra",
+      "pct_suspicious_ge24": 0.23
+    }
+  ]
+}

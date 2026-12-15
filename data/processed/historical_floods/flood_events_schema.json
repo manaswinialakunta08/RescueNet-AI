@@ -1,0 +1,26 @@
+{
+  "schema_name": "rescuenet_telangana_historical_flood_events",
+  "schema_version": "1.0.0",
+  "purpose": "Standardized schema for logging verified historical Telangana flood and confirmed non-flood events before any supervised flood-risk model is ever trained.",
+  "record_status": "EMPTY_SCHEMA_ONLY_NO_FABRICATED_EVENTS",
+  "required_columns": [
+    {"name": "event_id", "type": "string", "description": "Unique authoritative event identifier (e.g., DFO-2020-xxxx or NDMA-SITREP-YYYYMMDD)"},
+    {"name": "source_agency", "type": "string", "description": "Authoritative source (CWC / NDMA / Telangana SDMA / Revenue / DFO)"},
+    {"name": "source_document_url", "type": "string", "description": "Direct archive or bulletin URL"},
+    {"name": "start_date", "type": "date (YYYY-MM-DD)", "description": "Verified onset date of inundation or flood bulletin"},
+    {"name": "end_date", "type": "date (YYYY-MM-DD)", "description": "Verified recession date (null if single-day flash flood)"},
+    {"name": "state", "type": "string", "description": "Telangana"},
+    {"name": "district", "type": "string", "description": "Official 33-district name matching telangana_districts.geojson"},
+    {"name": "district_lgd_code", "type": "string", "description": "Official LGD code (501..721)"},
+    {"name": "basin", "type": "string", "description": "Godavari or Krishna"},
+    {"name": "river_or_tributary", "type": "string", "description": "Impacted river/stream if riverine flood; Urban/Pluvial otherwise"},
+    {"name": "nearest_station", "type": "string", "description": "Nearest CWC or Telangana SW gauge name"},
+    {"name": "latitude", "type": "float", "description": "WGS84 latitude"},
+    {"name": "longitude", "type": "float", "description": "WGS84 longitude"},
+    {"name": "flood_type", "type": "enum", "values": ["riverine_fluvial", "urban_pluvial_flash", "reservoir_release", "composite"]},
+    {"name": "flood_occurrence_label", "type": "integer (0 or 1)", "description": "1 = verified flood event, 0 = verified non-flood negative control"},
+    {"name": "severity_source_category", "type": "string", "description": "Official CWC category (Above Normal / Severe / Extreme) or impact level"},
+    {"name": "peak_observed_level_m", "type": "float|null", "description": "Verified peak river gauge reading if available"},
+    {"name": "verified_by_official_source", "type": "boolean", "description": "Must be true before inclusion in supervised training"}
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "sha": "3cc52d18b804821d2144164ddfa6aebc5b9d552b",
+    "size": 1082,
+    "url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/LICENSE?ref=master",
+    "html_url": "https://github.com/gggodhwani/telangana_boundaries/blob/master/LICENSE",
+    "git_url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/3cc52d18b804821d2144164ddfa6aebc5b9d552b",
+    "download_url": "https://raw.githubusercontent.com/gggodhwani/telangana_boundaries/master/LICENSE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/LICENSE?ref=master",
+      "git": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/3cc52d18b804821d2144164ddfa6aebc5b9d552b",
+      "html": "https://github.com/gggodhwani/telangana_boundaries/blob/master/LICENSE"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "b7cf0a25ee9808be37b5611d155f8f05471a7fdd",
+    "size": 428,
+    "url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/README.md?ref=master",
+    "html_url": "https://github.com/gggodhwani/telangana_boundaries/blob/master/README.md",
+    "git_url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/b7cf0a25ee9808be37b5611d155f8f05471a7fdd",
+    "download_url": "https://raw.githubusercontent.com/gggodhwani/telangana_boundaries/master/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/README.md?ref=master",
+      "git": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/b7cf0a25ee9808be37b5611d155f8f05471a7fdd",
+      "html": "https://github.com/gggodhwani/telangana_boundaries/blob/master/README.md"
+    }
+  },
+  {
+    "name": "blocks.json",
+    "path": "blocks.json",
+    "sha": "783e603768076a25250aabe5cf6822a8b01f0b3e",
+    "size": 15970814,
+    "url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/blocks.json?ref=master",
+    "html_url": "https://github.com/gggodhwani/telangana_boundaries/blob/master/blocks.json",
+    "git_url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/783e603768076a25250aabe5cf6822a8b01f0b3e",
+    "download_url": "https://raw.githubusercontent.com/gggodhwani/telangana_boundaries/master/blocks.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/blocks.json?ref=master",
+      "git": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/783e603768076a25250aabe5cf6822a8b01f0b3e",
+      "html": "https://github.com/gggodhwani/telangana_boundaries/blob/master/blocks.json"
+    }
+  },
+  {
+    "name": "districts.json",
+    "path": "districts.json",
+    "sha": "ee9a34b9ce82f78bcfa5716b52ac1dc295d2c062",
+    "size": 3952559,
+    "url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/districts.json?ref=master",
+    "html_url": "https://github.com/gggodhwani/telangana_boundaries/blob/master/districts.json",
+    "git_url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/ee9a34b9ce82f78bcfa5716b52ac1dc295d2c062",
+    "download_url": "https://raw.githubusercontent.com/gggodhwani/telangana_boundaries/master/districts.json",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/districts.json?ref=master",
+      "git": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/ee9a34b9ce82f78bcfa5716b52ac1dc295d2c062",
+      "html": "https://github.com/gggodhwani/telangana_boundaries/blob/master/districts.json"
+    }
+  },
+  {
+    "name": "village_boundaries.json.xz",
+    "path": "village_boundaries.json.xz",
+    "sha": "ab13c2a7548ab25c9d0bd63376ecfcbc76631c6d",
+    "size": 15383628,
+    "url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/village_boundaries.json.xz?ref=master",
+    "html_url": "https://github.com/gggodhwani/telangana_boundaries/blob/master/village_boundaries.json.xz",
+    "git_url": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/ab13c2a7548ab25c9d0bd63376ecfcbc76631c6d",
+    "download_url": "https://raw.githubusercontent.com/gggodhwani/telangana_boundaries/master/village_boundaries.json.xz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/gggodhwani/telangana_boundaries/contents/village_boundaries.json.xz?ref=master",
+      "git": "https://api.github.com/repos/gggodhwani/telangana_boundaries/git/blobs/ab13c2a7548ab25c9d0bd63376ecfcbc76631c6d",
+      "html": "https://github.com/gggodhwani/telangana_boundaries/blob/master/village_boundaries.json.xz"
+    }
+  }
+]

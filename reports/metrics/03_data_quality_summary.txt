@@ -1,0 +1,15 @@
+=== PHASE 2.2: DATA QUALITY AUDIT ===
+Total raw records preserved: 72,223
+Exact duplicates (excl. SlNo): 5,599 extra rows (11,198 involved)
+Repeated (station, timestamp) pairs: 6,027 (12,054 rows)
+Conflicting (station, timestamp) pairs: 428 (856 rows)
+Negative values (< 0): 19
+Zero values (== 0): 0
+Values > 50 mm: 37,268 (51.60%)
+Values > 100 mm: 37,034 (51.28%)
+Values > 200 mm: 36,797 (50.95%)
+Values > 500 mm: 37
+Off-hour timestamps (minute != 0): 2,610
+Unique (station, timestamp) intervals == 1h: 36,805 (55.63%)
+Unique (station, timestamp) intervals < 1h: 2,861
+Unique (station, timestamp) intervals > 1h: 26,492

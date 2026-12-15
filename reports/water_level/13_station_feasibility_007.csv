@@ -1,0 +1,2 @@
+station,processed_rows,on_hour_rows,span_hours,missing_hourly_slots,gaps_gt_1h_count,valid_consecutive_1h_pairs,longest_continuous_1h_streak,longest_clean_1h_streak,usable_1h_with_24h_history_all,usable_clean_1h_with_6h_history,usable_clean_1h_with_24h_history,excluded_by_flags_or_gaps_24h,pct_usable_clean_24h,pct_flatline_ge24h,pct_lt_5m_regime,diff_1h_raw_std,diff_1h_clean_std,diff_1h_clean_p99_abs,diff_1h_clean_pct_zero,feasibility_verdict
+Poduttur,29728,29376,39741,10365,1418,28279,752,752,17042,20636,13975,15753,47.01,9.77,24.04,20.7394,1.0845,5.81,31.72,High

@@ -1,0 +1,2 @@
+station,first_ts,last_ts,n_obs,expected_hourly_slots,on_hour_obs,missing_hourly_slots,on_hour_completeness_pct
+Poduttur,2021-06-04 01:00:00,2025-12-15 21:00:00,29728,39741,29376,10365,73.92

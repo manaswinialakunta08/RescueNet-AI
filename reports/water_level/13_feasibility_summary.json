@@ -1,0 +1,87 @@
+{
+  "006": {
+    "total_processed_rows": 615006,
+    "total_valid_1h_target_pairs": 578215,
+    "total_usable_all_24h": 361486,
+    "total_usable_clean_6h": 307220,
+    "total_usable_clean_24h": 214966,
+    "verdict_counts": {
+      "Moderate": 14,
+      "Low (Flatline/Regime Limited)": 7,
+      "High": 5
+    }
+  },
+  "007_overall": [
+    {
+      "station": "Poduttur",
+      "processed_rows": 29728,
+      "on_hour_rows": 29376,
+      "span_hours": 39741,
+      "missing_hourly_slots": 10365,
+      "gaps_gt_1h_count": 1418,
+      "valid_consecutive_1h_pairs": 28279,
+      "longest_continuous_1h_streak": 752,
+      "longest_clean_1h_streak": 752,
+      "usable_1h_with_24h_history_all": 17042,
+      "usable_clean_1h_with_6h_history": 20636,
+      "usable_clean_1h_with_24h_history": 13975,
+      "excluded_by_flags_or_gaps_24h": 15753,
+      "pct_usable_clean_24h": 47.01,
+      "pct_flatline_ge24h": 9.77,
+      "pct_lt_5m_regime": 24.04,
+      "diff_1h_raw_std": 20.7394,
+      "diff_1h_clean_std": 1.0845,
+      "diff_1h_clean_p99_abs": 5.81,
+      "diff_1h_clean_pct_zero": 31.72,
+      "feasibility_verdict": "High"
+    }
+  ],
+  "007_by_regime": [
+    {
+      "regime_segment": "Poduttur_Post_2022_11_12",
+      "processed_rows": 21716,
+      "on_hour_rows": 21706,
+      "span_hours": 27101,
+      "missing_hourly_slots": 5395,
+      "gaps_gt_1h_count": 991,
+      "valid_consecutive_1h_pairs": 20717,
+      "longest_continuous_1h_streak": 752,
+      "longest_clean_1h_streak": 752,
+      "usable_1h_with_24h_history_all": 12845,
+      "usable_clean_1h_with_6h_history": 15095,
+      "usable_clean_1h_with_24h_history": 10326,
+      "excluded_by_flags_or_gaps_24h": 11390,
+      "pct_usable_clean_24h": 47.55,
+      "pct_flatline_ge24h": 11.71,
+      "pct_lt_5m_regime": 0.0,
+      "diff_1h_raw_std": 21.6187,
+      "diff_1h_clean_std": 1.0445,
+      "diff_1h_clean_p99_abs": 5.82,
+      "diff_1h_clean_pct_zero": 39.43,
+      "feasibility_verdict": "Moderate"
+    },
+    {
+      "regime_segment": "Poduttur_Pre_2022_11_12",
+      "processed_rows": 8012,
+      "on_hour_rows": 7670,
+      "span_hours": 12640,
+      "missing_hourly_slots": 4970,
+      "gaps_gt_1h_count": 427,
+      "valid_consecutive_1h_pairs": 7562,
+      "longest_continuous_1h_streak": 281,
+      "longest_clean_1h_streak": 281,
+      "usable_1h_with_24h_history_all": 4174,
+      "usable_clean_1h_with_6h_history": 5541,
+      "usable_clean_1h_with_24h_history": 3649,
+      "excluded_by_flags_or_gaps_24h": 4363,
+      "pct_usable_clean_24h": 45.54,
+      "pct_flatline_ge24h": 4.51,
+      "pct_lt_5m_regime": 89.18,
+      "diff_1h_raw_std": 17.9397,
+      "diff_1h_clean_std": 1.1855,
+      "diff_1h_clean_p99_abs": 5.7063,
+      "diff_1h_clean_pct_zero": 10.95,
+      "feasibility_verdict": "Low (Flatline/Regime Limited)"
+    }
+  ]
+}

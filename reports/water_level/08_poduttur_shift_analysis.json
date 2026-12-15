@@ -1,0 +1,77 @@
+{
+  "station": "Poduttur",
+  "district": "RANGA REDDY",
+  "basin_river_tributary": "Krishna / Krishna / Musi",
+  "metadata_rl_of_zero_gauge": 0.0,
+  "metadata_mean_sea_level": 294.0,
+  "total_provisional_clean_rows": 29728,
+  "first_ts_gt_500m_isolated_spike": "2022-04-20 12:00:00",
+  "sustained_nov2022_shift_ts": "2022-11-12 17:00:00",
+  "n_major_jumps_gt_100m": 136,
+  "pre_nov2022_stats": {
+    "count": 7730,
+    "min": 0.007,
+    "q25": 0.273,
+    "median": 0.543,
+    "mean": 1.7601267787839587,
+    "q75": 1.0067499999999998,
+    "max": 768.0,
+    "std": 12.948236643564274,
+    "iqr": 0.7337499999999998
+  },
+  "post_nov2022_stats": {
+    "count": 21998,
+    "min": 0.669,
+    "q25": 538.809,
+    "median": 539.02,
+    "mean": 524.6241088735339,
+    "q75": 539.369,
+    "max": 922.929,
+    "std": 79.57674897172512,
+    "iqr": 0.5600000000000591
+  },
+  "pre_nov2022_bands": {
+    "Low (<20 m)": 7712,
+    "Mid (20-450 m)": 17,
+    "High (>450 m)": 1
+  },
+  "post_nov2022_bands": {
+    "High (>450 m)": 21211,
+    "Mid (20-450 m)": 505,
+    "Low (<20 m)": 282
+  },
+  "overall_band_summary": [
+    {
+      "value_band": "Low (<20 m)",
+      "count": 7994,
+      "min": 0.007,
+      "median": 0.6105,
+      "mean": 1.2403092319239428,
+      "max": 10.0,
+      "std": 1.7140253065094353,
+      "pct_of_rows": 26.89
+    },
+    {
+      "value_band": "Mid (20-450 m)",
+      "count": 522,
+      "min": 24.0,
+      "median": 188.0,
+      "mean": 189.8983007662835,
+      "max": 440.299,
+      "std": 25.159885311927912,
+      "pct_of_rows": 1.76
+    },
+    {
+      "value_band": "High (>450 m)",
+      "count": 21212,
+      "min": 512.9,
+      "median": 539.049,
+      "mean": 539.5646323778993,
+      "max": 922.929,
+      "std": 4.832848618577609,
+      "pct_of_rows": 71.35
+    }
+  ],
+  "can_resolve_shift_with_available_data": false,
+  "resolution_explanation": "Although the primary step-change occurs sharply around November 2022 (from ~0.2-5.8m to ~538-544m), three distinct modes (<20m, 20-450m, >450m) appear, including intermittent reversions to 20-450m during 2023-2025 and 0.962m in Dec 2025. Moreover, metadata lists MeanSeaLevel=294.0m and RL_of_zeroGauge=0, neither of which explains ~539m vs ~309m vs <5m. Therefore, subtracting an assumed constant offset would fabricate unverified stage values. Records must retain explicit regime flags and be verified against Telangana SW gauge datum logs."
+}

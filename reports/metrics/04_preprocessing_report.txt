@@ -1,0 +1,11 @@
+=== PHASE 3: PREPROCESSING REPORT ===
+Raw records (untouched):              72,223
+Exact duplicates removed:             -5,599
+Provisional cleaned records:          66,624
+Conflicting (station, ts) excluded:   -856
+Negative values (<0 mm) excluded:     -19 (overlap with conflicts: 0)
+Final modeling base records:          65,749 (91.04% of raw)
+Dropped 100%-placeholder columns:     ['tehsil', 'block', 'village', 'river', 'basin', 'tributary', 'subtributary', 'sub_subtributary', 'local_river']
+Retained extreme (>50mm) in base:     36,768
+Retained off-hour rows in base:       2,602
+Unique stations retained:             38 | Districts: 22

@@ -1,0 +1,92 @@
+{
+  "modeling_base_rows": 65749,
+  "rows_with_exact_next_hour_target": 37771,
+  "rows_dropped_no_next_hour_target": 27978,
+  "base_numeric_features": [
+    "rainfall_current",
+    "rainfall_lag_1h",
+    "rainfall_lag_2h",
+    "rainfall_lag_3h",
+    "has_lag_1h",
+    "has_lag_2h",
+    "has_lag_3h",
+    "diff_1h",
+    "hour",
+    "day",
+    "month",
+    "dayofweek",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "latitude",
+    "longitude"
+  ],
+  "rolling_numeric_features": [
+    "rolling_mean_3h",
+    "rolling_max_3h",
+    "rolling_std_3h",
+    "rolling_obs_count_3h",
+    "rolling_mean_6h",
+    "rolling_obs_count_6h"
+  ],
+  "categorical_features": [
+    "station",
+    "district"
+  ],
+  "target_col": "Target_Next_Hour_Rainfall",
+  "split_boundaries": {
+    "train_max_cutoff": "2025-02-10 03:00:00",
+    "val_max_cutoff": "2025-07-21 15:00:00"
+  },
+  "splits": {
+    "train": {
+      "rows": 26443,
+      "pct_of_total": 70.01,
+      "min_ts": "2023-05-30 06:00:00",
+      "max_ts": "2025-02-10 03:00:00",
+      "unique_timestamps": 5673,
+      "unique_stations": 38,
+      "current_mean": 234.715,
+      "current_median": 314.0,
+      "target_mean": 232.762,
+      "target_median": 313.0,
+      "pct_current_gt50": 71.8,
+      "pct_target_gt50": 71.32,
+      "pct_has_lag_1h": 77.0,
+      "pct_has_lag_3h": 69.92
+    },
+    "val": {
+      "rows": 5663,
+      "pct_of_total": 14.99,
+      "min_ts": "2025-02-10 04:00:00",
+      "max_ts": "2025-07-21 15:00:00",
+      "unique_timestamps": 1477,
+      "unique_stations": 38,
+      "current_mean": 203.265,
+      "current_median": 307.5,
+      "target_mean": 202.65,
+      "target_median": 308.5,
+      "pct_current_gt50": 60.07,
+      "pct_target_gt50": 59.93,
+      "pct_has_lag_1h": 74.84,
+      "pct_has_lag_3h": 64.05
+    },
+    "test": {
+      "rows": 5665,
+      "pct_of_total": 15.0,
+      "min_ts": "2025-07-21 16:00:00",
+      "max_ts": "2025-12-29 11:00:00",
+      "unique_timestamps": 2427,
+      "unique_stations": 38,
+      "current_mean": 10.898,
+      "current_median": 1.5,
+      "target_mean": 10.632,
+      "target_median": 1.5,
+      "pct_current_gt50": 1.94,
+      "pct_target_gt50": 1.71,
+      "pct_has_lag_1h": 68.16,
+      "pct_has_lag_3h": 49.57
+    }
+  }
+}

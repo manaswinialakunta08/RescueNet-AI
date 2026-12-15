@@ -1,0 +1,28 @@
+{
+  "overall_grid_stats": {
+    "grid_observations": 558756,
+    "missing_nan_count": 0,
+    "zero_count": 396993,
+    "zero_pct": 71.05,
+    "mean_mm": 3.247988666082388,
+    "std_mm": 11.340913081640654,
+    "median_mm": 0.0,
+    "q75_mm": 0.49034395813941956,
+    "q95_mm": 19.487643718719486,
+    "q99_mm": 53.175856590270904,
+    "max_mm": 456.8641662597656,
+    "skewness": 7.934834221551905,
+    "positive_only_mean_mm": 11.219086905568831,
+    "positive_only_median_mm": 4.3603949546813965,
+    "heavy_rain_cell_days_ge64_5": 3537,
+    "very_heavy_cell_days_ge115_6": 792,
+    "extremely_heavy_cell_days_ge204_5": 122
+  },
+  "telemetry_alignment_check": {
+    "aligned_district_days": 5922,
+    "pearson_corr_imd_vs_raw_telemetry_sum": -0.14546656204011946,
+    "imd_mean_mm": 6.136220865444959,
+    "raw_telemetry_daily_sum_mean_mm": 1458.9499324552517,
+    "explanation": "Low correlation & inflated telemetry sum confirm that Dataset 1 raw telemetry lacks 0.0 mm records and carries ~300+ mm/hr glitches, whereas IMD gridded daily rainfall exhibits realistic monsoon climatology."
+  }
+}

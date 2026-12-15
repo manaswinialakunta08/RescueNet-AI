@@ -1,0 +1,28 @@
+wl_dataset,wl_station,wl_district,nearest_rf_station,nearest_rf_district,distance_km
+006,Palwai Purushotham Rao Project,ADILABAD,PP Rao project_1,KUMURAM BHEEM,0.86
+006,Wyra,KHAMMAM,Wyra Project_1,KHAMMAM,3.8
+006,Lingapalle,ADILABAD,Gollavagu_1,MANCHERIAL,4.14
+006,Boggulavagu Project,BHUPALPALLY,Boggulawagu,BHUPALPALLY,4.3
+006,Nallavagu,KAMAREDDY,Nizam Sagar project,KAMAREDDY,5.44
+006,Mandalapadu,KHAMMAM,Lanka sagar,KHAMMAM,6.04
+006,Sri Komaram Bheem Project,ADILABAD,Komaram Bheem Project_1,KUMURAM BHEEM,7.1
+006,Gaddenna Suddavagu,NIRMAL,Suddavagu_1,NIRMAL,7.29
+006,Mathadivagu Projecct,ADILABAD,Mathadivagu Project,ADILABAD,7.48
+006,Asifabad,ADILABAD,Vattivagu Project,KUMURAM BHEEM,8.96
+006,Kinnerasani,BHADRADRI,Kinnerasani project,BHADRADRI,10.07
+006,Murreduvagu ,BHADRADRI,Kinnerasani project,BHADRADRI,13.36
+006,Mandamarri,MANCHERIAL,Yellampalli Project_1,PEDDAPALLY,23.77
+006,Shanigaram,SIDDIPET,Mid manair balancing reservoir,RAJANNA SIRCILLA,24.93
+006,Koulasanala,KAMAREDDY,Nizam Sagar project,KAMAREDDY,26.99
+006,Masaipet,MEDAK,Kondapochamma Resrvoir,SIDDIPET,27.15
+006,Tallapaya Pogallapalli,BHADRADRI,Kinnerasani project,BHADRADRI,28.74
+006,Saddarmat Barrage,NIRMAL,SRSP,NIRMAL,32.22
+007,Poduttur,RANGA REDDY,Kotipally Project,VIKARABAD,33.51
+006,Yousufnagar,JAGITYAL,SRSP,NIRMAL,34.98
+006,Bhutaram,BHUPALPALLY,Laknawaram lake,MULUGU,40.03
+006,Nagulapeta,JAGITYAL,SRSP,NIRMAL,42.66
+006,Bayyaram,MAHABUBABAD,Paleru_2,KHAMMAM,45.63
+006,Mallaruvagu Gourarapuvagu,BHUPALPALLY,Laknawaram lake,MULUGU,46.87
+006,ChinnaBellal Kadam Project,NIRMAL,SRSP,NIRMAL,50.18
+006,Modikuntavagu,BHUPALPALLY,Laknawaram lake,MULUGU,54.91
+006,Palemvagu,BHUPALPALLY,Laknawaram lake,MULUGU,55.33

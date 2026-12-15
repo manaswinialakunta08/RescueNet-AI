@@ -1,0 +1,45 @@
+=== PHASE 1: RAINFALL DATASET INSPECTION ===
+File: rainfall_tel_hr_telangana_sw_ts_2021_2025.csv (9,131,690 bytes)
+Shape: 72,223 rows x 20 columns
+Actual Date Range: 2023-05-30 06:00:00 to 2025-12-31 22:00:00
+Years Present: [2023, 2024, 2025] (filename implies 2021-2025)
+Stations: 38 | Districts: 22
+Unique Timestamps: 16,534
+Placeholder '-' Columns: ['Tehsil', 'Block', 'Village', 'River', 'Basin', 'Tributary', 'Subtributary', 'SubSubtributary', 'Local River']
+Shared Longitudes: {'80.657': ['Kinnerasani project', 'Lanka sagar']}
+
+First 5 records:
+   SlNo Station        Agency  State LGD Code      State  District LGD Code  District Tehsil Block Village River Basin Tributary Subtributary SubSubtributary Local River  Latitude  Longitude Data Acquisition Time  Telemetry Hourly Rainfall (mm)
+0     1    AKBR  Telangana SW              36  Telangana                514  NALGONDA      -     -       -     -     -         -            -               -           -    16.697     79.089      06-11-2023 15:00                             3.0
+1     2    AKBR  Telangana SW              36  Telangana                514  NALGONDA      -     -       -     -     -         -            -               -           -    16.697     79.089      06-11-2023 16:00                             1.5
+2     3    AKBR  Telangana SW              36  Telangana                514  NALGONDA      -     -       -     -     -         -            -               -           -    16.697     79.089      06-11-2023 16:00                             1.5
+3     4    AKBR  Telangana SW              36  Telangana                514  NALGONDA      -     -       -     -     -         -            -               -           -    16.697     79.089      08-11-2023 22:00                             1.0
+4     5    AKBR  Telangana SW              36  Telangana                514  NALGONDA      -     -       -     -     -         -            -               -           -    16.697     79.089      08-11-2023 23:00                             0.5
+
+Last 5 records:
+        SlNo   Station        Agency  State LGD Code      State  District LGD Code      District Tehsil Block Village River Basin Tributary Subtributary SubSubtributary Local River  Latitude  Longitude Data Acquisition Time  Telemetry Hourly Rainfall (mm)
+72218  72219  Yellur_1  Telangana SW              36  Telangana                694  NAGARKURNOOL      -     -       -     -     -         -            -               -           -    16.109     78.341      29-10-2025 04:00                             8.0
+72219  72220  Yellur_1  Telangana SW              36  Telangana                694  NAGARKURNOOL      -     -       -     -     -         -            -               -           -    16.109     78.341      29-10-2025 05:00                             5.5
+72220  72221  Yellur_1  Telangana SW              36  Telangana                694  NAGARKURNOOL      -     -       -     -     -         -            -               -           -    16.109     78.341      29-10-2025 06:00                             1.0
+72221  72222  Yellur_1  Telangana SW              36  Telangana                694  NAGARKURNOOL      -     -       -     -     -         -            -               -           -    16.109     78.341      27-11-2025 11:25                             2.5
+72222  72223  Yellur_1  Telangana SW              36  Telangana                694  NAGARKURNOOL      -     -       -     -     -         -            -               -           -    16.109     78.341      27-11-2025 12:00                             2.5
+
+Rainfall Statistics (Telemetry Hourly Rainfall (mm)):
+count             72223.000000
+mean                170.476462
+std                 166.400340
+min                -448.500000
+1%                    0.500000
+5%                    0.500000
+25%                   1.000000
+50%                 272.000000
+75%                 331.500000
+95%                 363.500000
+99%                 381.000000
+max                3406.000000
+variance          27689.073308
+iqr                 330.500000
+skewness              0.287791
+kurtosis              2.191273
+zero_count            0.000000
+negative_count       19.000000

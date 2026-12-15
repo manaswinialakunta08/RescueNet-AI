@@ -1,0 +1,21 @@
+{
+  "raw_file": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\river_discharge\\river_discharge_manual_daily_telangana_sw_ts_2001_2025.csv",
+  "timestamp_format": "%d-%m-%Y %H:%M",
+  "date_standardization": "obs_date = timestamp.dt.normalize()",
+  "min_contiguous_history_days": 2,
+  "required_consecutive_dates": "[t-1d, t]",
+  "calendar_rolling_windows_days": [
+    3,
+    7,
+    14
+  ],
+  "non_negative_output_clip": true,
+  "dash_placeholders_as_nan": [
+    "tributary",
+    "subtributary",
+    "sub_subtributary",
+    "local_river",
+    "block",
+    "village"
+  ]
+}

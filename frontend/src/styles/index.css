@@ -1,0 +1,161 @@
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.015em;
+    line-height: 1.55;
+    color: #F4FAFF;
+  }
+
+  h1 {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.18;
+  }
+
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.015em;
+    line-height: 1.25;
+  }
+
+  p {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;
+  }
+
+  label,
+  nav a {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 600;
+  }
+
+  span,
+  a,
+  li {
+    font-family: 'Oxanium', sans-serif;
+  }
+
+  button,
+  [type='button'],
+  [type='submit'],
+  [type='reset'] {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  input,
+  textarea,
+  select {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;
+    color: #F4FAFF;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;
+    color: #cbd5e1;
+    opacity: 0.9;
+  }
+
+  .recharts-text {
+    font-family: 'Oxanium', sans-serif;
+    font-weight: 500;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: #020308;
+  color: #F4FAFF;
+  font-family: 'Oxanium', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Recharts, SVG, and MapLibre UI text consistency */
+svg text,
+.recharts-wrapper,
+.recharts-surface,
+.recharts-text,
+.recharts-cartesian-axis-tick-value,
+.recharts-legend-item-text,
+.recharts-tooltip-wrapper,
+.recharts-default-tooltip,
+.maplibregl-map,
+.maplibregl-popup-content,
+.maplibregl-ctrl-attrib {
+  font-family: 'Oxanium', sans-serif !important;
+}
+
+html.radar-cursor-active,
+html.radar-cursor-active * {
+  cursor: none !important;
+}
+
+/* Dark futuristic scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #020308;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.glass-panel {
+  background: rgba(5, 10, 24, 0.88);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.maplibregl-ctrl-attrib {
+  background: rgba(5, 8, 17, 0.72) !important;
+  color: #cbd5e1 !important;
+  font-size: 10px !important;
+  border-radius: 8px 0 0 0;
+}
+.maplibregl-ctrl-attrib a {
+  color: #7dd3fc !important;
+}
+.maplibregl-popup-content {
+  background: rgba(9, 17, 36, 0.94) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5) !important;
+}
+.maplibregl-popup-tip {
+  border-top-color: rgba(9, 17, 36, 0.94) !important;
+}

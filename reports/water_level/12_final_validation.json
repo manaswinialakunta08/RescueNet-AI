@@ -1,0 +1,126 @@
+{
+  "006": {
+    "dataset_tag": "006",
+    "raw_file_size_bytes": 148418744,
+    "integrity_checks": {
+      "raw_row_count_matches": true,
+      "zero_missing_water_level_m": true,
+      "unique_station_timestamp": true,
+      "monotonic_per_station": true,
+      "exact_row_accounting_verified": true
+    },
+    "before_preprocessing": {
+      "rows": 897783,
+      "unique_stations": 26,
+      "unique_stations_trimmed": 26,
+      "missing_wl": 573,
+      "date_range": [
+        "2021-01-02 23:00:00",
+        "2025-12-31 23:00:00"
+      ],
+      "water_level_stats": {
+        "count": 897210,
+        "min": 0.001,
+        "q25": 68.094,
+        "median": 130.389,
+        "mean": 16716.481723806024,
+        "q75": 226.41,
+        "p99": 513.02,
+        "max": 7428462000.0,
+        "std": 11090895.159542084
+      }
+    },
+    "after_preprocessing": {
+      "rows": 615006,
+      "unique_stations": 26,
+      "unique_districts": 11,
+      "missing_wl": 0,
+      "date_range": [
+        "2021-01-05 07:00:00",
+        "2025-12-31 23:00:00"
+      ],
+      "sampling_intervals": {
+        "total_intervals": 614980,
+        "exact_1h": 573887,
+        "pct_exact_1h": 93.32,
+        "sub_hourly": 4876,
+        "gt_1h_gap": 36217,
+        "median_hr": 1.0,
+        "max_hr": 8808.0
+      },
+      "water_level_stats": {
+        "count": 615006,
+        "min": 0.001,
+        "q25": 6.158,
+        "median": 127.559,
+        "mean": 144.7149471387271,
+        "q75": 225.69,
+        "p99": 513.01,
+        "max": 1020.315,
+        "std": 132.9919104873844
+      }
+    }
+  },
+  "007": {
+    "dataset_tag": "007",
+    "raw_file_size_bytes": 6863694,
+    "integrity_checks": {
+      "raw_row_count_matches": true,
+      "zero_missing_water_level_m": true,
+      "unique_station_timestamp": true,
+      "monotonic_per_station": true,
+      "exact_row_accounting_verified": true
+    },
+    "before_preprocessing": {
+      "rows": 42184,
+      "unique_stations": 1,
+      "unique_stations_trimmed": 1,
+      "missing_wl": 45,
+      "date_range": [
+        "2021-01-19 10:00:00",
+        "2025-12-15 21:00:00"
+      ],
+      "water_level_stats": {
+        "count": 42139,
+        "min": 0.007,
+        "q25": 309.539,
+        "median": 538.95,
+        "mean": 408.4747851396569,
+        "q75": 539.25,
+        "p99": 544.789,
+        "max": 1017.789,
+        "std": 228.23840777592474
+      }
+    },
+    "after_preprocessing": {
+      "rows": 29728,
+      "unique_stations": 1,
+      "unique_districts": 1,
+      "missing_wl": 0,
+      "date_range": [
+        "2021-06-04 01:00:00",
+        "2025-12-15 21:00:00"
+      ],
+      "sampling_intervals": {
+        "total_intervals": 29727,
+        "exact_1h": 27831,
+        "pct_exact_1h": 93.62,
+        "sub_hourly": 478,
+        "gt_1h_gap": 1418,
+        "median_hr": 1.0,
+        "max_hr": 1575.0
+      },
+      "water_level_stats": {
+        "count": 29728,
+        "min": 0.007,
+        "q25": 5.8,
+        "median": 538.929,
+        "mean": 388.6668099771259,
+        "q75": 539.26,
+        "p99": 544.789,
+        "max": 922.929,
+        "std": 239.4451057090519
+      }
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "dataset_tag": "006",
+  "total_raw_records": 897783,
+  "exact_duplicate_extra_rows": 153208,
+  "exact_duplicate_rows_involved": 306416,
+  "repeated_station_ts_rows": 435818,
+  "repeated_station_ts_pairs": 217907,
+  "conflicting_station_ts_rows": 129410,
+  "conflicting_station_ts_pairs": 64703,
+  "missing_wl_count": 573,
+  "negative_wl_count": 0,
+  "zero_wl_count": 0,
+  "sub_1m_wl_count": 83123,
+  "lt_5m_wl_count": 166278,
+  "sentinel_950_to_1050_count": 201,
+  "gt_1000m_wl_count": 20,
+  "gt_10000m_wl_count": 2,
+  "off_hour_timestamp_count": 4910,
+  "jump_gt_10m_in_1h_count": 13152,
+  "jump_gt_50m_in_1h_count": 6367,
+  "flatline_24h_rows_in_nonconflict": 202279,
+  "flatline_168h_rows_in_nonconflict": 178060,
+  "whitespace_issues": {
+    "station": [
+      "Murreduvagu "
+    ],
+    "tehsil": [
+      "Bichkunda ",
+      "Pitlam "
+    ]
+  },
+  "unique_station_ts_intervals": {
+    "total": 679846,
+    "exact_1h": 649643,
+    "pct_exact_1h": 95.55737622932253,
+    "sub_hourly": 5051,
+    "gt_1h_gap": 25152,
+    "gt_24h_gap": 1275,
+    "max_gap_hours": 8808.0
+  },
+  "conflict_examples_top10": [
+    {
+      "station": "ChinnaBellal Kadam Project",
+      "timestamp": "2022-07-13 08:00:00",
+      "count": 2,
+      "values": [
+        1003.162,
+        10.206
+      ],
+      "diff": 992.956
+    },
+    {
+      "station": "Asifabad",
+      "timestamp": "2022-07-27 16:00:00",
+      "count": 2,
+      "values": [
+        1.595,
+        963.688
+      ],
+      "diff": 962.093
+    },
+    {
+      "station": "Mandalapadu",
+      "timestamp": "2022-09-03 23:00:00",
+      "count": 2,
+      "values": [
+        952.329,
+        0.329
+      ],
+      "diff": 952.0
+    },
+    {
+      "station": "Tallapaya Pogallapalli",
+      "timestamp": "2024-02-09 01:00:00",
+      "count": 2,
+      "values": [
+        64.064,
+        1012.707
+      ],
+      "diff": 948.643
+    },
+    {
+      "station": "Mallaruvagu Gourarapuvagu",
+      "timestamp": "2024-06-09 11:00:00",
+      "count": 2,
+      "values": [
+        72.335,
+        1000.335
+      ],
+      "diff": 928.0
+    },
+    {
+      "station": "Wyra",
+      "timestamp": "2024-03-03 02:00:00",
+      "count": 2,
+      "values": [
+        996.074,
+        68.079
+      ],
+      "diff": 927.995
+    },
+    {
+      "station": "Palemvagu",
+      "timestamp": "2025-08-05 15:00:00",
+      "count": 2,
+      "values": [
+        72.263,
+        1000.254
+      ],
+      "diff": 927.991
+    },
+    {
+      "station": "Modikuntavagu",
+      "timestamp": "2023-06-30 20:00:00",
+      "count": 2,
+      "values": [
+        1006.242,
+        86.242
+      ],
+      "diff": 920.0
+    },
+    {
+      "station": "Bhutaram",
+      "timestamp": "2025-11-12 19:00:00",
+      "count": 2,
+      "values": [
+        76.919,
+        993.903
+      ],
+      "diff": 916.984
+    },
+    {
+      "station": "Mallaruvagu Gourarapuvagu",
+      "timestamp": "2023-12-10 07:00:00",
+      "count": 2,
+      "values": [
+        72.47,
+        982.234
+      ],
+      "diff": 909.764
+    }
+  ],
+  "extreme_gt10000m_records": [
+    {
+      "sl_no": 578534,
+      "station": "Nagulapeta",
+      "district": "JAGITYAL",
+      "timestamp": "2025-09-14 09:00:00",
+      "mean_sea_level": 583.0,
+      "water_level_m": 7428462000.0
+    },
+    {
+      "sl_no": 675111,
+      "station": "Palwai Purushotham Rao Project",
+      "district": "ADILABAD",
+      "timestamp": "2023-08-06 10:00:00",
+      "mean_sea_level": 287.0,
+      "water_level_m": 7428462000.0
+    }
+  ]
+}

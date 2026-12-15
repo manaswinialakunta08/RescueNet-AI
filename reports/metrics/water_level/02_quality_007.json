@@ -1,0 +1,136 @@
+{
+  "dataset_tag": "007",
+  "total_raw_records": 42184,
+  "exact_duplicate_extra_rows": 11367,
+  "exact_duplicate_rows_involved": 22734,
+  "repeated_station_ts_rows": 23792,
+  "repeated_station_ts_pairs": 11896,
+  "conflicting_station_ts_rows": 1058,
+  "conflicting_station_ts_pairs": 529,
+  "missing_wl_count": 45,
+  "negative_wl_count": 0,
+  "zero_wl_count": 0,
+  "sub_1m_wl_count": 7189,
+  "lt_5m_wl_count": 8720,
+  "sentinel_950_to_1050_count": 4,
+  "gt_1000m_wl_count": 3,
+  "gt_10000m_wl_count": 0,
+  "off_hour_timestamp_count": 366,
+  "jump_gt_10m_in_1h_count": 394,
+  "jump_gt_50m_in_1h_count": 386,
+  "flatline_24h_rows_in_nonconflict": 2903,
+  "flatline_168h_rows_in_nonconflict": 2261,
+  "whitespace_issues": {},
+  "unique_station_ts_intervals": {
+    "total": 30287,
+    "exact_1h": 28646,
+    "pct_exact_1h": 94.58183379007495,
+    "sub_hourly": 498,
+    "gt_1h_gap": 1143,
+    "gt_24h_gap": 49,
+    "max_gap_hours": 1575.0
+  },
+  "conflict_examples_top10": [
+    {
+      "station": "Poduttur",
+      "timestamp": "2022-07-17 07:00:00",
+      "count": 2,
+      "values": [
+        0.702,
+        1012.702
+      ],
+      "diff": 1012.0
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2021-09-24 21:00:00",
+      "count": 2,
+      "values": [
+        0.724,
+        883.656
+      ],
+      "diff": 882.9319999999999
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2024-07-05 03:00:00",
+      "count": 2,
+      "values": [
+        538.909,
+        50.685
+      ],
+      "diff": 488.224
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2025-03-02 07:00:00",
+      "count": 2,
+      "values": [
+        544.789,
+        1017.789
+      ],
+      "diff": 473.0
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2023-03-06 01:00:00",
+      "count": 2,
+      "values": [
+        544.789,
+        1016.789
+      ],
+      "diff": 472.0
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2024-09-05 02:00:00",
+      "count": 2,
+      "values": [
+        542.989,
+        94.989
+      ],
+      "diff": 448.0
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2025-03-17 11:00:00",
+      "count": 2,
+      "values": [
+        538.32,
+        977.696
+      ],
+      "diff": 439.376
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2024-07-13 03:00:00",
+      "count": 2,
+      "values": [
+        538.76,
+        923.76
+      ],
+      "diff": 385.0
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2023-12-22 23:00:00",
+      "count": 2,
+      "values": [
+        539.15,
+        923.15
+      ],
+      "diff": 384.0
+    },
+    {
+      "station": "Poduttur",
+      "timestamp": "2023-11-06 05:00:00",
+      "count": 2,
+      "values": [
+        539.159,
+        159.539
+      ],
+      "diff": 379.62
+    }
+  ],
+  "extreme_gt10000m_records": []
+}

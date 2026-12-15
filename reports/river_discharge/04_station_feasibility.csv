@@ -1,0 +1,7 @@
+station,total_rows,valid_next_day_targets,valid_lag1_and_next_day,positive_targets_in_lag1_cohort,positive_current_in_lag1_cohort,eligible_for_nonzero_daily_modeling
+VARDHAMANKOT,1033,1027,1021,0,0,False
+BAYYARAM,977,956,937,24,24,True
+PRODDATUR,34,0,0,0,0,False
+MANGAPET,32,0,0,0,0,False
+MANDALAPADU,31,0,0,0,0,False
+BUTARAM,13,0,0,0,0,False

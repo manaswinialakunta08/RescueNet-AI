@@ -1,0 +1,221 @@
+{
+  "registry_version": "1.0.0",
+  "project": "RescueNet-AI",
+  "scope": "Telangana Hydrological & Historical Flood Reference ML Services",
+  "global_safety_rule": "None of the components below predict verified flood occurrence or issue official flood warnings. Do not display hydrological level/rainfall/discharge forecasts as flood alerts.",
+  "components": [
+    {
+      "component_name": "rainfall_next_hour",
+      "dataset_used": "Dataset 1: Telangana SW Telemetry Hourly Rainfall (rainfall_tel_hr_telangana_sw_ts_2021_2025.csv; actual range 2023-05-30 to 2025-12-31)",
+      "prediction_target": "Target_Next_Hour_Rainfall (mm)",
+      "prediction_horizon": "1 hour ahead (t + 1h)",
+      "model_name": "HistGradientBoosting_Tuned",
+      "required_input_fields": ["station", "district", "latitude", "longitude", "timestamp", "rainfall_current", "optional rainfall_lag_1h..5h"],
+      "output_fields": ["predicted_next_hour_rainfall_mm", "persistence_baseline_mm", "ml_outperforms_persistence_on_test_mae", "baseline_note", "warnings", "limitations"],
+      "model_artifact_location": "ml/models/rainfall/final_rainfall_model.joblib",
+      "metadata_location": "ml/models/rainfall/final_model_metadata.json",
+      "evaluation_results": {
+        "val_rmse": 28.5638,
+        "val_mae": 8.9881,
+        "test_n": 5665,
+        "test_ml_rmse": 85.2232,
+        "test_pers_rmse": 85.6866,
+        "test_ml_mae": 15.0908,
+        "test_pers_mae": 9.5308
+      },
+      "status": "PARTIALLY READY",
+      "approved_for_application": true,
+      "approval_conditions": "Approved for experimental/monitoring use ONLY when Persistence Baseline is displayed alongside ML output and anomaly/regime warnings are surfaced.",
+      "known_limitations": [
+        "0.0 mm records are absent from raw data; 15 stations exhibited a ~300-340 mm anomaly (Sep 2023 - Mar 2025).",
+        "Persistence Baseline outperformed ML on untouched Test MAE (9.53 vs 15.09 mm) across 37 of 38 stations."
+      ]
+    },
+    {
+      "component_name": "water_level_006_next_hour",
+      "dataset_used": "Dataset 2A: Telangana SW River Water Level _006 (Godavari Basin, 26 stations)",
+      "prediction_target": "Target_Next_Hour_Water_Level (meters) via 1h Delta (wl_current + ΔWL)",
+      "prediction_horizon": "1 hour ahead (t + 1h)",
+      "model_name": "ExtraTrees (006_all_clean_delta)",
+      "required_input_fields": ["station", "latitude", "longitude", "mean_sea_level", "timestamp", "hourly_history_25h (25 consecutive values [t-24h..t])"],
+      "output_fields": ["predicted_next_hour_water_level_m", "predicted_1h_change_m", "persistence_baseline_m", "applicable_regime", "warnings", "scope_disclaimer"],
+      "model_artifact_location": "ml/models/water_level/006/best_model.joblib",
+      "metadata_location": "ml/models/water_level/006/model_metadata.json",
+      "evaluation_results": {
+        "val_rmse": 0.6656,
+        "val_mae": 0.1283,
+        "test_clean_n": 24549,
+        "test_ml_rmse": 0.8497,
+        "test_pers_rmse": 0.9430,
+        "test_ml_mae": 0.2009,
+        "test_pers_mae": 0.1572,
+        "test_delta_r2": 0.1882
+      },
+      "status": "PARTIALLY READY",
+      "approved_for_application": true,
+      "approval_conditions": "Approved for experimental next-hour telemetry monitoring in >=5 m regime alongside Persistence Baseline; secondary LinearRegression (006_abs) also saved.",
+      "known_limitations": [
+        "Persistence beats ML on Test MAE at 16/16 surviving Test stations (0.1572 vs 0.2009 m).",
+        "10 of 26 stations had 0 clean Test windows in late 2025; unverified gauge datums and +/-7-9 m jumps at Yousufnagar/Lingapalle remain."
+      ]
+    },
+    {
+      "component_name": "water_level_007_next_hour",
+      "dataset_used": "Dataset 2B: Telangana SW River Water Level _007 (Krishna Basin, Poduttur Post-Nov-2022 regime ONLY)",
+      "prediction_target": "Target_Next_Hour_Water_Level (meters) via 1h Delta (wl_current + ΔWL)",
+      "prediction_horizon": "1 hour ahead (t + 1h)",
+      "model_name": "HistGradientBoosting_Tuned (007_post_delta)",
+      "required_input_fields": ["station=='Poduttur'", "timestamp >= 2022-11-12 17:00", "hourly_history_25h (25 values in post-shift regime >100 m)"],
+      "output_fields": ["predicted_next_hour_water_level_m", "predicted_1h_change_m", "persistence_baseline_m", "applicable_regime", "warnings", "scope_disclaimer"],
+      "model_artifact_location": "ml/models/water_level/007/best_model.joblib",
+      "metadata_location": "ml/models/water_level/007/model_metadata.json",
+      "evaluation_results": {
+        "val_rmse": 0.4381,
+        "val_mae": 0.1170,
+        "test_clean_n": 1582,
+        "test_ml_rmse": 0.8551,
+        "test_pers_rmse": 0.9727,
+        "test_ml_mae": 0.2949,
+        "test_pers_mae": 0.2408,
+        "test_level_r2": 0.5487
+      },
+      "status": "PARTIALLY READY",
+      "approved_for_application": true,
+      "approval_conditions": "ONLY 007_post_delta is approved for Post-Nov-2022 Poduttur monitoring. 007_abs (ExtraTrees_Tuned) is rejected due to out-of-range dry-season clamping (Test R2 = 0.0868).",
+      "known_limitations": [
+        "Single-station post-shift sample (Test n=1,582); unresolved ~0.62 m -> ~539 m datum shift prior to Nov 2022 and recurring 544.789 m plateau jumps.",
+        "Persistence wins Test MAE (0.2408 vs 0.2949 m)."
+      ]
+    },
+    {
+      "component_name": "river_discharge_bayyaram_historical",
+      "dataset_used": "Dataset 3: Telangana SW Manual Daily River Discharge (actual range 2003-01-01 to 2008-03-31 only)",
+      "prediction_target": "Target_Next_Day_Discharge_m3_s (BAYYARAM historical benchmark only)",
+      "prediction_horizon": "1 day ahead (historical 2003-2008 benchmark ONLY)",
+      "model_name": "GradientBoosting_Tuned (ABS Primary) / DecisionTree_Tuned (DELTA Secondary)",
+      "required_input_fields": ["station=='BAYYARAM'", "daily_records (ordered [{date, discharge_m3_s}], minimum [t-1d, t])"],
+      "output_fields": ["predicted_next_day_discharge_m3_s", "persistence_baseline_m3_s", "unit", "warnings", "scope_disclaimer"],
+      "model_artifact_location": "ml/models/river_discharge/best_model.joblib",
+      "metadata_location": "ml/models/river_discharge/model_metadata.json",
+      "evaluation_results": {
+        "val_rmse": 2.4352,
+        "val_mae": 0.3088,
+        "test_n": 60,
+        "test_abs_mae": 16.9085,
+        "test_abs_rmse": 50.1631,
+        "test_abs_r2": 0.2345,
+        "test_delta_mae": 13.9657,
+        "test_delta_rmse": 40.4811,
+        "test_pers_mae": 13.9521
+      },
+      "status": "NOT READY",
+      "approved_for_application": false,
+      "approval_conditions": "NOT approved for live/modern backend forecasting. Retained only as an explicit 2003-2008 historical BAYYARAM analysis benchmark.",
+      "known_limitations": [
+        "Data ends March 2008 (0 overlap with 2021-2025 telemetry); filename 2001_2025 is misleading.",
+        "97.64% zero-inflated; only 24 positive next-day pairs exist across all 5+ years; tree ABS model fails to extrapolate above 54.05 m3/s to 274.91 m3/s peaks."
+      ]
+    },
+    {
+      "component_name": "historical_flood_inundation_lookup",
+      "dataset_used": "Dataset 4: NDEM All-India Flood Inundation Polygon Shapefile (1998-2022, 122,388 national -> 1,949 verified Telangana polygons)",
+      "prediction_target": "Historical spatial inundation footprint lookup (non-ML GIS service)",
+      "prediction_horizon": "Static historical composite (1998-2022)",
+      "model_name": "Pure-Python WGS84 Point-in-Polygon & 33-District Clipping Lookup",
+      "required_input_fields": ["latitude", "longitude", "optional radius_km"],
+      "output_fields": ["verified_district", "verified_district_lgd_code", "point_inside_ndem_polygon", "containing_polygon_ids", "nearby_polygon_count", "nearby_total_area_km2", "nearest_polygon_centroid_km", "boundary_clip_status"],
+      "model_artifact_location": "data/processed/flood_inundation/ndem_telangana_verified_districts.geojson",
+      "metadata_location": "reports/flood_inundation/03_telangana_clip_summary.json",
+      "evaluation_results": {
+        "national_polygons": 122388,
+        "telangana_bbox_candidates": 6519,
+        "verified_telangana_polygons": 1949,
+        "districts_covered": 33,
+        "districts_with_at_least_1_polygon": 17,
+        "verified_footprint_area_km2": 1025.61
+      },
+      "status": "PARTIALLY READY",
+      "approved_for_application": true,
+      "approval_conditions": "Approved as an exact 33-district Telangana historical GIS footprint reference layer ONLY. Cannot establish flood dates, severity, or non-flood controls.",
+      "known_limitations": [
+        "All 122,388 national / 1,949 Telangana polygons have gridcode=1 with zero event dates, flood depths, or return periods.",
+        "TGRAC REST MapServer returned IIS Application Error; verified 33-district boundaries sourced from DataMeet-linked LGD repository and independently validated (33/33 unique LGD codes, 0 ring errors, 70/71 telemetry stations strictly inside)."
+      ]
+    },
+    {
+      "component_name": "imd_gridded_rainfall",
+      "dataset_used": "Dataset 5: IMD 0.25-deg Daily Gridded Rainfall (RF25, 2005-2006 historical + 2018-2025 continuous; 33 verified Telangana districts)",
+      "prediction_target": "Target_Next_Day_Rainfall_mm (24h accumulated rainfall ending 08:30 IST)",
+      "prediction_horizon": "1 day ahead (t + 1d)",
+      "model_name": "ExtraTrees_Tuned",
+      "required_input_fields": ["district", "daily_history_30d (30 consecutive days [{date, rainfall_mean_mm, optional rainfall_max_mm}])", "optional state_context"],
+      "output_fields": ["predicted_next_day_rainfall_mm", "predicted_imd_category", "persistence_baseline_mm", "warnings", "scope_disclaimer"],
+      "model_artifact_location": "ml/models/imd_rainfall/best_imd_model.joblib",
+      "metadata_location": "ml/models/imd_rainfall/model_metadata.json",
+      "evaluation_results": {
+        "years_covered": 10,
+        "telangana_grid_cells": 153,
+        "districts_covered": 33,
+        "val_mae": 3.05,
+        "val_rmse": 8.5503,
+        "val_r2": 0.214,
+        "test_n": 17754,
+        "test_ml_mae": 4.3209,
+        "test_ml_rmse": 10.2442,
+        "test_ml_r2": 0.2131,
+        "test_pers_mae": 4.9068,
+        "test_pers_rmse": 13.2451,
+        "test_clim_rmse": 10.8511
+      },
+      "status": "PARTIALLY READY",
+      "approved_for_application": true,
+      "approval_conditions": "Approved for experimental next-day district-mean meteorological rainfall guidance & 33-district historical climatology lookup ONLY (2025 file flagged pending final archival confirmation). Does NOT predict flood events.",
+      "known_limitations": [
+        "10 downloaded annual years (2005-2006 & 2018-2025); 1901-2004 & 2007-2017 not yet batch-downloaded due to ~25.5 MB/year IMD server throughput.",
+        "Explains 21.31% of variance on untouched Test (R2 = 0.2131); daily zero-heavy (~71% dry) Zero_Baseline gets slightly lower MAE (4.170 vs 4.321 mm) while ExtraTrees achieves best Test RMSE.",
+        "Hyderabad and Narayanpet use nearest Telangana grid cell center due to small area relative to 0.25-deg (~27 km) grid spacing."
+      ]
+    },
+    {
+      "component_name": "official_thresholds_registry",
+      "dataset_used": "IMD Forecasting SOP (Table 1.5/12.12) & CWC Flood Forecasting SOP (sopapril2025.pdf)",
+      "prediction_target": "Reference hazard thresholds lookup (non-ML reference service)",
+      "prediction_horizon": "Static official regulatory thresholds (verified April 2025 CWC / IMD SOP)",
+      "model_name": "Verified Threshold Lookup Registry",
+      "required_input_fields": ["optional district"],
+      "output_fields": ["imd_daily_rainfall_categories", "cwc_situation_definitions", "cwc_stations", "telemetry_overlap_warning"],
+      "model_artifact_location": "ml/models/thresholds_registry.json",
+      "metadata_location": "reports/thresholds/official_thresholds_report.md",
+      "evaluation_results": {
+        "imd_rainfall_categories": 7,
+        "cwc_telangana_stations": 9,
+        "cwc_overlap_with_telemetry_gauges": 0
+      },
+      "status": "PARTIALLY READY",
+      "approved_for_application": true,
+      "approval_conditions": "Approved as official reference lookup for IMD 24h rainfall tiers and the 9 listed CWC Telangana river gauges ONLY. Strictly NEVER cross-apply CWC river marks to uncalibrated telemetry gauges.",
+      "known_limitations": [
+        "Zero station overlap with existing rwl_006 (26 sites) or rwl_007 (Poduttur) telemetry gauges."
+      ]
+    },
+    {
+      "component_name": "genuine_flood_risk_prediction",
+      "dataset_used": "None (requires integrated dated flood occurrence labels + gauge-matched danger thresholds)",
+      "prediction_target": "Flood occurrence / severity classification",
+      "prediction_horizon": "N/A",
+      "model_name": "None (deliberately withheld per scientific safety rule)",
+      "required_input_fields": [],
+      "output_fields": ["status", "approved_for_application", "resolved_prerequisites", "missing_requirements"],
+      "model_artifact_location": null,
+      "metadata_location": "reports/integration/cross_dataset_integration_assessment.json",
+      "evaluation_results": {},
+      "status": "NOT READY",
+      "approved_for_application": false,
+      "known_limitations": [
+        "Zero verified historical dated flood-event labels or non-flood controls exist (NDEM 1998-2022 lacks dates; DFO FloodArchive.txt returned HTTP 404).",
+        "Zero overlap between the 9 verified CWC warning/danger threshold stations and the 27 telemetry water-level gauges in rwl_006/007.",
+        "Discharge (2003-2008) has 0 overlap with modern telemetry (2021-2025)."
+      ]
+    }
+  ]
+}

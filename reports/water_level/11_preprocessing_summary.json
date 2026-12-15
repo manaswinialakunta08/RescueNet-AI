@@ -1,0 +1,61 @@
+{
+  "006": {
+    "dataset_tag": "006",
+    "raw_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\water_levels\\rwl_tel_hr_telangana_sw_006_2021_2025.csv",
+    "processed_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\processed\\water_level\\rwl_006_processed.csv",
+    "raw_rows": 897783,
+    "exact_duplicates_removed": 153208,
+    "extra_dups_after_whitespace_strip": 0,
+    "conflicting_rows_excluded": 129406,
+    "missing_wl_rows_excluded": 161,
+    "corrupted_gt10000m_excluded": 2,
+    "dropped_100pct_empty_cols": [
+      "block",
+      "village",
+      "subtributary",
+      "sub_subtributary",
+      "local_river"
+    ],
+    "final_processed_rows": 615006,
+    "retention_pct_of_raw": 68.5,
+    "flagged_in_processed": {
+      "off_hour_timestamps": 4856,
+      "lt_5m_regime": 143920,
+      "band_950_to_1050m": 25,
+      "gt_1000m": 4,
+      "jump_gt_10m_1h": 4225,
+      "flatline_ge_24h": 202412,
+      "flatline_ge_168h": 178810,
+      "clean_regime_candidates": 408510
+    }
+  },
+  "007": {
+    "dataset_tag": "007",
+    "raw_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\water_levels\\rwl_tel_hr_telangana_sw_007_2021_2025.csv",
+    "processed_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\processed\\water_level\\rwl_007_processed.csv",
+    "raw_rows": 42184,
+    "exact_duplicates_removed": 11367,
+    "extra_dups_after_whitespace_strip": 0,
+    "conflicting_rows_excluded": 1058,
+    "missing_wl_rows_excluded": 31,
+    "corrupted_gt10000m_excluded": 0,
+    "dropped_100pct_empty_cols": [
+      "block",
+      "village",
+      "subtributary",
+      "sub_subtributary"
+    ],
+    "final_processed_rows": 29728,
+    "retention_pct_of_raw": 70.47,
+    "flagged_in_processed": {
+      "off_hour_timestamps": 352,
+      "lt_5m_regime": 7146,
+      "band_950_to_1050m": 0,
+      "gt_1000m": 0,
+      "jump_gt_10m_1h": 113,
+      "flatline_ge_24h": 2903,
+      "flatline_ge_168h": 2261,
+      "clean_regime_candidates": 26714
+    }
+  }
+}

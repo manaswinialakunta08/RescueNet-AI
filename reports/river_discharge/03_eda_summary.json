@@ -1,0 +1,10 @@
+{
+  "total_rows": 2120,
+  "zero_pct": 97.64,
+  "bayyaram_consec_1d_pairs": 956,
+  "bayyaram_delta_1d_nonzero_pairs": 34,
+  "bayyaram_lag1_pearson_corr": 0.7957642299723873,
+  "bayyaram_delta_1d_min": -147.005277,
+  "bayyaram_delta_1d_max": 198.40001,
+  "bayyaram_delta_1d_std": 10.418017016155721
+}

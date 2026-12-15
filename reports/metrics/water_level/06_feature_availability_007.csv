@@ -1,0 +1,2 @@
+station,n_clean_obs,pct_has_lag_1h,pct_has_lag_3h,pct_has_lag_6h,pct_has_lag_24h,pct_has_target_1h,pct_has_target_3h,pct_has_target_6h,pct_non_flatline
+Poduttur,29728,95.13,93.71,92.59,90.42,95.13,93.71,92.59,90.23

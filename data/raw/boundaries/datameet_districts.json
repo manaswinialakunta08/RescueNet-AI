@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Census_2001",
+    "path": "Districts/Census_2001",
+    "sha": "0f7fa92c205cf68381ab4d25a53d2915bff3c109",
+    "size": 0,
+    "url": "https://api.github.com/repos/datameet/maps/contents/Districts/Census_2001?ref=master",
+    "html_url": "https://github.com/datameet/maps/tree/master/Districts/Census_2001",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/trees/0f7fa92c205cf68381ab4d25a53d2915bff3c109",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/Districts/Census_2001?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/trees/0f7fa92c205cf68381ab4d25a53d2915bff3c109",
+      "html": "https://github.com/datameet/maps/tree/master/Districts/Census_2001"
+    }
+  },
+  {
+    "name": "Census_2011",
+    "path": "Districts/Census_2011",
+    "sha": "afa6976c333df18e102706d882d7000b6d55d962",
+    "size": 0,
+    "url": "https://api.github.com/repos/datameet/maps/contents/Districts/Census_2011?ref=master",
+    "html_url": "https://github.com/datameet/maps/tree/master/Districts/Census_2011",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/trees/afa6976c333df18e102706d882d7000b6d55d962",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/Districts/Census_2011?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/trees/afa6976c333df18e102706d882d7000b6d55d962",
+      "html": "https://github.com/datameet/maps/tree/master/Districts/Census_2011"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "Districts/README.md",
+    "sha": "12f656b8d9307d9ac3fbd6a6d704942ddde223f2",
+    "size": 659,
+    "url": "https://api.github.com/repos/datameet/maps/contents/Districts/README.md?ref=master",
+    "html_url": "https://github.com/datameet/maps/blob/master/Districts/README.md",
+    "git_url": "https://api.github.com/repos/datameet/maps/git/blobs/12f656b8d9307d9ac3fbd6a6d704942ddde223f2",
+    "download_url": "https://raw.githubusercontent.com/datameet/maps/master/Districts/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/datameet/maps/contents/Districts/README.md?ref=master",
+      "git": "https://api.github.com/repos/datameet/maps/git/blobs/12f656b8d9307d9ac3fbd6a6d704942ddde223f2",
+      "html": "https://github.com/datameet/maps/blob/master/Districts/README.md"
+    }
+  }
+]

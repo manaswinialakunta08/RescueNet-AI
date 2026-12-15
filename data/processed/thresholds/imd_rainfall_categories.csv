@@ -1,0 +1,8 @@
+category,min_mm_24h,max_mm_24h,percentile_band,official_source,verification_status
+No Rain,0.0,0.0,Dry,IMD Forecasting SOP (Table 12.12),VERIFIED_DIRECT_FROM_PDF
+Very Light Rainfall,0.1,2.4,Trace - 2.4 mm,IMD Forecasting SOP (Table 1.5 / 12.12),VERIFIED_DIRECT_FROM_PDF
+Light Rainfall,2.5,15.5,Up to 65th,IMD Forecasting SOP (Table 1.5),VERIFIED_DIRECT_FROM_PDF
+Moderate Rainfall,15.6,64.4,65th - 95th,IMD Forecasting SOP (Table 1.5),VERIFIED_DIRECT_FROM_PDF
+Heavy Rainfall,64.5,115.5,95th - 99th,IMD Forecasting SOP (Table 1.5),VERIFIED_DIRECT_FROM_PDF
+Very Heavy Rainfall,115.6,204.4,99.0 - 99.9th,IMD Forecasting SOP (Table 1.5),VERIFIED_DIRECT_FROM_PDF
+Extremely Heavy Rainfall,204.5,,> 99.9th,IMD Forecasting SOP (Table 1.5),VERIFIED_DIRECT_FROM_PDF

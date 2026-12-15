@@ -1,0 +1,14 @@
+{
+  "candidate_polygons_in_telangana_bbox": 6519,
+  "total_true_polygon_area_km2": 5012.946569199103,
+  "median_polygon_area_km2": 0.07176694814766922,
+  "max_polygon_area_km2": 861.1214186205391,
+  "stations_inside_ndem_polygon": 2,
+  "stations_within_5km_of_ndem_centroid": 20,
+  "district_spatial_join_status": {
+    "status": "BLOCKED_MISSING_BOUNDARY_FILE",
+    "expected_boundary_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\boundaries\\telangana_districts.geojson",
+    "message": "Authoritative Telangana district boundary file not found. Cannot perform official administrative boundary clipping or district assignment without it."
+  },
+  "geojson_bytes": 4166258
+}

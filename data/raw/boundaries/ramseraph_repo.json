@@ -1,0 +1,82 @@
+[
+  {
+    "name": "LICENSE",
+    "path": "LICENSE",
+    "sha": "2a312a32b4830bce1358e4c099bba64828e3bafa",
+    "size": 1237,
+    "url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/LICENSE?ref=main",
+    "html_url": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/LICENSE",
+    "git_url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/2a312a32b4830bce1358e4c099bba64828e3bafa",
+    "download_url": "https://raw.githubusercontent.com/ramSeraph/indian_admin_boundaries/main/LICENSE",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/LICENSE?ref=main",
+      "git": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/2a312a32b4830bce1358e4c099bba64828e3bafa",
+      "html": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/LICENSE"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "README.md",
+    "sha": "1f7fa27088e4835d2aa353839f667ce9d0ec73db",
+    "size": 2211,
+    "url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/README.md?ref=main",
+    "html_url": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/README.md",
+    "git_url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/1f7fa27088e4835d2aa353839f667ce9d0ec73db",
+    "download_url": "https://raw.githubusercontent.com/ramSeraph/indian_admin_boundaries/main/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/README.md?ref=main",
+      "git": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/blobs/1f7fa27088e4835d2aa353839f667ce9d0ec73db",
+      "html": "https://github.com/ramSeraph/indian_admin_boundaries/blob/main/README.md"
+    }
+  },
+  {
+    "name": "goa_crz",
+    "path": "goa_crz",
+    "sha": "a6e4c9444b5b7d38f1e80c585fad624577c9d8bd",
+    "size": 0,
+    "url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/goa_crz?ref=main",
+    "html_url": "https://github.com/ramSeraph/indian_admin_boundaries/tree/main/goa_crz",
+    "git_url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/trees/a6e4c9444b5b7d38f1e80c585fad624577c9d8bd",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/goa_crz?ref=main",
+      "git": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/trees/a6e4c9444b5b7d38f1e80c585fad624577c9d8bd",
+      "html": "https://github.com/ramSeraph/indian_admin_boundaries/tree/main/goa_crz"
+    }
+  },
+  {
+    "name": "sentinel2",
+    "path": "sentinel2",
+    "sha": "7c769c44b614f302890644d8491576cd430b3581",
+    "size": 0,
+    "url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/sentinel2?ref=main",
+    "html_url": "https://github.com/ramSeraph/indian_admin_boundaries/tree/main/sentinel2",
+    "git_url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/trees/7c769c44b614f302890644d8491576cd430b3581",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/sentinel2?ref=main",
+      "git": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/trees/7c769c44b614f302890644d8491576cd430b3581",
+      "html": "https://github.com/ramSeraph/indian_admin_boundaries/tree/main/sentinel2"
+    }
+  },
+  {
+    "name": "soi",
+    "path": "soi",
+    "sha": "180f9fe1733b5dba17fb58b52ba3612db77c849a",
+    "size": 0,
+    "url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/soi?ref=main",
+    "html_url": "https://github.com/ramSeraph/indian_admin_boundaries/tree/main/soi",
+    "git_url": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/trees/180f9fe1733b5dba17fb58b52ba3612db77c849a",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/contents/soi?ref=main",
+      "git": "https://api.github.com/repos/ramSeraph/indian_admin_boundaries/git/trees/180f9fe1733b5dba17fb58b52ba3612db77c849a",
+      "html": "https://github.com/ramSeraph/indian_admin_boundaries/tree/main/soi"
+    }
+  }
+]

@@ -1,0 +1,2 @@
+Station,n_rows,unique_timestamps,district,river,basin,latitude,longitude,n_lat,n_lon,is_discharge_avail,rl_zero_gauge,mean_sea_level,wl_min,wl_median,wl_mean,wl_max,first_ts,last_ts
+Poduttur,42184,30288,['RANGA REDDY'],['Krishna'],['Krishna'],17.41222222,78.20138889,1,1,['No'],[0],[294.0],0.007,538.95,408.4747851396569,1017.789,2021-01-19 10:00:00,2025-12-15 21:00:00

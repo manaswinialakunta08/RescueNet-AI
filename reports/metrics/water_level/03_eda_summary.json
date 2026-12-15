@@ -1,0 +1,80 @@
+{
+  "clean_006_rows": 615006,
+  "clean_007_rows": 29728,
+  "seasonal_006": [
+    {
+      "season": "Post-Monsoon (Oct-Dec)",
+      "n_obs": 172689,
+      "wl_median": 120.642,
+      "wl_mean": 135.1070727087423,
+      "dev_median": 0.0099999999999909,
+      "dev_q75": 0.7010000000000218,
+      "lt_5m_pct": 27.285466937674087
+    },
+    {
+      "season": "Pre-Monsoon (Mar-May)",
+      "n_obs": 146171,
+      "wl_median": 136.856,
+      "wl_mean": 166.03296963145905,
+      "dev_median": 0.0,
+      "dev_q75": 0.4869999999999947,
+      "lt_5m_pct": 13.060046110377572
+    },
+    {
+      "season": "SW Monsoon (Jun-Sep)",
+      "n_obs": 209486,
+      "wl_median": 127.12,
+      "wl_mean": 138.84040135378976,
+      "dev_median": 0.0,
+      "dev_q75": 1.0290000000000106,
+      "lt_5m_pct": 26.75787403454169
+    },
+    {
+      "season": "Winter (Jan-Feb)",
+      "n_obs": 86660,
+      "wl_median": 127.48,
+      "wl_mean": 142.10396929379183,
+      "dev_median": 0.0,
+      "dev_q75": 0.4800000000000182,
+      "lt_5m_pct": 24.99076852065544
+    }
+  ],
+  "seasonal_007": [
+    {
+      "season": "Post-Monsoon (Oct-Dec)",
+      "n_obs": 7731,
+      "wl_median": 539.21,
+      "wl_mean": 352.24079950847243,
+      "dev_median": 0.2810000000000627,
+      "dev_q75": 0.4010000000000673,
+      "lt_5m_pct": 26.529556331651797
+    },
+    {
+      "season": "Pre-Monsoon (Mar-May)",
+      "n_obs": 7262,
+      "wl_median": 538.69,
+      "wl_mean": 428.9835557697604,
+      "dev_median": -0.238999999999919,
+      "dev_q75": 0.0210000000000718,
+      "lt_5m_pct": 17.98402643899752
+    },
+    {
+      "season": "SW Monsoon (Jun-Sep)",
+      "n_obs": 9682,
+      "wl_median": 538.95,
+      "wl_mean": 389.0080812848585,
+      "dev_median": 0.0210000000000718,
+      "dev_q75": 0.6100000000000136,
+      "lt_5m_pct": 24.994835777731875
+    },
+    {
+      "season": "Winter (Jan-Feb)",
+      "n_obs": 5053,
+      "wl_median": 538.94,
+      "wl_mean": 385.8021929546805,
+      "dev_median": 0.0110000000000809,
+      "dev_q75": 0.1100000000000136,
+      "lt_5m_pct": 27.09281614882248
+    }
+  ]
+}

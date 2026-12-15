@@ -1,0 +1,78 @@
+{
+  "temporal_spans": {
+    "rainfall_telemetry": [
+      "2023-05-30 06:00:00",
+      "2025-12-31 22:00:00"
+    ],
+    "water_level_006": [
+      "2021-01-05 07:00:00",
+      "2025-12-31 23:00:00"
+    ],
+    "water_level_007_post_nov2022": [
+      "2022-11-12 17:00:00",
+      "2025-12-15 21:00:00"
+    ],
+    "river_discharge_manual_daily": [
+      "2003-01-01 08:30:00",
+      "2008-03-31 08:00:00"
+    ],
+    "ndem_flood_inundation_clipped": "1998-2022 composite -> 1,949 verified Telangana polygons across 17/33 districts (NO event dates)",
+    "imd_gridded_rainfall": "2005-2006 & 2018-2025 daily (3,652 days across 33 verified districts; 08:30 IST window)"
+  },
+  "shared_hourly_timestamps": {
+    "rainfall_and_wl006": 13917,
+    "rainfall_and_wl007_post": 11103,
+    "rainfall_and_river_discharge": 0,
+    "wl006_and_river_discharge": 0
+  },
+  "newly_verified_overlaps": {
+    "imd_vs_raw_telemetry_rainfall": {
+      "aligned_district_days": 5922,
+      "pearson_corr_imd_vs_raw_telemetry_sum": -0.14546656204011946,
+      "imd_mean_mm": 6.136220865444959,
+      "raw_telemetry_daily_sum_mean_mm": 1458.9499324552517,
+      "explanation": "Low correlation & inflated telemetry sum confirm that Dataset 1 raw telemetry lacks 0.0 mm records and carries ~300+ mm/hr glitches, whereas IMD gridded daily rainfall exhibits realistic monsoon climatology."
+    },
+    "imd_2005_2006_vs_bayyaram_discharge": {
+      "verified_district": "Mahabubabad",
+      "matched_days": 432,
+      "pearson_r_same_day": 0.386949064670682,
+      "pearson_r_rain_lag1d": 0.38766496572622855
+    },
+    "imd_2021_2025_vs_wl006_daily": {
+      "matched_district_days": 15750,
+      "pearson_r_rain_vs_daily_wl_max_change": 0.0007176286761789213
+    },
+    "cwc_threshold_stations_count": 9,
+    "cwc_overlap_with_wl006_007_stations": [],
+    "cwc_overlap_with_river_discharge_stations": [],
+    "ndem_verified_telangana_polygons": 1949,
+    "ndem_districts_with_polygons": 17
+  },
+  "spatial_alignment_wl_to_rainfall": {
+    "wl_stations_total": 27,
+    "wl_stations_within_5km_of_rain_station": 4,
+    "wl_stations_within_10km_of_rain_station": 10,
+    "min_distance_km": 0.859,
+    "median_distance_km": 24.933,
+    "max_distance_km": 55.333
+  },
+  "gaps_resolved_vs_remaining_blockers": {
+    "resolved_gaps": [
+      "Telangana 33-district WGS84 boundaries verified & stored (70/71 telemetry stations strictly inside; 0 ring errors).",
+      "NDEM 1998-2022 polygons exactly clipped to 1,949 verified Telangana polygons across 17 districts.",
+      "IMD 0.25-deg daily gridded rainfall (2005-2006, 2018-2025) downloaded, audited, clipped to all 33 districts, and benchmarked (ExtraTrees beats Persistence & Climatology).",
+      "Official IMD heavy rainfall thresholds & 9 CWC Telangana river warning/danger/HFL levels extracted directly from official PDFs into thresholds_registry.json."
+    ],
+    "remaining_blockers_preventing_genuine_flood_classifier": [
+      "ZERO verified historical dated flood occurrence & non-flood labels exist in any downloaded source (NDEM lacks dates; DFO archive URL returned HTTP 404; SDMA/NDMA SitReps/CWC bulletins require manual extraction or India-WRIS portal access).",
+      "ZERO overlap between the 9 CWC Warning/Danger threshold stations and the 27 telemetry water-level gauges in rwl_006/007 (cannot map CWC thresholds onto telemetry gauges without datum calibration).",
+      "River Discharge (2003-2008) still has ZERO temporal overlap with Modern Telemetry (2021-2025).",
+      "Rainfall telemetry still carries uncalibrated 0.0 mm omission and ~300 mm/hr anomaly (r = -0.145 vs IMD RF25).",
+      "Water-level telemetry datums (Poduttur +538 m shift; rwl_006 <5m regime) remain unverified externally."
+    ]
+  },
+  "can_combine_all_five_datasets": false,
+  "can_build_genuine_flood_classifier": false,
+  "recommended_architecture": "Separate modular single-domain components (Telemetry Rainfall, Water Level 006/007, IMD Gridded Rainfall, Verified 33-District NDEM GIS Layer, and Official Threshold Registry) orchestrated behind backend/ml_services/ without cross-applying station thresholds or fabricating flood labels."
+}

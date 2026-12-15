@@ -1,0 +1,8 @@
+lag_requirement,min_contiguous_days_k,usable_rows,positive_current_rows,positive_target_rows
+t -> t+1 only (no lag required),0,956,33,33
+contiguous lag_1d + t -> t+1,1,937,24,24
+contiguous lag_2d + t -> t+1,2,920,17,17
+contiguous lag_3d + t -> t+1,3,906,13,13
+contiguous lag_7d + t -> t+1,7,861,4,4
+contiguous lag_14d + t -> t+1,14,796,2,2
+contiguous lag_30d + t -> t+1,30,661,0,0

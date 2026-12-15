@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Mon, 14 Dec 2026 09:07:24 GMT
+Content-Type: application/octet-stream
+Transfer-Encoding: chunked
+Connection: keep-alive
+Content-disposition: attachment; filename=RF25/ind2025_rfp25.nc
+

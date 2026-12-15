@@ -1,0 +1,37 @@
+{
+  "bbox_candidate_polygons": 6519,
+  "verified_telangana_polygons": 1949,
+  "excluded_outside_telangana_polygons": 4570,
+  "centroid_strictly_inside_telangana": 1932,
+  "straddling_state_border_polygons": 17,
+  "crossing_multiple_districts_polygons": 13,
+  "districts_with_at_least_1_polygon": 17,
+  "total_verified_telangana_footprint_area_km2": 1025.61,
+  "top_5_districts_by_area_km2": [
+    {
+      "district": "Bhadradri Kothagudem",
+      "primary_polygon_count": 243,
+      "flood_footprint_area_km2": 180.826
+    },
+    {
+      "district": "Mulugu",
+      "primary_polygon_count": 220,
+      "flood_footprint_area_km2": 155.062
+    },
+    {
+      "district": "Mancherial",
+      "primary_polygon_count": 271,
+      "flood_footprint_area_km2": 151.236
+    },
+    {
+      "district": "Jogulamba Gadwal",
+      "primary_polygon_count": 188,
+      "flood_footprint_area_km2": 145.36
+    },
+    {
+      "district": "Jayashankar Bhupalpally",
+      "primary_polygon_count": 328,
+      "flood_footprint_area_km2": 123.067
+    }
+  ]
+}

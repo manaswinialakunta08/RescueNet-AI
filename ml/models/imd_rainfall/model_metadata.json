@@ -1,0 +1,143 @@
+{
+  "dataset": "IMD 0.25-deg Daily Gridded Rainfall (Telangana 33 Districts)",
+  "selected_ml_model": "ExtraTrees_Tuned",
+  "best_cv_config": {
+    "params": {
+      "max_depth": 8,
+      "max_features": 0.6,
+      "min_samples_leaf": 30,
+      "n_estimators": 120,
+      "n_jobs": -1,
+      "random_state": 42
+    },
+    "cv_mean_rmse": 9.153923468387912
+  },
+  "target_column": "Target_Next_Day_Rainfall_mm",
+  "target_unit": "mm/day (24h ending 08:30 IST)",
+  "known_districts": [
+    "Adilabad",
+    "Bhadradri Kothagudem",
+    "Hanumakonda",
+    "Hyderabad",
+    "Jagtial",
+    "Jangaon",
+    "Jayashankar Bhupalpally",
+    "Jogulamba Gadwal",
+    "Kamareddy",
+    "Karimnagar",
+    "Khammam",
+    "Kumuram Bheem Asifabad",
+    "Mahabubabad",
+    "Mahabubnagar",
+    "Mancherial",
+    "Medak",
+    "Medchal-Malkajgiri",
+    "Mulugu",
+    "Nagarkurnool",
+    "Nalgonda",
+    "Narayanpet",
+    "Nirmal",
+    "Nizamabad",
+    "Peddapalli",
+    "Rajanna Sircilla",
+    "Ranga Reddy",
+    "Sangareddy",
+    "Siddipet",
+    "Suryapet",
+    "Vikarabad",
+    "Wanaparthy",
+    "Warangal",
+    "Yadadri Bhuvanagiri"
+  ],
+  "splits": {
+    "train": {
+      "n": 82995,
+      "start": "2005-01-30",
+      "end": "2023-01-18"
+    },
+    "val": {
+      "n": 17787,
+      "start": "2023-01-19",
+      "end": "2024-07-10"
+    },
+    "test": {
+      "n": 17754,
+      "start": "2024-07-11",
+      "end": "2025-12-30"
+    }
+  },
+  "validation_comparison": [
+    {
+      "model": "ExtraTrees_Tuned",
+      "stage": "tuned",
+      "val_mae": 3.04996869101426,
+      "val_rmse": 8.55030038088107,
+      "val_r2": 0.21397288987282226
+    },
+    {
+      "model": "RandomForest_Tuned",
+      "stage": "tuned",
+      "val_mae": 3.087742426270928,
+      "val_rmse": 8.715709167087672,
+      "val_r2": 0.18326674234186324
+    },
+    {
+      "model": "Ridge_Tuned",
+      "stage": "tuned",
+      "val_mae": 3.1888614539920805,
+      "val_rmse": 8.718626802371142,
+      "val_r2": 0.18271983822334203
+    },
+    {
+      "model": "HistGradientBoosting_Tuned",
+      "stage": "tuned",
+      "val_mae": 3.125162521928551,
+      "val_rmse": 8.789827854198865,
+      "val_r2": 0.16931662255285018
+    },
+    {
+      "model": "Climatology_MonthMean_Baseline",
+      "stage": "baseline",
+      "val_mae": 3.463517580323031,
+      "val_rmse": 9.02939838832966,
+      "val_r2": 0.12341827779315617
+    },
+    {
+      "model": "Zero_Baseline",
+      "stage": "baseline",
+      "val_mae": 2.6723628857444384,
+      "val_rmse": 10.00752595318198,
+      "val_r2": -0.07678310030794311
+    },
+    {
+      "model": "Persistence_Baseline",
+      "stage": "baseline",
+      "val_mae": 3.357329393312339,
+      "val_rmse": 10.956499913680268,
+      "val_r2": -0.29067964221064435
+    }
+  ],
+  "test_metrics_selected_ml": {
+    "mae": 4.32091779883549,
+    "mse": 104.9428068107392,
+    "rmse": 10.244159643950264,
+    "r2": 0.2130877836873859
+  },
+  "test_metrics_persistence": {
+    "mae": 4.906828568158207,
+    "mse": 175.43373158506046,
+    "rmse": 13.245139923196751,
+    "r2": -0.31548746153285556
+  },
+  "test_metrics_climatology": {
+    "mae": 4.617736527547641,
+    "mse": 117.74635101995996,
+    "rmse": 10.851099069677687,
+    "r2": 0.11708058074964822
+  },
+  "ml_beats_persistence_test_rmse": true,
+  "ml_beats_persistence_test_mae": true,
+  "ml_beats_climatology_test_rmse": true,
+  "reproducibility_max_diff": 1.4210854715202004e-14,
+  "scope_disclaimer": "Forecasts next-day district-mean meteorological rainfall (mm/day) ONLY. Does NOT predict flood events."
+}

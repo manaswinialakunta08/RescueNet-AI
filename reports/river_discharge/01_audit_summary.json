@@ -1,0 +1,72 @@
+{
+  "raw_file": "C:\\Users\\ASUS\\RescueNet-AI\\data\\raw\\river_discharge\\river_discharge_manual_daily_telangana_sw_ts_2001_2025.csv",
+  "raw_file_bytes": 311771,
+  "rows": 2120,
+  "columns": 20,
+  "filename_claimed_range": "2001-2025",
+  "actual_timestamp_min": "2003-01-01 08:30:00",
+  "actual_timestamp_max": "2008-03-31 08:00:00",
+  "measurement_column": "Manual Daily River Water Discharge (m3/sec)",
+  "measurement_unit": "m3/sec",
+  "invalid_timestamps": 0,
+  "missing_values_total": 0,
+  "exact_duplicate_rows": 0,
+  "exact_duplicates_excl_slno": 0,
+  "duplicate_station_timestamp": 0,
+  "duplicate_station_date": 0,
+  "conflicting_station_date": 0,
+  "negative_values": 0,
+  "zero_values": 2070,
+  "zero_pct": 97.6415,
+  "positive_values": 50,
+  "positive_pct": 2.3585,
+  "overall_stats": {
+    "mean": 1.1750373186320755,
+    "std": 12.707236723429997,
+    "variance": 161.4738651452879,
+    "min": 0.0,
+    "q25": 0.0,
+    "median": 0.0,
+    "q75": 0.0,
+    "iqr": 0.0,
+    "max": 275.625,
+    "skewness": 15.609493809032868
+  },
+  "positive_only_stats": {
+    "count": 50,
+    "mean": 49.82158231,
+    "std": 67.15512471116548,
+    "min": 1.0075837,
+    "q25": 5.1859755,
+    "median": 23.371668999999997,
+    "q75": 60.48986475,
+    "max": 275.625,
+    "skewness": 2.091946169309245
+  },
+  "acquisition_times": {
+    "08:30": 1655,
+    "08:03": 317,
+    "08:00": 111,
+    "09:00": 29,
+    "10:00": 8
+  },
+  "unique_stations": [
+    "BAYYARAM",
+    "BUTARAM",
+    "MANDALAPADU",
+    "MANGAPET",
+    "PRODDATUR",
+    "VARDHAMANKOT"
+  ],
+  "unique_districts": [
+    "BHUPALPALLY",
+    "KHAMMAM",
+    "MAHABUBABAD",
+    "NALGONDA",
+    "WARANGAL RURAL"
+  ],
+  "unique_basins": [
+    "Godavari",
+    "Krishna"
+  ]
+}

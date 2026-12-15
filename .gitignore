@@ -1,0 +1,79 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Node
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+
+# ------------------------------------------------------------------------------
+# Excluded Datasets (Restricted / Unclear Licence / Reproducible / Large Binaries)
+# Local files on disk remain untouched; see DATA_SOURCES.md & DATA_LICENSE.md.
+# ------------------------------------------------------------------------------
+
+# IMD Pune 0.25-deg NetCDF files & derived gridded CSV extracts (not redistributable)
+data/raw/imd_rainfall/*.nc
+data/processed/imd_rainfall/
+
+# NRSC / ISRO NDEM 1998-2022 flood shapefiles & derived polygon extracts (restricted)
+data/raw/flood_inundation/
+data/processed/flood_inundation/
+
+# Telangana SW telemetry & discharge CSVs (NWIC copyright / unclear portal grant / >1 GB LFS)
+data/raw/rainfall/
+data/raw/water_levels/
+data/raw/river_discharge/
+data/raw/discharge/
+data/interim/
+data/processed/rainfall_modeling_base.csv
+data/processed/rainfall_features_full.csv
+data/processed/train.csv
+data/processed/val.csv
+data/processed/test.csv
+data/processed/water_level/
+data/processed/river_discharge/
+
+# Official IMD/CWC SOP PDFs (government copyright; factual registry kept in thresholds_registry.json)
+data/raw/thresholds/*.pdf
+
+# TGRAC server probe HTML/error dumps & unverified third-party boundary geometries
+data/raw/boundaries/tgrac_*
+data/raw/boundaries/gggodhwani_districts.json
+data/raw/boundaries/gpavanb1_telangana.geojson
+data/raw/boundaries/telangana_districts.geojson
+frontend/public/data/telangana_districts.geojson
+
+# LGD Telangana village/mandal raw extracts (blanket licence unverified per DATA_LICENSE.md)
+data/raw/boundaries/lgd_telangana/coords_master.json
+data/raw/boundaries/lgd_telangana/mandals.geojson
+data/raw/boundaries/lgd_telangana/telangana_villages.csv
+
+# Frontend derived dataset bundles depending on restricted/unverified upstream sources
+frontend/public/data/ndem_telangana_verified_districts.geojson
+frontend/public/data/ndem_district_summary.json
+frontend/public/data/imd_summary.json
+frontend/public/data/stations_catalog.json
+frontend/public/data/telangana_admin_hierarchy.json
+
+# Reproducible intermediate/candidate/tuned/untuned model checkpoints (~245.5 MB)
+ml/models/**/candidates/
+ml/models/**/tuned/
+ml/models/**/untuned/
+
+# Duplicate final water-level copies (active registry uses ml/models/water_level/006 & 007)
+ml/models/water_level/final_wl_006_model.joblib
+ml/models/water_level/final_wl_007_model.joblib

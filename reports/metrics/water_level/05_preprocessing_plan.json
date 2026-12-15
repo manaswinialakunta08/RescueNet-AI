@@ -1,0 +1,66 @@
+{
+  "datasets": {
+    "006": {
+      "dataset_tag": "006",
+      "raw_records": 897783,
+      "after_exact_dedup": 744575,
+      "exact_duplicates_removed": 153208,
+      "dropped_100pct_empty_cols": [
+        "block",
+        "village",
+        "subtributary",
+        "sub_subtributary",
+        "local_river"
+      ],
+      "excluded_missing_wl_in_dedup": 573,
+      "excluded_conflicting_rows_in_dedup": 129406,
+      "excluded_corrupt_gt10000m_in_dedup": 2,
+      "dup_after_whitespace_strip_removed": 0,
+      "provisional_cleaned_records": 615006,
+      "retention_pct_of_raw": 68.5,
+      "retained_flagged_counts": {
+        "lt_5m_regime": 143920,
+        "band_950_1050m": 25,
+        "gt_1000m_le_10000m": 4,
+        "clean_1h_jump_gt_10m": 4225,
+        "flatline_ge_24h": 202412,
+        "off_hour_timestamps": 4856
+      },
+      "output_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\interim\\water_level\\rwl_006_provisional_cleaned.csv"
+    },
+    "007": {
+      "dataset_tag": "007",
+      "raw_records": 42184,
+      "after_exact_dedup": 30817,
+      "exact_duplicates_removed": 11367,
+      "dropped_100pct_empty_cols": [
+        "block",
+        "village",
+        "subtributary",
+        "sub_subtributary"
+      ],
+      "excluded_missing_wl_in_dedup": 45,
+      "excluded_conflicting_rows_in_dedup": 1058,
+      "excluded_corrupt_gt10000m_in_dedup": 0,
+      "dup_after_whitespace_strip_removed": 0,
+      "provisional_cleaned_records": 29728,
+      "retention_pct_of_raw": 70.47,
+      "retained_flagged_counts": {
+        "lt_5m_regime": 7146,
+        "band_950_1050m": 0,
+        "gt_1000m_le_10000m": 0,
+        "clean_1h_jump_gt_10m": 113,
+        "flatline_ge_24h": 2903,
+        "off_hour_timestamps": 352
+      },
+      "output_path": "C:\\Users\\ASUS\\RescueNet-AI\\data\\interim\\water_level\\rwl_007_provisional_cleaned.csv"
+    }
+  },
+  "recommended_next_stage_rules": [
+    "1. Keep _006 (Godavari) and _007 (Krishna) tagged by source_dataset and basin; combine only after per-station datum verification.",
+    "2. Never impute missing timestamps or NaN water levels with 0.0 (river stage is continuous, not event-based; 0.0 does not occur in either dataset).",
+    "3. Resolve datum/regime shifts per station before modeling (e.g., Poduttur <5m in 2021-2022 vs ~539m in 2022-2025; _006 stations switching between <5m depth and MeanSeaLevel-scale stage).",
+    "4. Inspect and isolate >=24h flatlines (sensor freezes) and >=950m/1h-jump >10m spikes using domain/agency verification before selecting training targets.",
+    "5. Use strict chronological splits (no random shuffling) keeping identical timestamps together, and compute station baselines/scalers on training data only."
+  ]
+}

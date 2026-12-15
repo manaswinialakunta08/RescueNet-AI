@@ -1,0 +1,213 @@
+{
+  "registry_version": "1.0.0",
+  "imd_daily_rainfall_categories": {
+    "source": "IMD SOP for Weather Forecasting and Warning (forecasting_sop.pdf, Table 1.5 & 12.12)",
+    "observation_window": "24-hour accumulated rainfall ending at 0300 UTC (08:30 IST)",
+    "categories": [
+      {
+        "category": "No Rain",
+        "min_mm_24h": 0.0,
+        "max_mm_24h": 0.0,
+        "percentile_band": "Dry",
+        "official_source": "IMD Forecasting SOP (Table 12.12)",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "category": "Very Light Rainfall",
+        "min_mm_24h": 0.1,
+        "max_mm_24h": 2.4,
+        "percentile_band": "Trace - 2.4 mm",
+        "official_source": "IMD Forecasting SOP (Table 1.5 / 12.12)",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "category": "Light Rainfall",
+        "min_mm_24h": 2.5,
+        "max_mm_24h": 15.5,
+        "percentile_band": "Up to 65th",
+        "official_source": "IMD Forecasting SOP (Table 1.5)",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "category": "Moderate Rainfall",
+        "min_mm_24h": 15.6,
+        "max_mm_24h": 64.4,
+        "percentile_band": "65th - 95th",
+        "official_source": "IMD Forecasting SOP (Table 1.5)",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "category": "Heavy Rainfall",
+        "min_mm_24h": 64.5,
+        "max_mm_24h": 115.5,
+        "percentile_band": "95th - 99th",
+        "official_source": "IMD Forecasting SOP (Table 1.5)",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "category": "Very Heavy Rainfall",
+        "min_mm_24h": 115.6,
+        "max_mm_24h": 204.4,
+        "percentile_band": "99.0 - 99.9th",
+        "official_source": "IMD Forecasting SOP (Table 1.5)",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "category": "Extremely Heavy Rainfall",
+        "min_mm_24h": 204.5,
+        "max_mm_24h": null,
+        "percentile_band": "> 99.9th",
+        "official_source": "IMD Forecasting SOP (Table 1.5)",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      }
+    ]
+  },
+  "cwc_telangana_river_thresholds": {
+    "source": "CWC Standard Operating Procedure for Flood Forecasting (sopapril2025.pdf)",
+    "document_date": "2025-04",
+    "situation_definitions": {
+      "Normal": "Water level < Warning Level",
+      "Above Normal Flood": "Warning Level <= Water level < Danger Level",
+      "Severe Flood": "Danger Level <= Water level < Highest Flood Level (HFL)",
+      "Extreme Flood": "Water level >= Highest Flood Level (HFL)"
+    },
+    "stations": [
+      {
+        "station_name": "Kaleswaram",
+        "river": "Godavari",
+        "district": "Jayashankar Bhupalpally (Bhopalpalli)",
+        "cwc_network_role": "Level Forecasting Station",
+        "warning_level": 103.5,
+        "danger_level": 104.75,
+        "hfl": 108.19,
+        "hfl_date": "2022-07-15",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "LGD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Station #139)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "Eturunagaram",
+        "river": "Godavari",
+        "district": "Mulugu",
+        "cwc_network_role": "Level Forecasting Station",
+        "warning_level": 73.33,
+        "danger_level": 75.83,
+        "hfl": 77.66,
+        "hfl_date": "1990-08-24",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "LGD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Station #140)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "Dummagudem (Dummugudem)",
+        "river": "Godavari",
+        "district": "Bhadradri Kothagudem",
+        "cwc_network_role": "Level Forecasting Station",
+        "warning_level": 53.0,
+        "danger_level": 55.0,
+        "hfl": 60.25,
+        "hfl_date": "1986-08-15",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "LGD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Station #141)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "Bhadrachalam",
+        "river": "Godavari",
+        "district": "Bhadradri Kothagudem",
+        "cwc_network_role": "Level Forecasting Station",
+        "warning_level": 45.72,
+        "danger_level": 48.77,
+        "hfl": 55.66,
+        "hfl_date": "1986-08-16",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "LGD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Station #142)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "Sirpur Town",
+        "river": "Wardha",
+        "district": "Kumuram Bheem Asifabad",
+        "cwc_network_role": "Level Forecasting Station",
+        "warning_level": 159.95,
+        "danger_level": 160.95,
+        "hfl": 162.74,
+        "hfl_date": "2023-07-29",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "WGD, Nagpur",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Station #143)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "Perur",
+        "river": "Godavari",
+        "district": "Mulugu",
+        "cwc_network_role": "Hydrological Observation Site",
+        "warning_level": 78.15,
+        "danger_level": 81.15,
+        "hfl": 87.42,
+        "hfl_date": "2006-08-15",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "UGD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Site #974)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "Mancherial",
+        "river": "Godavari",
+        "district": "Mancherial (listed Adilabad in table)",
+        "cwc_network_role": "Hydrological Observation Site",
+        "warning_level": 133.316,
+        "danger_level": 134.816,
+        "hfl": 139.136,
+        "hfl_date": "2022-07-14",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "UGD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Site #977)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "K. Agraharam",
+        "river": "Krishna",
+        "district": "Jogulamba Gadwal",
+        "cwc_network_role": "Hydrological Observation Site",
+        "warning_level": 281.0,
+        "danger_level": 282.0,
+        "hfl": 285.3,
+        "hfl_date": "2009-10-02",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "LKD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Site #981)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      },
+      {
+        "station_name": "Dameracherla",
+        "river": "Musi",
+        "district": "Nalgonda",
+        "cwc_network_role": "Hydrological Observation Site (Danger/HFL only)",
+        "warning_level": null,
+        "danger_level": 62.4,
+        "hfl": 62.5,
+        "hfl_date": "2009-10-05",
+        "unit": "m (datum per CWC site)",
+        "cwc_division": "LKD, Hyderabad",
+        "official_source": "CWC Flood Forecasting SOP (sopapril2025.pdf, Site #983)",
+        "document_date": "2025-04",
+        "verification_status": "VERIFIED_DIRECT_FROM_PDF"
+      }
+    ],
+    "telemetry_station_overlap_note": "Direct name matches with RescueNet-AI water-level stations (rwl_006 / rwl_007): []. None of the 26 tributary stations in rwl_006 or Poduttur in rwl_007 appear with verified CWC warning/danger levels in sopapril2025.pdf. Strictly NEVER transfer CWC main-stem Godavari/Wardha/Krishna thresholds onto tributary gauges."
+  }
+}

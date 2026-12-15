@@ -1,0 +1,6 @@
+# Track approved final serialized model binaries with Git LFS (~13 MB total)
+ml/models/rainfall/final_rainfall_model.joblib filter=lfs diff=lfs merge=lfs -text
+ml/models/water_level/006/*.joblib filter=lfs diff=lfs merge=lfs -text
+ml/models/water_level/007/*.joblib filter=lfs diff=lfs merge=lfs -text
+ml/models/river_discharge/*.joblib filter=lfs diff=lfs merge=lfs -text
+ml/models/imd_rainfall/*.joblib filter=lfs diff=lfs merge=lfs -text

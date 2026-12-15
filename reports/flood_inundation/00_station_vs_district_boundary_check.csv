@@ -1,0 +1,72 @@
+source,station,dataset_district,boundary_polygon_district
+Rainfall,Laknawaram lake,MULUGU,Mulugu
+Rainfall,Ramappa Lake_1,MULUGU,Mulugu
+Rainfall,Lower Manair Dam_1,KARIMNAGAR,Karimnagar
+Rainfall,Mid manair balancing reservoir,RAJANNA SIRCILLA,Rajanna Sircilla
+Rainfall,Upper Manair,RAJANNA SIRCILLA,Kamareddy
+Rainfall,Pocharam Project,MEDAK,Kamareddy
+Rainfall,Nizam Sagar project,KAMAREDDY,Kamareddy
+Rainfall,Kaddam project,NIRMAL,Adilabad
+Rainfall,Mathadivagu Project,ADILABAD,Adilabad
+Rainfall,Vattivagu Project,KUMURAM BHEEM,Kumuram Bheem Asifabad
+Rainfall,Boggulawagu,BHUPALPALLY,Jayashankar Bhupalpally
+Rainfall,Gudipally Gattu reservoir,NAGARKURNOOL,Wanaparthy
+Rainfall,Gollavagu_1,MANCHERIAL,Mancherial
+Rainfall,Kinnerasani project,BHADRADRI,Bhadradri Kothagudem
+Rainfall,Ghanpur Lake_1,BHUPALPALLY,Jayashankar Bhupalpally
+Rainfall,Yellampalli Project_1,PEDDAPALLY,Peddapalli
+Rainfall,peddavagu_1,KHAMMAM,Bhadradri Kothagudem
+Rainfall,Lanka sagar,KHAMMAM,Khammam
+Rainfall,Satnala project,ADILABAD,Adilabad
+Rainfall,Jurala Project,JOGULAMBA(GADWAL),Jogulamba Gadwal
+Rainfall,Komaram Bheem Project_1,KUMURAM BHEEM,Kumuram Bheem Asifabad
+Rainfall,Koilsagar_1,MAHBUBNAGAR,Mahabubnagar
+Rainfall,Wyra Project_1,KHAMMAM,Khammam
+Rainfall,Srirangapuram Balancing Reservoir,WANAPARTHY,Wanaparthy
+Rainfall,Sangambanda,NARAYANPET,Mahabubnagar
+Rainfall,Dindi_2,NALGONDA,Nalgonda
+Rainfall,Paleru_2,KHAMMAM,Khammam
+Rainfall,SRSP,NIRMAL,Nizamabad
+Rainfall,Dummugudem,BHADRADRI,Bhadradri Kothagudem
+Rainfall,Singur_1,SANGA REDDY,Sangareddy
+Rainfall,Nagarjuna Sagar_1,NALGONDA,
+Rainfall,AKBR,NALGONDA,Nalgonda
+Rainfall,Kondapochamma Resrvoir,SIDDIPET,Siddipet
+Rainfall,Jonnalaboguda,NAGARKURNOOL,Nagarkurnool
+Rainfall,Yellur_1,NAGARKURNOOL,Nagarkurnool
+Rainfall,PP Rao project_1,KUMURAM BHEEM,Mancherial
+Rainfall,Suddavagu_1,NIRMAL,Nirmal
+Rainfall,Kotipally Project,VIKARABAD,Vikarabad
+WL_006,Asifabad,ADILABAD,Kumuram Bheem Asifabad
+WL_006,Bayyaram,MAHABUBABAD,Mahabubabad
+WL_006,Bhutaram,BHUPALPALLY,Mulugu
+WL_006,Boggulavagu Project,BHUPALPALLY,Jayashankar Bhupalpally
+WL_006,ChinnaBellal Kadam Project,NIRMAL,Nirmal
+WL_006,Gaddenna Suddavagu,NIRMAL,Nirmal
+WL_006,Kinnerasani,BHADRADRI,Bhadradri Kothagudem
+WL_006,Koulasanala,KAMAREDDY,Kamareddy
+WL_006,Lingapalle,ADILABAD,Mancherial
+WL_006,Mallaruvagu Gourarapuvagu,BHUPALPALLY,Mulugu
+WL_006,Mandalapadu,KHAMMAM,Khammam
+WL_006,Mandamarri,MANCHERIAL,Mancherial
+WL_006,Masaipet,MEDAK,Medak
+WL_006,Mathadivagu Projecct,ADILABAD,Adilabad
+WL_006,Modikuntavagu,BHUPALPALLY,Mulugu
+WL_006,Murreduvagu,BHADRADRI,Bhadradri Kothagudem
+WL_006,Nagulapeta,JAGITYAL,Jagtial
+WL_006,Nallavagu,KAMAREDDY,Kamareddy
+WL_006,Palemvagu,BHUPALPALLY,Mulugu
+WL_006,Palwai Purushotham Rao Project,ADILABAD,Kumuram Bheem Asifabad
+WL_006,Saddarmat Barrage,NIRMAL,Nirmal
+WL_006,Shanigaram,SIDDIPET,Siddipet
+WL_006,Sri Komaram Bheem Project,ADILABAD,Kumuram Bheem Asifabad
+WL_006,Tallapaya Pogallapalli,BHADRADRI,Bhadradri Kothagudem
+WL_006,Wyra,KHAMMAM,Khammam
+WL_006,Yousufnagar,JAGITYAL,Jagtial
+WL_007,Poduttur,RANGA REDDY,Ranga Reddy
+Discharge,BAYYARAM,MAHABUBABAD,Mahabubabad
+Discharge,BUTARAM,BHUPALPALLY,Mulugu
+Discharge,MANDALAPADU,KHAMMAM,Khammam
+Discharge,MANGAPET,WARANGAL RURAL,Mulugu
+Discharge,PRODDATUR,NALGONDA,Yadadri Bhuvanagiri
+Discharge,VARDHAMANKOT,NALGONDA,Suryapet
