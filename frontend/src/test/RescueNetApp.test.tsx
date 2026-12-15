@@ -208,14 +208,16 @@ describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
     expect(screen.getByText('Step 01')).toBeInTheDocument();
     expect(screen.getByText('Step 02')).toBeInTheDocument();
     expect(screen.getByText('Step 03')).toBeInTheDocument();
+    expect(screen.getByText('Step 04')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Select Your Location' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Explore Flood Risk' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Monitor Environmental Data' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Ask the AI Assistant' })).toBeInTheDocument();
 
     const stepDirections = Array.from(container.querySelectorAll('[data-step-direction]')).map((el) =>
       el.getAttribute('data-step-direction')
     );
-    expect(stepDirections).toEqual(['left', 'right', 'left']);
+    expect(stepDirections).toEqual(['left', 'right', 'left', 'right']);
 
     expect(screen.getByRole('heading', { name: 'Explore the Platform', level: 2 })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Flood Risk Assessment' })).toBeInTheDocument();

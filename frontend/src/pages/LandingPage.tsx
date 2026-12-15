@@ -110,6 +110,14 @@ const HOW_TO_USE_STEPS = [
     description:
       'Explore rainfall, water-level and river-discharge information through clear charts and visualizations.',
   },
+  {
+    step: 'Step 04',
+    title: 'Ask the AI Assistant',
+    direction: 'right' as const,
+    icon: Bot,
+    description:
+      'Interact with the AI assistant to ask questions about flood risks, environmental conditions and your selected location. Get clear explanations and helpful information through a simple conversation.',
+  },
 ];
 
 const PLATFORM_AREAS = [
@@ -458,7 +466,7 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 4. HOW TO USE RESCUENET-AI (LEFT -> RIGHT -> LEFT Scroll Sequence) */}
+        {/* 4. HOW TO USE RESCUENET-AI (LEFT -> RIGHT -> LEFT -> RIGHT Scroll Sequence) */}
         <section
           id="how-to-use"
           aria-labelledby="heading-how-to-use"
@@ -482,7 +490,7 @@ export const LandingPage: React.FC = () => {
             </h2>
           </motion.div>
 
-          <div className="pointer-events-auto grid gap-6 md:grid-cols-3">
+          <div className="pointer-events-auto grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {HOW_TO_USE_STEPS.map(({ step, title, direction, icon: Icon, description }, idx) => (
               <SpatialCard
                 key={step}
@@ -493,7 +501,7 @@ export const LandingPage: React.FC = () => {
                 viewport={REPLAY_VIEWPORT}
                 data-step-direction={direction}
                 tiltDegrees={2}
-                className="flex h-full flex-col justify-between rounded-2xl border border-white/25 bg-[#071426]/92 p-7 shadow-[0_24px_58px_rgba(0,0,0,0.86),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl transition-colors hover:border-[#00D9FF]/55 hover:shadow-[0_24px_60px_rgba(0,217,255,0.18)]"
+                className="flex h-full flex-col justify-between rounded-2xl border border-white/25 bg-[#071426]/92 p-6 shadow-[0_24px_58px_rgba(0,0,0,0.86),inset_0_1px_0_rgba(255,255,255,0.1)] backdrop-blur-2xl transition-colors hover:border-[#00D9FF]/55 hover:shadow-[0_24px_60px_rgba(0,217,255,0.18)]"
               >
                 <div>
                   <div className="flex items-center justify-between gap-3">
