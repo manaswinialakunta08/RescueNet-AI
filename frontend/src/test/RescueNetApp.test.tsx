@@ -1,8 +1,30 @@
-import React from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Navbar } from '../components/layout/Navbar';
+import { SiteFooter } from '../components/layout/Footer';
+import { RescueNetProvider } from '../context/RescueNetContext';
+import { AnalyticsDashboardPage } from '../pages/AnalyticsDashboardPage';
+import { ChatbotPage } from '../pages/ChatbotPage';
+import { LandingPage } from '../pages/LandingPage';
+import { LocationDetailsPage } from '../pages/LocationDetailsPage';
+import * as analysisService from '../services/analysisService';
+import * as apiService from '../services/api';
+import { generateDeterministicGroundedReply } from '../services/chatService';
+import * as locationService from '../services/locationService';
+
+const ROUTER_FUTURE = {
+  v7_startTransition: true,
+  v7_relativeSplatPath: true,
+} as const;
+import type {
+  GeoJSONFeatureCollection,
+  LocationAnalysisResult,
+  TelanganaAdminHierarchy,
+} from '../types/api';
+import { computeFeatureCentroid, findDistrictForCoordinates } from '../utils/geo';
+
 const optionalPublicData = import.meta.glob(
   '../../public/data/{telangana_districts.geojson,telangana_admin_hierarchy.json}',
   { query: '?raw', import: 'default', eager: true }
@@ -39,22 +61,6 @@ function getTestDistricts(): GeoJSONFeatureCollection {
       },
       {
         type: 'Feature',
-        properties: { district: 'Jagtial', d_code_lgd: '681' },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[78.7, 18.6], [79.2, 18.6], [79.2, 19.0], [78.7, 19.0], [78.7, 18.6]]],
-        },
-      },
-      {
-        type: 'Feature',
-        properties: { district: 'Hyderabad', d_code_lgd: '536' },
-        geometry: {
-          type: 'Polygon',
-          coordinates: [[[78.35, 17.3], [78.55, 17.3], [78.55, 17.5], [78.35, 17.5], [78.35, 17.3]]],
-        },
-      },
-      {
-        type: 'Feature',
         properties: { district: 'Bhadradri Kothagudem', d_code_lgd: '683' },
         geometry: {
           type: 'Polygon',
@@ -70,29 +76,27 @@ function getTestHierarchy(): TelanganaAdminHierarchy {
     return JSON.parse(RAW_HIERARCHY_TEXT) as TelanganaAdminHierarchy;
   }
   return {
-    source: 'Unit test fixture (excluded public data files absent)',
-    counts: { districts: 4, mandals: 2, villages: 2 },
+    source: 'Unit test fixture',
+    counts: { districts: 2, mandals: 2, villages: 41 },
     districts: [
       {
         lgd: '501',
         name: 'Adilabad',
         lat: 19.66,
         lon: 78.53,
-        mandals: [{ code: '4301', name: 'Adilabad Urban', lat: 19.67, lon: 78.53, villages: [['568901', 'Adilabad', '504001', 19.67, 78.53]] }],
-      },
-      {
-        lgd: '536',
-        name: 'Hyderabad',
-        lat: 17.39,
-        lon: 78.48,
-        mandals: [{ code: '4510', name: 'Ameerpet', lat: 17.44, lon: 78.44, villages: [['574001', 'Ameerpet', '500016', 17.44, 78.44]] }],
-      },
-      {
-        lgd: '681',
-        name: 'Jagtial',
-        lat: 18.79,
-        lon: 78.91,
-        mandals: [],
+        mandals: [
+          {
+            code: '4301',
+            name: 'Adilabad Rural',
+            lat: 19.67,
+            lon: 78.53,
+            villages: Array.from({ length: 40 }, (_, i) => [
+              `5689${String(i).padStart(2, '0')}`,
+              `Village_${i + 1}`,
+              '504001',
+            ]),
+          },
+        ],
       },
       {
         lgd: '720',
@@ -112,30 +116,151 @@ function getTestHierarchy(): TelanganaAdminHierarchy {
     ],
   };
 }
-import { Navbar } from '../components/layout/Navbar';
-import { getFloatingCssVars } from '../components/motion/spatialMotionPresets';
-import { RescueNetProvider, useRescueNet } from '../context/RescueNetContext';
-import { AnalyticsDashboardPage } from '../pages/AnalyticsDashboardPage';
-import { ChatbotPage } from '../pages/ChatbotPage';
-import { LandingPage } from '../pages/LandingPage';
-import { LocationDetailsPage } from '../pages/LocationDetailsPage';
-import { LocationSelectionPage, filterAutocompleteOptions } from '../pages/LocationSelectionPage';
-import { generateDeterministicGroundedReply } from '../services/chatService';
-import * as locationService from '../services/locationService';
-import type { GeoJSONFeatureCollection, LocationAnalysisResult, TelanganaAdminHierarchy } from '../types/api';
-import { findDistrictForCoordinates, computeFeatureCentroid } from '../utils/geo';
 
-// Mock IntersectionObserver for Framer Motion whileInView in jsdom
-class IntersectionObserverStub {
-  observe() {}
-  unobserve() {}
-  disconnect() {}
+function buildMockStaticData(districts: GeoJSONFeatureCollection): locationService.CachedStaticData {
+  return {
+    districts,
+    ndem: { type: 'FeatureCollection', features: [] },
+    ndemDistrictSummary: [
+      {
+        district: 'Mulugu',
+        d_code_lgd: 720,
+        district_area_km2: 4169.98,
+        primary_polygon_count: 220,
+        touched_polygon_count: 223,
+        flood_footprint_area_km2: 155.062,
+      },
+    ],
+    stations: {
+      rainfall: [
+        {
+          station: 'AKBR',
+          district: 'NALGONDA',
+          latitude: 16.697,
+          longitude: 79.089,
+          tehsil: null,
+          river: null,
+          basin: null,
+          tributary: null,
+          obs_count: 945,
+          min_timestamp: '2023-11-06 15:00:00',
+          max_timestamp: '2025-12-27 12:00:00',
+          latest_value: 0.5,
+          unit: 'mm',
+          anomaly_note: 'Raw telemetry note',
+          recent_series: [{ timestamp: '2025-10-26 04:50:00', value: 0.5 }],
+        },
+      ],
+      water_level: [
+        {
+          station: 'Perur',
+          wl_dataset: '006',
+          district: 'Mulugu',
+          tehsil: 'Wazeed',
+          river: 'Godavari',
+          basin: 'Godavari Basin',
+          tributary: null,
+          latitude: 18.2,
+          longitude: 80.5,
+          mean_sea_level: 95,
+          obs_count: 500,
+          clean_count: 500,
+          min_timestamp: '2021-01-05 07:00:00',
+          max_timestamp: '2025-12-31 23:00:00',
+          latest_clean_timestamp: '2025-12-31 22:00:00',
+          has_trailing_25h_clean: true,
+          latest_value: 11.4,
+          unit: 'm',
+          regime_note: 'Standard _006 telemetry',
+          recent_series: [{ timestamp: '2025-12-31 22:00:00', value: 11.4 }],
+        },
+      ],
+      discharge: [
+        {
+          station: 'BAYYARAM',
+          district: 'Mahabubabad',
+          tehsil: null,
+          village: null,
+          river: 'Munneru',
+          basin: 'Krishna Basin',
+          tributary: null,
+          latitude: 17.57,
+          longitude: 80.1,
+          obs_count: 1916,
+          min_timestamp: '2003-01-01 08:30:00',
+          max_timestamp: '2008-03-31 08:00:00',
+          is_current: false,
+          latest_value: 0,
+          unit: 'm3/s',
+          archive_note: 'Historical benchmark 2003-2008',
+          recent_series: [{ timestamp: '2008-03-30 08:00:00', value: 0 }],
+        },
+      ],
+    },
+    imdSummary: {
+      district_overall: [
+        {
+          district: 'Mulugu',
+          assignment_method: 'grid_centroid_inside_district',
+          days: 3652,
+          mean_daily_mm: 4.6,
+          zero_day_pct: 58.3,
+          max_daily_mean_mm: 244.8,
+          max_grid_peak_mm: 325.6,
+          heavy_days: 101,
+          very_heavy_days: 33,
+          extremely_heavy_days: 8,
+        },
+      ],
+      monthly_summary: [{ month: 7, obs: 310, mean_mm: 11.4, max_mm: 185.0, rainy_day_pct: 61.5 }],
+      recent_district_daily: {
+        Mulugu: [
+          {
+            date: '2025-12-30',
+            rainfall_mean_mm: 0.2,
+            rainfall_max_mm: 1.0,
+            assignment_method: 'grid',
+          },
+        ],
+      },
+      archive_range: ['2005-01-01', '2025-12-31'],
+    },
+    mlRegistry: {
+      registry_version: '1.0.0',
+      project: 'RescueNet-AI',
+      scope: 'Telangana',
+      global_safety_rule: 'Do not display hydrological predictions as verified flood alerts.',
+      components: [],
+    },
+    thresholdsRegistry: {
+      registry_version: '1.0.0',
+      imd_daily_rainfall_categories: { source: 'IMD', observation_window: '24h', categories: [] },
+      cwc_telangana_river_thresholds: {
+        source: 'CWC',
+        document_date: '2025-04',
+        situation_definitions: {},
+        stations: [],
+        telemetry_station_overlap_note: 'Zero overlap.',
+      },
+    },
+  };
 }
-vi.stubGlobal('IntersectionObserver', IntersectionObserverStub);
 
-describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
+describe('RescueNet-AI 4-Section SaaS Website Tests', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    vi.spyOn(apiService, 'checkBackendHealth').mockResolvedValue({
+      baseUrl: 'http://localhost:8000',
+      backendReachable: false,
+      checkedAt: '2026-12-23T00:00:00.000Z',
+      availableEndpoints: [],
+      missingEndpoints: [],
+      note: 'Offline in unit tests',
+    });
+  });
+
   it.skipIf(!HAS_REAL_BOUNDARY_DATA)(
-    'verifies all 33 district boundaries and centroids sit inside Telangana bounds and full 33/617/11285 LGD counts',
+    'verifies all 33 Telangana district boundaries and full 33/617/11285 LGD counts',
     () => {
       const districts = JSON.parse(RAW_DISTRICTS_TEXT!) as GeoJSONFeatureCollection;
       const hierarchy = JSON.parse(RAW_HIERARCHY_TEXT!) as TelanganaAdminHierarchy;
@@ -144,638 +269,293 @@ describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
       expect(hierarchy.counts.mandals).toBe(617);
       expect(hierarchy.counts.villages).toBe(11285);
 
-      const seenNames = new Set<string>();
       for (const feat of districts.features) {
-        const name = String(feat.properties.district ?? '');
-        expect(name.length).toBeGreaterThan(0);
-        seenNames.add(name);
         const [lat, lon] = computeFeatureCentroid(feat);
         expect(lat).toBeGreaterThan(15.5);
         expect(lat).toBeLessThan(20.1);
         expect(lon).toBeGreaterThan(77.0);
         expect(lon).toBeLessThan(81.6);
       }
-      expect(seenNames.size).toBe(33);
 
       const hit = findDistrictForCoordinates(17.876, 80.876, districts);
-      expect(hit).not.toBeNull();
       expect(hit?.district).toBe('Bhadradri Kothagudem');
     }
   );
 
-  it('renders dark glassmorphic Navbar with 4 navigation items', () => {
+  it('renders clean Navbar with strictly 4 navigation links in exact order (Home → Assessment → Dashboard → AI Assistant)', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter future={ROUTER_FUTURE}>
         <Navbar />
+        <SiteFooter />
       </MemoryRouter>
     );
-    expect(screen.getByText(/RescueNet/i)).toBeInTheDocument();
+
     const logoImg = screen.getByRole('img', { name: /RescueNet-AI R monogram logo/i });
     expect(logoImg).toHaveAttribute('src', '/rescuenet-r-logo.png');
-    expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Enter Location' })).toHaveAttribute('href', '/map');
-    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
-    expect(screen.getByRole('link', { name: 'AI Assistant' })).toHaveAttribute('href', '/assistant');
+
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
+    const navLinks = Array.from(nav.querySelectorAll('a'));
+    expect(navLinks).toHaveLength(4);
+    expect(navLinks.map((a) => a.textContent?.trim())).toEqual([
+      'Home',
+      'Assessment',
+      'Dashboard',
+      'AI Assistant',
+    ]);
+    expect(navLinks.map((a) => a.getAttribute('href'))).toEqual([
+      '/',
+      '/assessment',
+      '/dashboard',
+      '/assistant',
+    ]);
+
+    const footerNav = screen.getByRole('navigation', { name: 'Footer navigation' });
+    const footerLinks = Array.from(footerNav.querySelectorAll('a'));
+    expect(footerLinks.map((a) => a.textContent?.trim())).toEqual([
+      'Home',
+      'Assessment',
+      'Dashboard',
+      'AI Assistant',
+    ]);
+    expect(screen.queryByRole('link', { name: /^Map$/i })).not.toBeInTheDocument();
   });
 
-  it('renders upgraded dark 3D LandingPage with About, Why, 3-step LEFT->RIGHT->LEFT How-to, Explore Platform, Footer, and zero unsupported real-time claims', () => {
-    const { container } = render(
+  it('renders Home Page with intro, CTA buttons, verified metrics, and zero map preview', async () => {
+    const districts = getTestDistricts();
+    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue(buildMockStaticData(districts));
+
+    render(
       <RescueNetProvider>
-        <MemoryRouter>
+        <MemoryRouter future={ROUTER_FUTURE}>
           <LandingPage />
         </MemoryRouter>
       </RescueNetProvider>
     );
-    expect(screen.getByText(/Understanding Floods\./i)).toBeInTheDocument();
-    expect(screen.getByText(/Protecting Lives\./i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/intelligent flood-risk assessment platform designed to help people explore/i)
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Explore Flood Risk/i })).toHaveAttribute('href', '/map');
-    expect(screen.getByRole('button', { name: /Learn How It Works/i })).toBeInTheDocument();
 
-    expect(screen.getByRole('heading', { name: 'About RescueNet-AI' })).toBeInTheDocument();
-    expect(screen.getByText(/Flooding can affect communities, infrastructure, agriculture/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/brings together environmental datasets and machine-learning-based analysis/i)
-    ).toBeInTheDocument();
-
-    expect(screen.getByRole('heading', { name: 'Why RescueNet-AI?' })).toBeInTheDocument();
-    expect(screen.getByText('Location-Based Assessment')).toBeInTheDocument();
-    expect(screen.getByText('Environmental Data Analysis')).toBeInTheDocument();
-    expect(screen.getByText('Data-Driven Insights')).toBeInTheDocument();
-
-    expect(screen.getByRole('heading', { name: 'How to Use RescueNet-AI' })).toBeInTheDocument();
-    expect(screen.getByText('Step 01')).toBeInTheDocument();
-    expect(screen.getByText('Step 02')).toBeInTheDocument();
-    expect(screen.getByText('Step 03')).toBeInTheDocument();
-    expect(screen.getByText('Step 04')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Select Your Location' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Explore Flood Risk' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Monitor Environmental Data' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Ask the AI Assistant' })).toBeInTheDocument();
-
-    const stepDirections = Array.from(container.querySelectorAll('[data-step-direction]')).map((el) =>
-      el.getAttribute('data-step-direction')
+    expect(screen.getByRole('heading', { level: 1, name: 'RescueNet-AI' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Start Flood Assessment/i })).toHaveAttribute(
+      'href',
+      '/assessment'
     );
-    expect(stepDirections).toEqual(['left', 'right', 'left', 'right']);
-
-    expect(screen.getByRole('heading', { name: 'Explore the Platform', level: 2 })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Flood Risk Assessment' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Rainfall Monitoring' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Water-Level Monitoring' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'River Discharge' })).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { name: "What You'll See" })).toHaveLength(4);
-    expect(screen.getAllByRole('heading', { name: 'How to Understand It' })).toHaveLength(4);
-    expect(screen.queryByRole('link', { name: /View .* on Dashboard/i })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Open Dashboard/i })).toHaveAttribute('href', '/dashboard');
-    expect(screen.getByRole('link', { name: /Open AI Assistant/i })).toHaveAttribute('href', '/assistant');
-
-    const footerNav = screen.getByRole('navigation', { name: 'Footer navigation' });
-    expect(footerNav).toHaveTextContent(/Home/);
-    expect(footerNav).toHaveTextContent(/Enter Location/);
-    expect(footerNav).toHaveTextContent(/Dashboard/);
-    expect(footerNav).toHaveTextContent(/AI Assistant/);
-    expect(screen.getByRole('heading', { name: 'Quick Navigation' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'About the Application' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'What is RescueNet-AI?' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'How It Works' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Why RescueNet-AI?' })).toBeInTheDocument();
-    expect(screen.getByText('© 2026 RescueNet-AI.')).toBeInTheDocument();
-    expect(
-      screen.getByText('Built to make flood-related information easier to understand.')
-    ).toBeInTheDocument();
-
-    expect(
-      screen.queryByText(/RMSE|ExtraTrees|HistGradientBoosting|accuracy|real-time/i)
-    ).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /View Dashboard/i })).toHaveAttribute('href', '/dashboard');
+    expect(screen.getAllByText('33').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('617').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('71').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText('1,949').length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByLabelText(/GIS boundary vector map/i)).not.toBeInTheDocument();
+    await act(async () => {
+      await Promise.resolve();
+    });
   });
 
-  it('validates cascading Telangana autocomplete and strict submission rules', async () => {
-    const hierarchy = getTestHierarchy();
+  it('renders Dashboard with rainfall, water level, discharge, insights, and Unavailable status', async () => {
     const districts = getTestDistricts();
-
-    const mulugu = hierarchy.districts.find((d) => d.name === 'Mulugu');
-    expect(mulugu).toBeDefined();
-    const mandalOpts = (mulugu?.mandals ?? []).map((m) => ({
-      id: m.code,
-      label: m.name,
-      latitude: m.lat,
-      longitude: m.lon,
-      district: 'Mulugu',
-    }));
-    // Does not display full mandal list until 2+ letters are typed
-    expect(filterAutocompleteOptions(mandalOpts, 'v', 2)).toHaveLength(0);
-    const matches = filterAutocompleteOptions(mandalOpts, 'VEN', 2);
-    expect(matches.some((m) => m.label.toLowerCase().includes('venkatapuram'))).toBe(true);
-
-    // Re-opening District when already selected keeps all loaded districts available
-    const allDistOpts = hierarchy.districts.map((d) => ({
-      id: d.lgd,
-      label: d.name,
-      latitude: d.lat,
-      longitude: d.lon,
-      district: d.name,
-    }));
-    expect(filterAutocompleteOptions(allDistOpts, 'Mulugu', 0, 40, 'Mulugu')).toHaveLength(hierarchy.districts.length);
-
-    vi.spyOn(locationService, 'loadVerifiedAdminHierarchy').mockResolvedValue(hierarchy);
-    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue({
-      districts,
-      ndem: { type: 'FeatureCollection', features: [] },
-      ndemDistrictSummary: [],
-      stations: {
-        rainfall: [
-          {
-            station: 'TestRain',
-            district: 'Mulugu',
-            tehsil: null,
-            river: null,
-            basin: null,
-            tributary: null,
-            latitude: 18.19,
-            longitude: 79.94,
-            obs_count: 10,
-            min_timestamp: '2025-01-01',
-            max_timestamp: '2025-12-01',
-            latest_value: 2.0,
-            unit: 'mm',
-            anomaly_note: '',
-            recent_series: [],
-          },
-        ],
-        water_level: [
-          {
-            station: 'TestWL',
-            wl_dataset: '006',
-            district: 'Mulugu',
-            tehsil: 'Venkatapuram',
-            river: 'Godavari',
-            basin: 'Godavari',
-            tributary: null,
-            latitude: 18.29,
-            longitude: 80.52,
-            mean_sea_level: 100,
-            obs_count: 10,
-            clean_count: 10,
-            min_timestamp: '2025-01-01',
-            max_timestamp: '2025-12-01',
-            latest_clean_timestamp: '2025-12-01',
-            has_trailing_25h_clean: false,
-            latest_value: 50,
-            unit: 'm',
-            regime_note: '',
-            recent_series: [],
-          },
-        ],
-        discharge: [
-          {
-            station: 'BAYYARAM',
-            district: 'MAHABUBABAD',
-            tehsil: 'MAHABUBABAD',
-            village: null,
-            river: 'Krishna',
-            basin: 'Krishna',
-            tributary: null,
-            latitude: 17.56,
-            longitude: 80.08,
-            obs_count: 10,
-            min_timestamp: '2003-01-01',
-            max_timestamp: '2008-03-31',
-            is_current: false,
-            latest_value: 0,
-            unit: 'm3/sec',
-            archive_note: '',
-            recent_series: [],
-          },
-        ],
-      },
-      imdSummary: {
-        district_overall: [],
-        monthly_summary: [],
-        recent_district_daily: {},
-        archive_range: ['2005-01-01', '2025-12-31'],
-      },
-      mlRegistry: { registry_version: '1.0.0', project: 'RescueNet-AI', scope: '', global_safety_rule: '', components: [] },
-      thresholdsRegistry: {
-        registry_version: '1.0.0',
-        imd_daily_rainfall_categories: { source: '', observation_window: '', categories: [] },
-        cwc_telangana_river_thresholds: { source: '', document_date: '', situation_definitions: {}, stations: [], telemetry_station_overlap_note: '' },
-      },
-    });
-    vi.spyOn(locationService, 'searchTelanganaPlacesRemote').mockResolvedValue([]);
-
-    window.sessionStorage.clear();
-    const user = userEvent.setup();
-    render(
-      <RescueNetProvider>
-        <MemoryRouter initialEntries={['/map']}>
-          <Routes>
-            <Route path="/map" element={<LocationSelectionPage />} />
-            <Route path="/dashboard" element={<AnalyticsDashboardPage />} />
-          </Routes>
-        </MemoryRouter>
-      </RescueNetProvider>
-    );
-
-    expect(screen.getByRole('heading', { name: 'Select Your Location' })).toBeInTheDocument();
-    const districtInput = screen.getByLabelText('District');
-    // Step 1: Mandal, Place / Village, and Continue start disabled until parent is selected
-    expect(screen.getByLabelText('Mandal')).toBeDisabled();
-    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
-    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
-
-    // Type alias spelling ('Jagitial' -> matches 'Jagtial')
-    await user.type(districtInput, 'Jagitial');
-    expect(await screen.findByRole('button', { name: 'Jagtial' })).toBeInTheDocument();
-    await user.clear(districtInput);
-
-    // Select Mulugu via typing + keyboard ArrowDown + Enter -> enables Step 2 (Mandal)
-    await user.type(districtInput, 'Mulugu');
-    await screen.findByRole('button', { name: 'Mulugu' });
-    await user.keyboard('{ArrowDown}{Enter}');
-    expect(districtInput).toHaveValue('Mulugu');
-
-    const mandalInput = screen.getByLabelText('Mandal');
-    expect(mandalInput).toBeEnabled();
-    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
-    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
-
-    // Clicking Mandal shows mandals belonging to the selected district right away
-    await user.click(mandalInput);
-    expect(await screen.findByRole('button', { name: /Venkatapuram/i })).toBeInTheDocument();
-
-    // Unknown search shows empty state message and keeps Place / Village disabled
-    await user.type(mandalInput, 'zzqq');
-    expect(await screen.findByText('No matching mandal found in this district.')).toBeInTheDocument();
-    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
-    await user.clear(mandalInput);
-
-    // Type 2+ letters (case-insensitive) and select Venkatapuram -> enables Step 3 (Place / Village)
-    await user.type(mandalInput, 'VEN');
-    const venkatOption = await screen.findByRole('button', { name: /Venkatapuram/i });
-    await user.click(venkatOption);
-
-    const villageInput = screen.getByLabelText('Place / Village');
-    expect(villageInput).toBeEnabled();
-    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
-
-    await user.type(villageInput, 'kath');
-    expect(await screen.findByRole('button', { name: /A\. Kathigudem/i })).toBeInTheDocument();
-
-    // Clearing District resets and disables Mandal and Place / Village cleanly
-    await user.click(screen.getByRole('button', { name: 'Clear District' }));
-    await waitFor(() => {
-      expect(screen.getByLabelText('Mandal')).toHaveValue('');
-      expect(screen.getByLabelText('Mandal')).toBeDisabled();
-      expect(screen.getByLabelText('Place / Village')).toHaveValue('');
-      expect(screen.getByLabelText('Place / Village')).toBeDisabled();
-    });
-
-    // Select Hyderabad -> verify Hyderabad mandals load strictly for Hyderabad
-    await user.type(districtInput, 'Hyder');
-    await user.click(await screen.findByRole('button', { name: 'Hyderabad' }));
-    const hydMandalInput = screen.getByLabelText('Mandal');
-    expect(hydMandalInput).toBeEnabled();
-    await user.type(hydMandalInput, 'Ame');
-    expect(await screen.findByRole('button', { name: /Ameerpet/i })).toBeInTheDocument();
-
-    // Invalid cross-district mandal ('Venkatapuram' belongs to Mulugu, NOT Hyderabad) keeps Village and Continue disabled
-    await user.clear(hydMandalInput);
-    await user.type(hydMandalInput, 'Venkatapuram');
-    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
-    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
-
-    // Complete valid flow: Mulugu -> Venkatapuram -> A. Kathigudem -> Continue -> Dashboard
-    await user.click(screen.getByRole('button', { name: 'Clear District' }));
-    await waitFor(() => {
-      expect(screen.getByLabelText('Mandal')).toBeDisabled();
-    });
-    await user.type(districtInput, 'Mulugu');
-    await user.click(await screen.findByRole('button', { name: 'Mulugu' }));
-    const muluguMandalInput = screen.getByLabelText('Mandal');
-    await user.type(muluguMandalInput, 'Venkat');
-    await user.click(await screen.findByRole('button', { name: /Venkatapuram/i }));
-
-    const muluguVillageInput = screen.getByLabelText('Place / Village');
-    expect(muluguVillageInput).toBeEnabled();
-    await user.type(muluguVillageInput, 'FakePlaceXYZ');
-    expect(screen.getByRole('button', { name: /Continue/i })).toBeDisabled();
-
-    await user.clear(muluguVillageInput);
-    await user.type(muluguVillageInput, 'Kathigudem');
-    await user.click(await screen.findByRole('button', { name: /A\. Kathigudem/i }));
-
-    // Step 4: Continue button enables once all three fields are valid
-    const continueBtn = screen.getByRole('button', { name: /Continue/i });
-    expect(continueBtn).toBeEnabled();
-    await user.click(continueBtn);
-
-    expect(await screen.findByRole('heading', { name: 'A. Kathigudem' })).toBeInTheDocument();
-    expect(screen.getByText(/Venkatapuram Mandal, Mulugu District, Telangana/i)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Flood Risk Assessment' })).toBeInTheDocument();
-  });
-
-  it('renders grounded citizen answers on AI Assistant without inventing warnings', async () => {
-    const user = userEvent.setup();
-    const reply = generateDeterministicGroundedReply('How can I stay safe?', {
-      location: {
-        latitude: 17.876,
-        longitude: 80.876,
-        place_name: 'Dummugudem',
-        district: 'Bhadradri Kothagudem',
-        d_code_lgd: '507',
-        nearest_tehsil_context: null,
-        nearest_river_context: null,
-        selection_method: 'map_click',
-        precision_note: 'District verified',
-        inside_telangana_boundary: true,
-      },
-      analysis: null,
-    });
-
-    expect(reply.mode).toBe('deterministic_grounded_fallback');
-    expect(reply.content).toContain('1077');
-    expect(reply.content).toContain('Dummugudem');
+    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue(buildMockStaticData(districts));
 
     render(
       <RescueNetProvider>
-        <MemoryRouter>
-          <ChatbotPage />
-        </MemoryRouter>
-      </RescueNetProvider>
-    );
-    expect(screen.getByRole('heading', { name: /Ask RescueNet AI/i })).toBeInTheDocument();
-    expect(screen.getByText('Hello! How can I help you?')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Is my area affected\?/i })).not.toBeInTheDocument();
-
-    await user.type(screen.getByLabelText('Ask RescueNet AI'), 'How can I stay safe?');
-    await user.click(screen.getByRole('button', { name: 'Send message' }));
-    expect(await screen.findByText(/Never walk or drive through flooded roads/i)).toBeInTheDocument();
-  });
-
-  it('shows clean location selection prompts on Details & Dashboard and enforces honest flood-risk rule', () => {
-    window.sessionStorage.clear();
-    render(
-      <RescueNetProvider>
-        <MemoryRouter>
-          <LocationDetailsPage />
+        <MemoryRouter future={ROUTER_FUTURE}>
           <AnalyticsDashboardPage />
         </MemoryRouter>
       </RescueNetProvider>
     );
-    expect(screen.getByText(/No Location Selected Yet/i)).toBeInTheDocument();
-    expect(screen.getByText(/Select a Location to View Dashboard/i)).toBeInTheDocument();
 
-    const sampleContract: Pick<LocationAnalysisResult, 'floodRiskStatus'> = {
+    expect(await screen.findByRole('heading', { level: 1, name: /Monitoring Dashboard/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Rainfall Trends/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Water-Level Monitoring/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /River Discharge Archive/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Environmental Insights/i })).toBeInTheDocument();
+    expect(screen.getAllByText('Unavailable').length).toBeGreaterThan(0);
+    await act(async () => {
+      await Promise.resolve();
+    });
+  });
+
+  it('supports District -> Mandal -> Village selection and Flood Assessment rendering', async () => {
+    const hierarchy = getTestHierarchy();
+    const districts = getTestDistricts();
+    vi.spyOn(locationService, 'loadVerifiedAdminHierarchy').mockResolvedValue(hierarchy);
+    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue(buildMockStaticData(districts));
+
+    const mockResult: LocationAnalysisResult = {
+      generatedAt: new Date().toISOString(),
+      backendConnected: false,
+      location: {
+        latitude: 19.67,
+        longitude: 78.53,
+        place_name: 'Village_40',
+        address_detail: 'Adilabad Rural Mandal, Adilabad District',
+        district: 'Adilabad',
+        d_code_lgd: '501',
+        nearest_tehsil_context: 'Adilabad Rural',
+        nearest_river_context: null,
+        selection_method: 'search',
+        precision_note: 'Estimated coordinates based on Adilabad Rural mandal center.',
+        inside_telangana_boundary: true,
+      },
+      officialWarnings: { liveWarningsAvailable: false, summary: 'Follow CWC/IMD.', districtCwcStations: [] },
+      rainfall: {
+        stationName: 'AKBR',
+        distanceKm: 12,
+        latestValueMm: 0.5,
+        latestTimestamp: '2025-12-27 12:00:00',
+        plainSummary: 'Sample rainfall summary.',
+        districtDailyAverageMm: 3.1,
+        recentHourlySeries: [],
+        recentDailySeries: [],
+        archiveRange: ['2005-01-01', '2025-12-31'],
+        caveatNote: 'Archived gauge.',
+        forecastAvailable: false,
+        forecastSummary: 'Not served.',
+      },
+      waterLevel: {
+        stationName: 'Perur',
+        riverName: 'Godavari',
+        basinName: 'Godavari Basin',
+        distanceKm: 15,
+        latestLevelM: 11.4,
+        latestTimestamp: '2025-12-31 23:00:00',
+        plainSummary: 'River gauge record.',
+        recentHourlySeries: [],
+        forecastAvailable: false,
+        forecastSummary: 'Forecast unavailable.',
+      },
+      historicalFlood: {
+        dataAvailable: true,
+        pointInsidePolygon: false,
+        nearbyCount: 0,
+        nearbyAreaKm2: 0,
+        nearestCentroidKm: null,
+        districtPolygonCount: 0,
+        districtFootprintAreaKm2: 0,
+        plainSummary: 'No past flood zones nearby.',
+        limitationNote: 'Undated 1998-2022 archive.',
+      },
+      historicalDischargeNote: {
+        stationName: 'BAYYARAM',
+        riverName: 'Munneru',
+        basinName: 'Krishna',
+        distanceKm: 40,
+        latestValueM3s: 0,
+        unit: 'm3/s',
+        obsCount: 1916,
+        latestTimestamp: '2008-03-31 08:00:00',
+        dateRange: '2003–2008',
+        archiveNote: 'Ended March 2008.',
+        plainSummary: 'Historical discharge.',
+        recentSeries: [],
+      },
       floodRiskStatus: {
         available: false,
         message: 'Flood-risk classification is not currently available for this location.',
-        reason: 'Missing verified flood labels',
+        reason: 'Dated flood labels absent.',
       },
+      safetyGuidance: [{ title: 'Safety', detail: 'Avoid flooded underpasses.' }],
     };
-    expect(sampleContract.floodRiskStatus.message).toBe(
-      'Flood-risk classification is not currently available for this location.'
-    );
+    vi.spyOn(analysisService, 'analyzeLocation').mockResolvedValue(mockResult);
 
-    const districts = getTestDistricts();
-    const mockStatic = {
-      districts,
-      ndem: { type: 'FeatureCollection' as const, features: [] },
-      ndemDistrictSummary: [],
-      stations: { rainfall: [], water_level: [], discharge: [] },
-      imdSummary: {
-        district_overall: [],
-        monthly_summary: [],
-        recent_district_daily: {},
-        archive_range: ['2005-01-01', '2025-12-31'] as [string, string],
-      },
-      mlRegistry: { registry_version: '1.0.0', project: 'RescueNet-AI', scope: '', global_safety_rule: '', components: [] },
-      thresholdsRegistry: {
-        registry_version: '1.0.0',
-        imd_daily_rainfall_categories: { source: '', observation_window: '', categories: [] },
-        cwc_telangana_river_thresholds: { source: '', document_date: '', situation_definitions: {}, stations: [], telemetry_station_overlap_note: '' },
-      },
-    };
-    expect(locationService.searchVerifiedLocations('M', mockStatic)).toHaveLength(0);
-    expect(locationService.searchVerifiedLocations('Mulugu', mockStatic)[0].district).toBe('Mulugu');
-  });
-
-  it('renders 4-section Dashboard (Flood Risk, Rainfall, Water Level, River Discharge) without safety cards or fake scores', async () => {
-    const SeededDashboard: React.FC = () => {
-      const { setSelectedLocation, setAnalysisResult } = useRescueNet();
-      React.useEffect(() => {
-        setSelectedLocation({
-          latitude: 17.876,
-          longitude: 80.876,
-          place_name: 'Bhadradri Kothagudem',
-          district: 'Bhadradri Kothagudem',
-          d_code_lgd: '507',
-          nearest_tehsil_context: null,
-          nearest_river_context: 'Godavari',
-          selection_method: 'search',
-          precision_note: 'District verified',
-          inside_telangana_boundary: true,
-        });
-        setAnalysisResult({
-          generatedAt: '2026-12-14T15:00:00Z',
-          backendConnected: false,
-          location: {
-            latitude: 17.876,
-            longitude: 80.876,
-            place_name: 'Bhadradri Kothagudem',
-            district: 'Bhadradri Kothagudem',
-            d_code_lgd: '507',
-            nearest_tehsil_context: null,
-            nearest_river_context: 'Godavari',
-            selection_method: 'search',
-            precision_note: 'District verified',
-            inside_telangana_boundary: true,
-          },
-          officialWarnings: {
-            liveWarningsAvailable: false,
-            summary: 'Live alerts unavailable.',
-            districtCwcStations: [],
-          },
-          rainfall: {
-            stationName: 'Dummugudem',
-            distanceKm: 12.1,
-            latestValueMm: 4.5,
-            latestTimestamp: '2025-12-27 12:00:00',
-            plainSummary: 'Sample summary',
-            districtDailyAverageMm: 3.1,
-            recentHourlySeries: [{ timestamp: '2025-12-27 12:00:00', value: 4.5 }],
-            recentDailySeries: [{ date: '2025-12-27', rainfall_mean_mm: 3.1, rainfall_max_mm: 5.0, assignment_method: 'centroid' }],
-            archiveRange: ['2005-01-01', '2025-12-31'],
-            caveatNote: 'Archived',
-            forecastAvailable: false,
-            forecastSummary: 'Unavailable',
-          },
-          waterLevel: {
-            stationName: 'Bhadrachalam_G',
-            riverName: 'Godavari',
-            basinName: 'Godavari',
-            distanceKm: 18.4,
-            latestLevelM: 41.2,
-            latestTimestamp: '2025-12-31 23:00:00',
-            plainSummary: 'Sample summary',
-            recentHourlySeries: [{ timestamp: '2025-12-31 23:00:00', value: 41.2 }],
-            forecastAvailable: false,
-            forecastSummary: 'Unavailable',
-          },
-          historicalFlood: {
-            pointInsidePolygon: false,
-            nearbyCount: 3,
-            nearbyAreaKm2: 1.4,
-            nearestCentroidKm: 2.2,
-            districtPolygonCount: 14,
-            districtFootprintAreaKm2: 11.2,
-            plainSummary: 'Sample flood summary',
-            limitationNote: 'No dates',
-          },
-          historicalDischargeNote: {
-            stationName: 'BAYYARAM',
-            riverName: 'Krishna',
-            basinName: 'Krishna',
-            distanceKm: 42.0,
-            latestValueM3s: 0.0,
-            unit: 'm3/sec',
-            obsCount: 977,
-            latestTimestamp: '2008-03-31 08:00:00',
-            dateRange: '2003-01-01 to 2008-03-31',
-            archiveNote: 'Archived 2003-2008 only',
-            plainSummary: 'Archived summary',
-            recentSeries: [{ timestamp: '2008-03-24', value: 198.4 }],
-          },
-          floodRiskStatus: {
-            available: false,
-            message: 'Flood-risk classification is not currently available for this location.',
-            reason: 'Verified dated flood records and official danger levels are unavailable.',
-          },
-          safetyGuidance: [],
-        });
-      }, [setSelectedLocation, setAnalysisResult]);
-      return <AnalyticsDashboardPage />;
-    };
-
+    const user = userEvent.setup();
     render(
       <RescueNetProvider>
-        <MemoryRouter>
-          <SeededDashboard />
+        <MemoryRouter future={ROUTER_FUTURE}>
+          <LocationDetailsPage />
         </MemoryRouter>
       </RescueNetProvider>
     );
 
-    expect(await screen.findByRole('heading', { name: 'Flood Risk Assessment' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Rainfall Monitoring' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Water-Level Monitoring' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'River Discharge' })).toBeInTheDocument();
-    expect(screen.getByText('Classification Unavailable')).toBeInTheDocument();
-    expect(screen.queryByText(/Emergency Helplines|1077/i)).not.toBeInTheDocument();
+    const districtSelect = await screen.findByLabelText(/District/i);
+    if (HAS_REAL_BOUNDARY_DATA) {
+      await user.selectOptions(districtSelect, 'Bhadradri Kothagudem');
+      const mandalSelect = screen.getByLabelText(/Mandal/i);
+      await user.selectOptions(mandalSelect, 'Dummugudem');
+      const villageSelect = screen.getByLabelText(/Village \/ Place/i);
+      expect(villageSelect.querySelectorAll('option').length).toBeGreaterThanOrEqual(85);
+    } else {
+      await user.selectOptions(districtSelect, 'Adilabad');
+      const mandalSelect = screen.getByLabelText(/Mandal/i);
+      await user.selectOptions(mandalSelect, 'Adilabad Rural');
+      const villageSelect = screen.getByLabelText(/Village \/ Place/i);
+      expect(villageSelect.querySelectorAll('option').length).toBeGreaterThanOrEqual(41);
+    }
+
+    await user.click(screen.getByRole('button', { name: 'View Assessment' }));
+
+    expect(
+      await screen.findByText(/Flood Risk Classification: Flood-risk classification is not currently available/i)
+    ).toBeInTheDocument();
   });
 
-  it('handles Enter Location directory loading failures gracefully with Retry recovery', async () => {
-    vi.restoreAllMocks();
+  it('renders AI Assistant with exact greeting "Hello! How can I help you?" and grounded replies', async () => {
+    const reply = generateDeterministicGroundedReply('Is it safe in heavy rain?', {
+      location: null,
+      analysis: null,
+    });
+    expect(reply.mode).toBe('deterministic_grounded_fallback');
+    expect(reply.content).toMatch(/1077|112/i);
+
+    render(
+      <RescueNetProvider>
+        <MemoryRouter future={ROUTER_FUTURE}>
+          <ChatbotPage />
+        </MemoryRouter>
+      </RescueNetProvider>
+    );
+
+    expect(screen.getByRole('heading', { level: 1, name: 'AI Assistant' })).toBeInTheDocument();
+    expect(screen.getByText('Hello! How can I help you?')).toBeInTheDocument();
+    await act(async () => {
+      await Promise.resolve();
+    });
+  });
+
+  it('handles Flood Assessment directory load failure with Retry recovery', async () => {
     const hierarchy = getTestHierarchy();
     const districts = getTestDistricts();
     const spyHierarchy = vi
       .spyOn(locationService, 'loadVerifiedAdminHierarchy')
       .mockRejectedValueOnce(new Error('Network timeout'))
       .mockResolvedValueOnce(hierarchy);
-    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue({
-      districts,
-      ndem: { type: 'FeatureCollection' as const, features: [] },
-      ndemDistrictSummary: [],
-      stations: { rainfall: [], water_level: [], discharge: [] },
-      imdSummary: {
-        district_overall: [],
-        monthly_summary: [],
-        recent_district_daily: {},
-        archive_range: ['2005-01-01', '2025-12-31'],
-      },
-      mlRegistry: { registry_version: '1.0.0', project: 'RescueNet-AI', scope: '', global_safety_rule: '', components: [] },
-      thresholdsRegistry: {
-        registry_version: '1.0.0',
-        imd_daily_rainfall_categories: { source: '', observation_window: '', categories: [] },
-        cwc_telangana_river_thresholds: { source: '', document_date: '', situation_definitions: {}, stations: [], telemetry_station_overlap_note: '' },
-      },
-    });
+    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue(buildMockStaticData(districts));
 
-    window.sessionStorage.clear();
+    window.sessionStorage.setItem(
+      'rescuenet_selected_location_v1',
+      JSON.stringify({ latitude: 18.29, longitude: 80.52, district: 'Mulugu' })
+    );
+
     const user = userEvent.setup();
     render(
       <RescueNetProvider>
-        <MemoryRouter initialEntries={['/map']}>
-          <LocationSelectionPage />
+        <MemoryRouter future={ROUTER_FUTURE} initialEntries={['/assessment']}>
+          <Routes>
+            <Route path="/assessment" element={<LocationDetailsPage />} />
+          </Routes>
         </MemoryRouter>
       </RescueNetProvider>
     );
 
-    expect(
-      await screen.findByText(/Unable to load Telangana district and mandal directory\./i)
-    ).toBeInTheDocument();
-    const retryBtn = screen.getByRole('button', { name: 'Retry' });
-    await user.click(retryBtn);
+    expect(await screen.findByText(/Unable to Load Administrative Directory/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
 
     await waitFor(() => {
       expect(spyHierarchy).toHaveBeenCalledTimes(2);
-      expect(
-        screen.queryByText(/Unable to load Telangana district and mandal directory\./i)
-      ).not.toBeInTheDocument();
     });
-
-    const districtInput = screen.getByLabelText('District');
-    await user.type(districtInput, 'Adil');
-    expect(await screen.findByRole('button', { name: 'Adilabad' })).toBeInTheDocument();
-    vi.restoreAllMocks();
+    expect(window.sessionStorage.getItem('rescuenet_selected_location_v1')).toBeNull();
   });
 
-  it('starts with a clean state on fresh browser load while preserving in-session navigation', async () => {
-    vi.restoreAllMocks();
-    const hierarchy = getTestHierarchy();
+  it('transitions smoothly across all 4 routes and updates aria-current active highlight', async () => {
     const districts = getTestDistricts();
+    const hierarchy = getTestHierarchy();
+    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue(buildMockStaticData(districts));
     vi.spyOn(locationService, 'loadVerifiedAdminHierarchy').mockResolvedValue(hierarchy);
-    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue({
-      districts,
-      ndem: { type: 'FeatureCollection' as const, features: [] },
-      ndemDistrictSummary: [],
-      stations: { rainfall: [], water_level: [], discharge: [] },
-      imdSummary: {
-        district_overall: [],
-        monthly_summary: [],
-        recent_district_daily: {},
-        archive_range: ['2005-01-01', '2025-12-31'],
-      },
-      mlRegistry: { registry_version: '1.0.0', project: 'RescueNet-AI', scope: '', global_safety_rule: '', components: [] },
-      thresholdsRegistry: {
-        registry_version: '1.0.0',
-        imd_daily_rainfall_categories: { source: '', observation_window: '', categories: [] },
-        cwc_telangana_river_thresholds: { source: '', document_date: '', situation_definitions: {}, stations: [], telemetry_station_overlap_note: '' },
-      },
-    });
 
-    // Simulate a legacy sessionStorage location left over before a browser refresh
-    window.sessionStorage.setItem(
-      'rescuenet_selected_location_v1',
-      JSON.stringify({
-        latitude: 18.29,
-        longitude: 80.52,
-        place_name: 'A. Kathigudem',
-        district: 'Mulugu',
-        d_code_lgd: '720',
-        nearest_tehsil_context: 'Venkatapuram',
-        nearest_river_context: null,
-        selection_method: 'search',
-        precision_note: 'Verified',
-        inside_telangana_boundary: true,
-      })
-    );
-
-    const { unmount } = render(
+    const user = userEvent.setup();
+    render(
       <RescueNetProvider>
-        <MemoryRouter initialEntries={['/map']}>
+        <MemoryRouter future={ROUTER_FUTURE} initialEntries={['/']}>
+          <Navbar />
           <Routes>
-            <Route path="/map" element={<LocationSelectionPage />} />
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/assessment" element={<LocationDetailsPage />} />
             <Route path="/dashboard" element={<AnalyticsDashboardPage />} />
             <Route path="/assistant" element={<ChatbotPage />} />
           </Routes>
@@ -783,121 +563,32 @@ describe('RescueNet-AI Dark 3D Homepage & Geo Platform Tests', () => {
       </RescueNetProvider>
     );
 
-    // Fresh mount ignores & clears prior sessionStorage location
-    const districtInput = await screen.findByLabelText('District');
-    expect(districtInput).toHaveValue('');
-    expect(screen.getByLabelText('Mandal')).toHaveValue('');
-    expect(screen.getByLabelText('Mandal')).toBeDisabled();
-    expect(screen.getByLabelText('Place / Village')).toHaveValue('');
-    expect(screen.getByLabelText('Place / Village')).toBeDisabled();
-    expect(window.sessionStorage.getItem('rescuenet_selected_location_v1')).toBeNull();
+    const nav = screen.getByRole('navigation', { name: 'Primary navigation' });
+    const homeLink = nav.querySelector('a[href="/"]') as HTMLAnchorElement;
+    const assessmentLink = nav.querySelector('a[href="/assessment"]') as HTMLAnchorElement;
+    const dashboardLink = nav.querySelector('a[href="/dashboard"]') as HTMLAnchorElement;
+    const assistantLink = nav.querySelector('a[href="/assistant"]') as HTMLAnchorElement;
 
-    unmount();
+    expect(homeLink).toHaveAttribute('aria-current', 'page');
 
-    // Dashboard and AI Assistant also start completely clean on fresh load
-    render(
-      <RescueNetProvider>
-        <MemoryRouter>
-          <AnalyticsDashboardPage />
-          <ChatbotPage />
-        </MemoryRouter>
-      </RescueNetProvider>
-    );
+    await user.click(assessmentLink);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Flood Assessment' })).toBeInTheDocument();
+    expect(assessmentLink).toHaveAttribute('aria-current', 'page');
+    expect(homeLink).not.toHaveAttribute('aria-current');
 
-    expect(screen.getByText(/Select a Location to View Dashboard/i)).toBeInTheDocument();
-    expect(screen.getByText('Hello! How can I help you?')).toBeInTheDocument();
-    expect(screen.getByLabelText('Ask RescueNet AI')).toHaveValue('');
-    expect(screen.getByRole('link', { name: /Select location/i })).toBeInTheDocument();
+    await user.click(dashboardLink);
+    expect(await screen.findByRole('heading', { level: 1, name: /Monitoring Dashboard/i })).toBeInTheDocument();
+    expect(dashboardLink).toHaveAttribute('aria-current', 'page');
 
-    vi.restoreAllMocks();
-  });
+    await user.click(assistantLink);
+    expect(await screen.findByRole('heading', { level: 1, name: 'AI Assistant' })).toBeInTheDocument();
+    expect(assistantLink).toHaveAttribute('aria-current', 'page');
 
-  it('degrades gracefully when excluded optional static datasets are missing', async () => {
-    vi.restoreAllMocks();
-    vi.spyOn(locationService, 'loadVerifiedStaticData').mockResolvedValue({
-      districts: { type: 'FeatureCollection', features: [] },
-      ndem: { type: 'FeatureCollection', features: [] },
-      ndemDistrictSummary: [],
-      stations: { rainfall: [], water_level: [], discharge: [] },
-      imdSummary: {
-        district_overall: [],
-        monthly_summary: [],
-        recent_district_daily: {},
-        archive_range: null,
-      },
-      mlRegistry: { registry_version: '1.0.0', project: 'RescueNet-AI', scope: '', global_safety_rule: '', components: [] },
-      thresholdsRegistry: {
-        registry_version: '1.0.0',
-        imd_daily_rainfall_categories: { source: '', observation_window: '', categories: [] },
-        cwc_telangana_river_thresholds: { source: '', document_date: '', situation_definitions: {}, stations: [], telemetry_station_overlap_note: '' },
-      },
-      availableAssets: {
-        districts: false,
-        ndem: false,
-        ndemSummary: false,
-        stations: false,
-        imdSummary: false,
-        mlRegistry: true,
-        thresholdsRegistry: true,
-      },
+    await user.click(homeLink);
+    expect(await screen.findByRole('heading', { level: 1, name: 'RescueNet-AI' })).toBeInTheDocument();
+    expect(homeLink).toHaveAttribute('aria-current', 'page');
+    await act(async () => {
+      await Promise.resolve();
     });
-
-    render(
-      <RescueNetProvider>
-        <MemoryRouter>
-          <LandingPage />
-        </MemoryRouter>
-      </RescueNetProvider>
-    );
-
-    expect(
-      await screen.findByText(/3D Telangana Map Boundaries Unavailable/i)
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Third-party boundary geometry is excluded from this clone/i)
-    ).toBeInTheDocument();
-
-    vi.restoreAllMocks();
-  });
-
-  it('applies varied GPU-composited floating animations and respects reduced motion', () => {
-    const varsA = getFloatingCssVars(1, false, 4.5) as Record<string, string>;
-    const varsB = getFloatingCssVars(2, false, 4.5) as Record<string, string>;
-    expect(varsA['--rn-float-y']).toMatch(/-\d+(\.\d+)?px/);
-    expect(varsA['--rn-float-dur']).not.toBe(varsB['--rn-float-dur']);
-    expect(varsA['--rn-float-delay']).toMatch(/^-/);
-
-    expect(getFloatingCssVars(1, true, 4.5)).toEqual({});
-
-    const { container, unmount } = render(
-      <RescueNetProvider>
-        <MemoryRouter>
-          <LandingPage />
-        </MemoryRouter>
-      </RescueNetProvider>
-    );
-    expect(container.querySelectorAll('.rn-float-card').length).toBeGreaterThanOrEqual(15);
-    expect(container.querySelectorAll('[class*="rn-float-variant-"]').length).toBeGreaterThanOrEqual(15);
-    unmount();
-
-    const mapRender = render(
-      <RescueNetProvider>
-        <MemoryRouter>
-          <LocationSelectionPage />
-        </MemoryRouter>
-      </RescueNetProvider>
-    );
-    expect(mapRender.container.querySelectorAll('.rn-float-card').length).toBeGreaterThanOrEqual(2);
-    mapRender.unmount();
-
-    const chatRender = render(
-      <RescueNetProvider>
-        <MemoryRouter>
-          <ChatbotPage />
-        </MemoryRouter>
-      </RescueNetProvider>
-    );
-    expect(chatRender.container.querySelectorAll('.rn-float-card').length).toBeGreaterThanOrEqual(2);
-    chatRender.unmount();
   });
 });

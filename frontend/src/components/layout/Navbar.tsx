@@ -1,128 +1,189 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Menu, Waves, X } from 'lucide-react';
-import { SMOOTH_EASE, SPATIAL_SPRING } from '../motion/spatialMotionPresets';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, Menu, X } from 'lucide-react';
+import { SAAS_EASE } from '../motion/SaaSMotion';
 
-const NAV_LINKS = [
+export const NAV_LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/map', label: 'Enter Location' },
+  { to: '/assessment', label: 'Assessment' },
   { to: '/dashboard', label: 'Dashboard' },
   { to: '/assistant', label: 'AI Assistant' },
-];
+] as const;
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  onPrefetchRoute?: (path: string) => void;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
-  const liftProps = shouldReduceMotion
-    ? {}
-    : {
-        whileHover: { y: -2, scale: 1.03 },
-        whileTap: { y: 0, scale: 0.98 },
-        transition: SPATIAL_SPRING,
-      };
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Close mobile drawer smoothly on route changes (including back/forward)
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  const isRouteActive = (to: string) => {
+    if (to === '/assessment') {
+      return pathname === '/assessment' || pathname === '/location';
+    }
+    return pathname === to;
+  };
 
   return (
-    <motion.header
-      initial={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45, ease: SMOOTH_EASE }}
-      className="sticky top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5"
+    <header
+      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+        scrolled
+          ? 'border-slate-200/90 bg-white/95 shadow-[0_4px_18px_-10px_rgba(11,30,59,0.14)] backdrop-blur-md'
+          : 'border-slate-200/70 bg-white/90 backdrop-blur-md'
+      }`}
     >
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 rounded-full border border-[#E8E9E6] bg-white/95 px-3.5 py-2 shadow-[0_2px_12px_rgba(37,37,37,0.05)] backdrop-blur-xl sm:px-5">
-        <Link to="/" className="group flex shrink-0 items-center">
-          <img
-            src="/rescuenet-r-logo.png"
-            alt="RescueNet-AI R monogram logo"
-            className="h-10 w-10 object-contain sm:h-11 sm:w-11 lg:h-12 lg:w-12"
-          />
-          <span className="sr-only">RescueNet-AI</span>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        {/* Brand */}
+        <Link
+          to="/"
+          onMouseEnter={() => onPrefetchRoute?.('/')}
+          onFocus={() => onPrefetchRoute?.('/')}
+          className="group flex shrink-0 items-center gap-2.5"
+        >
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B1E3B] p-1.5 shadow-sm transition duration-300 group-hover:scale-105 group-hover:bg-[#0F766E]">
+            <img
+              src="/rescuenet-r-logo.png"
+              alt="RescueNet-AI R monogram logo"
+              className="h-full w-full object-contain brightness-0 invert"
+            />
+          </div>
+          <div className="leading-tight">
+            <span className="block font-display text-[15px] font-bold tracking-tight text-[#0B1E3B] transition-colors group-hover:text-[#0F766E]">
+              RescueNet-AI
+            </span>
+            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
+              Flood Monitoring Platform
+            </span>
+          </div>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-          {NAV_LINKS.map(({ to, label }, idx) => {
-            const active = pathname === to;
+        {/* Desktop Single-Row 4-Item Primary Navigation: Home -> Assessment -> Dashboard -> AI Assistant */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-[#F6F8FB] p-1 md:flex"
+        >
+          {NAV_LINKS.map(({ to, label }) => {
+            const active = isRouteActive(to);
             return (
-              <React.Fragment key={to}>
-                {idx > 0 && (
-                  <span aria-hidden="true" className="mx-1 h-3 w-px bg-[#E8E9E6]" />
+              <Link
+                key={to}
+                to={to}
+                onMouseEnter={() => onPrefetchRoute?.(to)}
+                onFocus={() => onPrefetchRoute?.(to)}
+                aria-current={active ? 'page' : undefined}
+                className={`group relative whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                  active
+                    ? 'font-semibold text-[#0B1E3B]'
+                    : 'text-slate-600 hover:-translate-y-px hover:bg-white/60 hover:text-[#0B1E3B]'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="navbar-active-pill"
+                    transition={{ duration: 0.34, ease: SAAS_EASE }}
+                    className="absolute inset-0 rounded-full bg-white shadow-sm ring-1 ring-slate-200/90"
+                    aria-hidden="true"
+                  />
                 )}
-                <motion.div {...liftProps} className="relative">
-                  <Link
-                    to={to}
-                    className={`relative z-10 block rounded-full px-3.5 py-1 text-xs font-semibold tracking-normal transition-all duration-200 sm:text-sm ${
-                      active
-                        ? 'text-[#202020]'
-                        : 'text-[#454545] hover:text-[#347F76]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="nav-active-pill"
-                        transition={SPATIAL_SPRING}
-                        className="absolute inset-0 -z-10 rounded-full border border-[#E8E9E6] bg-[#F7F7F5]"
-                      />
-                    )}
-                    {label}
-                  </Link>
-                </motion.div>
-              </React.Fragment>
+                <span className="relative z-10 inline-flex items-center gap-1.5">
+                  {active && (
+                    <motion.span
+                      layoutId="navbar-active-dot"
+                      transition={{ duration: 0.34, ease: SAAS_EASE }}
+                      className="h-1.5 w-1.5 rounded-full bg-[#0D9488]"
+                      aria-hidden="true"
+                    />
+                  )}
+                  {label}
+                </span>
+              </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <div
-            aria-hidden="true"
-            className="hidden h-7 w-7 items-center justify-center rounded-full border border-[#E8E9E6] bg-[#F7F7F5] text-[#347F76] md:flex"
+        {/* Primary Action (outside <nav> to keep strictly 4 nav items) */}
+        <div className="hidden items-center md:flex">
+          <Link
+            to="/assessment"
+            onMouseEnter={() => onPrefetchRoute?.('/assessment')}
+            onFocus={() => onPrefetchRoute?.('/assessment')}
+            className="rn-btn group inline-flex items-center gap-1.5 rounded-lg bg-[#0B1E3B] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0F766E]"
           >
-            <Waves className="h-3.5 w-3.5 text-[#347F76]" />
-          </div>
-
-            <motion.button
-              type="button"
-              onClick={() => setMobileOpen((o) => !o)}
-              aria-label="Toggle navigation menu"
-              whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
-              className="rounded-full border border-[#E8E9E6] bg-[#F7F7F5] p-1.5 text-[#202020] hover:bg-[#DCEFEB]/50 md:hidden"
-            >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </motion.button>
+            <span>Get Started</span>
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
         </div>
+
+        {/* Mobile Menu Button */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          aria-expanded={mobileOpen}
+          className="rn-btn inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-[#0B1E3B] hover:bg-slate-50 md:hidden"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
 
+      {/* Smooth Animated Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
-            key="mobile-nav"
             aria-label="Mobile navigation"
-            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: SMOOTH_EASE }}
-            className="mx-auto mt-2 flex max-w-5xl flex-col gap-1 rounded-2xl border border-[#E8E9E6] bg-white/98 p-2 shadow-md backdrop-blur-xl md:hidden"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: SAAS_EASE }}
+            className="border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden"
           >
-            {NAV_LINKS.map(({ to, label }) => {
-              const active = pathname === to;
-              return (
-                <Link
-                  key={to}
-                  to={to}
-                  onClick={() => setMobileOpen(false)}
-                  className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition ${
-                    active
-                      ? 'bg-[#F7F7F5] text-[#202020]'
-                      : 'text-[#454545] hover:bg-[#F7F7F5] hover:text-[#202020]'
-                  }`}
-                >
-                  {label}
-                </Link>
-              );
-            })}
+            <div className="flex flex-col gap-1">
+              {NAV_LINKS.map(({ to, label }) => {
+                const active = isRouteActive(to);
+                return (
+                  <Link
+                    key={to}
+                    to={to}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
+                      active
+                        ? 'bg-teal-50 font-semibold text-[#0F766E]'
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0B1E3B]'
+                    }`}
+                  >
+                    {active && <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" aria-hidden="true" />}
+                    {label}
+                  </Link>
+                );
+              })}
+              <Link
+                to="/assessment"
+                onClick={() => setMobileOpen(false)}
+                className="rn-btn mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0B1E3B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F766E]"
+              >
+                Get Started
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </header>
   );
 };

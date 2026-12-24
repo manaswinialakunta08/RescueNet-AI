@@ -1,321 +1,693 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   AlertTriangle,
+  ArrowRight,
+  BarChart3,
   Bot,
   CloudRain,
-  Globe,
   History,
+  Info,
   Layers,
-  LayoutDashboard,
   MapPin,
-  ShieldAlert,
+  ShieldCheck,
   Waves,
 } from 'lucide-react';
 import { DataStatusBadge } from '../components/common/DataStatusBadge';
 import { ErrorPanel, LoadingPanel } from '../components/common/LoadingErrorStates';
-import { Earth3DMap, type EarthBaseMode } from '../components/maps/Earth3DMap';
-import { SpatialCard } from '../components/motion/SpatialSurface';
+import {
+  AmbientOrbs,
+  CountUpNumber,
+  SAAS_EASE,
+  ScrollReveal,
+} from '../components/motion/SaaSMotion';
 import { useRescueNet } from '../context/RescueNetContext';
 import { analyzeLocation } from '../services/analysisService';
-import { loadVerifiedStaticData } from '../services/locationService';
+import {
+  loadVerifiedAdminHierarchy,
+  loadVerifiedStaticData,
+  resolveSelectedLocation,
+  type CachedStaticData,
+} from '../services/locationService';
+import type { TelanganaAdminHierarchy } from '../types/api';
+
+const RainfallSparkline = lazy(() =>
+  import('../components/charts/ObservationSparklines').then((m) => ({
+    default: m.RainfallSparkline,
+  }))
+);
+const WaterLevelSparkline = lazy(() =>
+  import('../components/charts/ObservationSparklines').then((m) => ({
+    default: m.WaterLevelSparkline,
+  }))
+);
 
 export const LocationDetailsPage: React.FC = () => {
-  const { selectedLocation, analysisResult, setAnalysisResult } = useRescueNet();
-  const [staticData, setStaticData] = useState<Awaited<ReturnType<typeof loadVerifiedStaticData>> | null>(null);
-  const [staticReady, setStaticReady] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const { selectedLocation, setSelectedLocation, analysisResult, setAnalysisResult } =
+    useRescueNet();
 
-  const [baseMode, setBaseMode] = useState<EarthBaseMode>('satellite');
-  const [showInundation, setShowInundation] = useState(true);
-  const [showStations, setShowStations] = useState(true);
+  const [hierarchy, setHierarchy] = useState<TelanganaAdminHierarchy | null>(null);
+  const [staticData, setStaticData] = useState<CachedStaticData | null>(null);
+  const [loadingHierarchy, setLoadingHierarchy] = useState(true);
+  const [hierarchyError, setHierarchyError] = useState<string | null>(null);
+
+  const [districtName, setDistrictName] = useState<string>('');
+  const [mandalName, setMandalName] = useState<string>('');
+  const [villageKey, setVillageKey] = useState<string>('');
+
+  const [loadingAnalysis, setLoadingAnalysis] = useState(false);
+  const [analysisError, setAnalysisError] = useState<string | null>(null);
+
+  const loadDirectory = useCallback(async () => {
+    setLoadingHierarchy(true);
+    setHierarchyError(null);
+    try {
+      const [h, s] = await Promise.all([
+        loadVerifiedAdminHierarchy(),
+        loadVerifiedStaticData(),
+      ]);
+      setHierarchy(h);
+      setStaticData(s);
+    } catch (err) {
+      setHierarchyError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to load Telangana district and mandal directory.'
+      );
+    } finally {
+      setLoadingHierarchy(false);
+    }
+  }, []);
 
   useEffect(() => {
-    void loadVerifiedStaticData()
-      .then((res) => {
-        setStaticData(res);
-        setStaticReady(true);
-      })
-      .catch(() => {
-        setStaticReady(true);
-      });
-  }, []);
+    void loadDirectory();
+  }, [loadDirectory]);
+
+  useEffect(() => {
+    if (selectedLocation?.district) {
+      setDistrictName(selectedLocation.district);
+    }
+  }, [selectedLocation?.district]);
 
   useEffect(() => {
     if (!selectedLocation) return;
     if (
       analysisResult &&
       analysisResult.location.latitude === selectedLocation.latitude &&
-      analysisResult.location.longitude === selectedLocation.longitude
+      analysisResult.location.longitude === selectedLocation.longitude &&
+      analysisResult.location.place_name === selectedLocation.place_name &&
+      analysisResult.location.district === selectedLocation.district
     ) {
       return;
     }
-    setLoading(true);
-    setError(null);
+    setLoadingAnalysis(true);
+    setAnalysisError(null);
     void analyzeLocation(selectedLocation)
       .then((res) => {
         setAnalysisResult(res);
-        setLoading(false);
+        setLoadingAnalysis(false);
       })
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Unable to load details for this location.');
-        setLoading(false);
+        setAnalysisError(
+          err instanceof Error ? err.message : 'Unable to complete assessment.'
+        );
+        setLoadingAnalysis(false);
       });
   }, [selectedLocation, analysisResult, setAnalysisResult]);
 
-  if (!selectedLocation) {
-    return (
-      <div className="flex h-full items-center justify-center bg-[#F7F7F5] px-4">
-        <SpatialCard
-          revealMode="mount"
-          floatSeed={1}
-          floatAmplitude={4}
-          tiltDegrees={1.2}
-          className="max-w-md rounded-2xl border border-[#E8E9E6] bg-white p-8 text-center shadow-sm transition-colors hover:border-[#347F76]/35"
-        >
-          <MapPin className="mx-auto h-9 w-9 text-[#347F76]" />
-          <h1 className="mt-3 font-serif text-2xl font-bold leading-[1.1] tracking-[-0.028em] text-[#202020]">No Location Selected Yet</h1>
-          <p className="mt-2 text-sm font-medium text-[#454545]">
-            Select your town, village, or district on the Telangana 3D map to see rainfall, river levels, flood history, and safety advice.
-          </p>
-          <Link
-            to="/map"
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#347F76] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#2B6B63]"
-          >
-            Select Your Location
-          </Link>
-        </SpatialCard>
-      </div>
-    );
-  }
+  const districtOptions = useMemo(() => {
+    if (!hierarchy) return [];
+    return [...hierarchy.districts].sort((a, b) => a.name.localeCompare(b.name));
+  }, [hierarchy]);
 
-  if (loading || !analysisResult || !staticReady) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-12">
-        <LoadingPanel message="Loading location map and environmental details..." />
-      </div>
-    );
-  }
+  const selectedDistrictObj = useMemo(
+    () => districtOptions.find((d) => d.name === districtName) ?? null,
+    [districtOptions, districtName]
+  );
 
-  if (error) {
-    return (
-      <div className="mx-auto max-w-4xl px-4 py-12">
-        <ErrorPanel message={error} />
-      </div>
-    );
-  }
+  const mandalOptions = useMemo(() => {
+    if (!selectedDistrictObj) return [];
+    return [...selectedDistrictObj.mandals].sort((a, b) => a.name.localeCompare(b.name));
+  }, [selectedDistrictObj]);
 
-  const info = analysisResult;
+  const selectedMandalObj = useMemo(
+    () => mandalOptions.find((m) => m.name === mandalName) ?? null,
+    [mandalOptions, mandalName]
+  );
+
+  const villageOptions = useMemo(() => {
+    if (!selectedMandalObj) return [];
+    return selectedMandalObj.villages.map((tup, idx) => {
+      const hasExact =
+        tup.length >= 5 && typeof tup[3] === 'number' && typeof tup[4] === 'number';
+      return {
+        key: `${tup[0]}-${idx}`,
+        name: tup[1],
+        pin: tup[2],
+        hasExact,
+        lat: hasExact ? (tup[3] as number) : selectedMandalObj.lat,
+        lon: hasExact ? (tup[4] as number) : selectedMandalObj.lon,
+      };
+    });
+  }, [selectedMandalObj]);
+
+  const handleAssessSelection = () => {
+    if (!selectedDistrictObj || !staticData) return;
+
+    const chosenVillage = villageOptions.find((v) => v.key === villageKey) ?? null;
+    const lat =
+      chosenVillage?.lat ?? selectedMandalObj?.lat ?? selectedDistrictObj.lat;
+    const lon =
+      chosenVillage?.lon ?? selectedMandalObj?.lon ?? selectedDistrictObj.lon;
+    const placeLabel =
+      chosenVillage?.name ?? selectedMandalObj?.name ?? selectedDistrictObj.name;
+    const addressDetail = selectedMandalObj
+      ? `${selectedMandalObj.name} Mandal, ${selectedDistrictObj.name} District`
+      : `${selectedDistrictObj.name} District`;
+
+    const loc = resolveSelectedLocation(
+      lat,
+      lon,
+      'search',
+      staticData,
+      placeLabel,
+      addressDetail
+    );
+    if (!loc.district) {
+      loc.district = selectedDistrictObj.name;
+      loc.d_code_lgd = selectedDistrictObj.lgd;
+      loc.inside_telangana_boundary = true;
+    }
+    if (selectedMandalObj) {
+      loc.nearest_tehsil_context = selectedMandalObj.name;
+    }
+    loc.precision_note =
+      chosenVillage && !chosenVillage.hasExact && selectedMandalObj
+        ? `Estimated coordinates based on ${selectedMandalObj.name} mandal center.`
+        : 'Resolved from Telangana administrative directory.';
+
+    setSelectedLocation(loc);
+    setAnalysisResult(null);
+  };
+
+  const rainfallSparkline = useMemo(
+    () =>
+      (analysisResult?.rainfall.recentDailySeries ?? []).slice(-18).map((pt) => ({
+        date: pt.date.slice(5),
+        val: Number(pt.rainfall_mean_mm.toFixed(2)),
+      })),
+    [analysisResult]
+  );
+
+  const waterSparkline = useMemo(
+    () =>
+      (analysisResult?.waterLevel.recentHourlySeries ?? []).slice(-24).map((pt) => ({
+        t: pt.timestamp.slice(11, 16),
+        val: pt.value,
+      })),
+    [analysisResult]
+  );
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-[#F7F7F5]">
-      {/* Persistent Full-Screen 3D Earth Map Focused on Selected Location */}
-      <Earth3DMap
-        districts={staticData?.districts ?? { type: 'FeatureCollection', features: [] }}
-        ndem={staticData?.ndem ?? null}
-        stations={staticData?.stations ?? null}
-        selectedDistrict={info.location.district}
-        pinCoords={[info.location.latitude, info.location.longitude]}
-        flyToTarget={{
-          lat: info.location.latitude,
-          lon: info.location.longitude,
-          zoom: 11.2,
-          pitch: 54,
-          ts: 1,
-        }}
-        baseMode={baseMode}
-        enable3DTerrain
-        showDistrictsLayer
-        showInundationLayer={showInundation}
-        showStationsLayer={showStations}
-        interactive
-      />
-
-      {/* Top-Left Map Layer Toggles */}
-      <div className="absolute left-3 top-3 z-20 flex flex-wrap gap-1.5 sm:left-5 sm:top-5">
-        <button
-          type="button"
-          onClick={() => setBaseMode((m) => (m === 'satellite' ? 'terrain' : 'satellite'))}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[#E8E9E6] bg-white/95 px-3 py-2 text-xs font-semibold text-[#202020] shadow-sm backdrop-blur-md hover:border-[#347F76]/40"
-        >
-          {baseMode === 'satellite' ? <Layers className="h-3.5 w-3.5 text-[#347F76]" /> : <Globe className="h-3.5 w-3.5 text-[#347F76]" />}
-          {baseMode === 'satellite' ? 'Terrain View' : 'Satellite View'}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowInundation((v) => !v)}
-          className={`rounded-xl border px-3 py-2 text-xs font-semibold shadow-sm backdrop-blur-md ${
-            showInundation
-              ? 'border-[#347F76]/40 bg-[#DCEFEB]/95 text-[#347F76]'
-              : 'border-[#E8E9E6] bg-white/95 text-[#454545]'
-          }`}
-        >
-          Flood History (1998–2022)
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setShowStations((v) => !v)}
-          className={`hidden rounded-xl border px-3 py-2 text-xs font-semibold shadow-sm backdrop-blur-md sm:inline-flex ${
-            showStations
-              ? 'border-[#347F76]/40 bg-[#DCEFEB]/95 text-[#347F76]'
-              : 'border-[#E8E9E6] bg-white/95 text-[#454545]'
-          }`}
-        >
-          Stations
-        </button>
-      </div>
-
-      {/* Right / Bottom Minimal White Glass Details Drawer */}
-      <aside className="glass-panel absolute bottom-3 left-3 right-3 z-20 max-h-[58vh] space-y-4 overflow-y-auto rounded-2xl p-5 text-[#202020] shadow-lg sm:bottom-5 sm:left-auto sm:right-5 sm:top-5 sm:max-h-[calc(100%-2.5rem)] sm:w-[440px]">
-        {/* Location Header */}
-        <div className="border-b border-[#E8E9E6] pb-3.5">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <h1 className="font-serif text-xl font-bold leading-[1.1] tracking-[-0.025em] text-[#202020] sm:text-2xl">
-                {info.location.place_name || info.location.district || 'Selected Location'}
-              </h1>
-              <p className="mt-0.5 text-xs font-semibold text-[#347F76]">
-                {info.location.district ? `${info.location.district} District` : 'Outside Telangana'} ·{' '}
-                <span className="tabular-nums text-[#555555]">
-                  {info.location.latitude.toFixed(4)}, {info.location.longitude.toFixed(4)}
-                </span>
-              </p>
-            </div>
-            <Link
-              to="/map"
-              className="shrink-0 rounded-lg border border-[#E8E9E6] bg-[#F7F7F5] px-2.5 py-1 text-xs font-semibold text-[#202020] hover:bg-[#DCEFEB]/50"
-            >
-              Change
-            </Link>
-          </div>
-          {info.location.nearest_river_context && (
-            <p className="mt-1.5 text-xs font-semibold text-[#277FA8]">
-              Nearby River Station: {info.location.nearest_river_context}
-            </p>
-          )}
-        </div>
-
-        {/* Official Warnings & Flood Risk */}
-        <SpatialCard
-          revealMode="mount"
-          floatSeed={1}
-          floatAmplitude={2.5}
-          tiltDegrees={0.6}
-          className="rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] p-3.5 transition-colors hover:border-[#347F76]/35"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-[#202020]">
-              <AlertTriangle className="h-4 w-4 text-[#277FA8]" />
-              Official Warnings
-            </span>
-            <DataStatusBadge label="Unavailable" />
-          </div>
-          <p className="mt-1.5 text-sm font-semibold text-[#202020]">{info.floodRiskStatus.message}</p>
-          <p className="mt-1 text-xs font-medium leading-relaxed text-[#454545]">{info.officialWarnings.summary}</p>
-        </SpatialCard>
-
-        {/* Nearby Rainfall */}
-        <SpatialCard
-          revealMode="mount"
-          floatSeed={2}
-          floatAmplitude={2.5}
-          tiltDegrees={0.6}
-          className="rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] p-3.5 transition-colors hover:border-[#347F76]/35"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-[#202020]">
-              <CloudRain className="h-4 w-4 text-[#347F76]" />
-              Nearby Rainfall
-            </span>
-            <DataStatusBadge label="Archived observation" />
-          </div>
-          <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#202020]">{info.rainfall.plainSummary}</p>
-          <p className="mt-1.5 text-xs font-medium text-[#454545]">
-            <strong className="font-semibold text-[#202020]">Forecast:</strong> {info.rainfall.forecastSummary}
+    <div className="bg-[#F6F8FB] text-[#0F172A]">
+      {/* Page Header with Soft Ambient Wash */}
+      <section className="relative overflow-hidden border-b border-slate-200/80 bg-white">
+        <AmbientOrbs variant="light" />
+        <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
+            Location-Based Check
           </p>
-          <p className="mt-1 text-[11px] font-medium text-[#555555]">{info.rainfall.caveatNote}</p>
-        </SpatialCard>
-
-        {/* Nearby River Water Level */}
-        <SpatialCard
-          revealMode="mount"
-          floatSeed={3}
-          floatAmplitude={2.5}
-          tiltDegrees={0.6}
-          className="rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] p-3.5 transition-colors hover:border-[#277FA8]/35"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-[#202020]">
-              <Waves className="h-4 w-4 text-[#277FA8]" />
-              River Water Level
-            </span>
-            <DataStatusBadge label="Archived observation" />
-          </div>
-          <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#202020]">{info.waterLevel.plainSummary}</p>
-          <p className="mt-1 text-[11px] font-medium text-[#555555]">{info.historicalDischargeNote.plainSummary}</p>
-        </SpatialCard>
-
-        {/* Historical Flood Areas */}
-        <SpatialCard
-          revealMode="mount"
-          floatSeed={4}
-          floatAmplitude={2.5}
-          tiltDegrees={0.6}
-          className="rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] p-3.5 transition-colors hover:border-[#347F76]/35"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 text-sm font-semibold text-[#202020]">
-              <History className="h-4 w-4 text-[#347F76]" />
-              Historical Flood Areas
-            </span>
-            <DataStatusBadge label="Historical record" />
-          </div>
-          <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#202020]">{info.historicalFlood.plainSummary}</p>
-          <p className="mt-1 text-[11px] font-medium text-[#555555]">{info.historicalFlood.limitationNote}</p>
-        </SpatialCard>
-
-        {/* Safety Advice */}
-        <SpatialCard
-          revealMode="mount"
-          floatSeed={5}
-          floatAmplitude={2.5}
-          tiltDegrees={0.6}
-          className="rounded-xl border border-[#E8E9E6] bg-[#F7F7F5] p-3.5 transition-colors hover:border-[#347F76]/35"
-        >
-          <div className="flex items-center gap-1.5 text-sm font-semibold text-[#202020]">
-            <ShieldAlert className="h-4 w-4 text-[#347F76]" />
-            Safety Guidance
-          </div>
-          <ul className="mt-2 space-y-1.5 text-xs font-medium text-[#454545]">
-            {info.safetyGuidance.map((item) => (
-              <li key={item.title}>
-                • <strong className="font-semibold text-[#202020]">{item.title}:</strong> {item.detail}
-              </li>
-            ))}
-          </ul>
-        </SpatialCard>
-
-        {/* Actions */}
-        <div className="flex gap-2 pt-1">
-          <Link
-            to="/dashboard"
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#347F76] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#2B6B63]"
-          >
-            <LayoutDashboard className="h-4 w-4" />
-            View Trends
-          </Link>
-          <Link
-            to="/assistant"
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#E8E9E6] bg-white px-4 py-2.5 text-xs font-semibold text-[#202020] transition hover:bg-[#DCEFEB]/45"
-          >
-            <Bot className="h-4 w-4 text-[#347F76]" />
-            Ask AI
-          </Link>
+          <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0B1E3B] sm:text-3xl">
+            Flood Assessment
+          </h1>
+          <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
+            Select your district, mandal, and village to view available rainfall readings, river levels, historical flood records, and safety guidance.
+          </p>
         </div>
-      </aside>
+      </section>
+
+      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+        {/* Guided 3-Step Selector */}
+        {loadingHierarchy ? (
+          <LoadingPanel message="Loading Telangana districts, mandals, and village records..." />
+        ) : hierarchyError ? (
+          <ErrorPanel
+            title="Unable to Load Administrative Directory"
+            message={hierarchyError}
+            onRetry={loadDirectory}
+          />
+        ) : (
+          <ScrollReveal>
+            <section className="saas-panel p-5 sm:p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#0B1E3B]">
+                  <MapPin className="h-4 w-4 text-[#0D9488]" />
+                  <span>Select Location</span>
+                </div>
+                <span className="text-xs text-slate-500">
+                  {hierarchy?.counts.districts ?? 33} districts · {hierarchy?.counts.mandals ?? 617} mandals
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
+                <div className="md:col-span-3">
+                  <label
+                    htmlFor="assess-district"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                  >
+                    1. District
+                  </label>
+                  <select
+                    id="assess-district"
+                    value={districtName}
+                    onChange={(e) => {
+                      setDistrictName(e.target.value);
+                      setMandalName('');
+                      setVillageKey('');
+                    }}
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-[#0F172A] transition focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                  >
+                    <option value="">Choose district...</option>
+                    {districtOptions.map((d) => (
+                      <option key={d.lgd} value={d.name}>
+                        {d.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="md:col-span-3">
+                  <label
+                    htmlFor="assess-mandal"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                  >
+                    2. Mandal {selectedDistrictObj ? `(${mandalOptions.length})` : ''}
+                  </label>
+                  <select
+                    id="assess-mandal"
+                    disabled={!selectedDistrictObj}
+                    value={mandalName}
+                    onChange={(e) => {
+                      setMandalName(e.target.value);
+                      setVillageKey('');
+                    }}
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-[#0F172A] transition disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                  >
+                    <option value="">
+                      {selectedDistrictObj ? 'Choose mandal...' : 'Select district first'}
+                    </option>
+                    {mandalOptions.map((m) => (
+                      <option key={m.code} value={m.name}>
+                        {m.name} ({m.villages.length})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="md:col-span-4">
+                  <label
+                    htmlFor="assess-village"
+                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                  >
+                    3. Village / Place {selectedMandalObj ? `(${villageOptions.length})` : ''}
+                  </label>
+                  <select
+                    id="assess-village"
+                    disabled={!selectedMandalObj}
+                    value={villageKey}
+                    onChange={(e) => setVillageKey(e.target.value)}
+                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-[#0F172A] transition disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                  >
+                    <option value="">
+                      {selectedMandalObj
+                        ? 'All mandal places (or pick one)...'
+                        : 'Select mandal first'}
+                    </option>
+                    {villageOptions.map((v) => (
+                      <option key={v.key} value={v.key}>
+                        {v.name} {v.hasExact ? '' : '(Approx.)'}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="md:col-span-2">
+                  <button
+                    type="button"
+                    disabled={!selectedDistrictObj}
+                    onClick={handleAssessSelection}
+                    className="rn-btn inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0B1E3B] px-4 text-sm font-semibold text-white shadow-sm hover:bg-[#0F766E] disabled:cursor-not-allowed disabled:bg-slate-300"
+                  >
+                    View Assessment
+                  </button>
+                </div>
+              </div>
+            </section>
+          </ScrollReveal>
+        )}
+
+        {/* Animated State Switching: Empty -> Loading -> Error -> Results */}
+        <AnimatePresence mode="wait">
+          {!selectedLocation && !loadingAnalysis && (
+            <motion.div
+              key="empty-assessment"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.3, ease: SAAS_EASE }}
+              className="saas-panel px-6 py-14 text-center"
+            >
+              <div className="rn-float-soft mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-[#0F766E]">
+                <ShieldCheck className="h-6 w-6" />
+              </div>
+              <h2 className="mt-4 font-display text-lg font-bold text-[#0B1E3B]">
+                Choose a location to generate your assessment
+              </h2>
+              <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-600">
+                Select a district above (and optionally narrow down to a mandal and village), then click{' '}
+                <strong className="font-semibold text-[#0B1E3B]">View Assessment</strong> to review nearby environmental observations and limitations.
+              </p>
+            </motion.div>
+          )}
+
+          {loadingAnalysis && (
+            <motion.div
+              key="loading-assessment"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <LoadingPanel message="Checking nearest station readings, rainfall history, and flood records..." />
+            </motion.div>
+          )}
+
+          {analysisError && !loadingAnalysis && (
+            <motion.div
+              key="error-assessment"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <ErrorPanel title="Unable to Complete Assessment" message={analysisError} />
+            </motion.div>
+          )}
+
+          {analysisResult && !loadingAnalysis && (
+            <motion.div
+              key={`result-${analysisResult.location.place_name}-${analysisResult.location.latitude}-${analysisResult.location.longitude}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.36, ease: SAAS_EASE }}
+              className="space-y-6"
+            >
+              {/* Selected Location Header with Soft Ambient Drift */}
+              <div className="hero-navy-surface relative flex flex-col justify-between gap-5 overflow-hidden rounded-2xl p-6 text-white sm:flex-row sm:items-center sm:p-7">
+                <AmbientOrbs variant="dark" />
+                <div className="relative z-10">
+                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300">
+                    <MapPin className="h-3.5 w-3.5" />
+                    Selected Location Assessment
+                  </p>
+                  <h2 className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">
+                    {analysisResult.location.place_name || analysisResult.location.district}
+                  </h2>
+                  <p className="mt-1 text-xs text-slate-200">
+                    {analysisResult.location.district} District ·{' '}
+                    {analysisResult.location.latitude.toFixed(4)}°N,{' '}
+                    {analysisResult.location.longitude.toFixed(4)}°E
+                  </p>
+                  <p className="mt-1 text-[11px] text-slate-300">
+                    {analysisResult.location.precision_note}
+                  </p>
+                </div>
+
+                <div className="relative z-10 flex flex-wrap gap-2.5">
+                  <Link
+                    to="/dashboard"
+                    className="rn-btn inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/20"
+                  >
+                    <BarChart3 className="h-3.5 w-3.5 text-teal-300" />
+                    View Charts
+                  </Link>
+                  <Link
+                    to="/assistant"
+                    className="rn-btn group inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#0B1E3B] hover:bg-teal-50"
+                  >
+                    <Bot className="h-3.5 w-3.5 text-[#0F766E]" />
+                    Ask AI
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </div>
+
+              {/* Honest Risk Classification Banner */}
+              <div className="rounded-xl border border-amber-200 bg-amber-50/85 p-5 transition-shadow hover:shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
+                      <AlertTriangle className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-sm font-bold text-amber-950 sm:text-base">
+                        Flood Risk Classification: {analysisResult.floodRiskStatus.message}
+                      </h3>
+                      <p className="mt-1 text-xs leading-relaxed text-amber-900">
+                        {analysisResult.floodRiskStatus.reason}
+                      </p>
+                    </div>
+                  </div>
+                  <DataStatusBadge label="Unavailable" />
+                </div>
+              </div>
+
+              {/* Unified 2x2 Environmental Observations Panel */}
+              <div className="saas-panel overflow-hidden">
+                <div className="grid grid-cols-1 divide-y divide-slate-200/80 md:grid-cols-2 md:divide-x">
+                  {/* Rainfall */}
+                  <div className="p-6 transition-colors hover:bg-slate-50/50">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <CloudRain className="h-4 w-4 text-[#0D9488]" />
+                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                          Rainfall Observations
+                        </h3>
+                      </div>
+                      <DataStatusBadge label="Archived observation" />
+                    </div>
+                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0F766E]">
+                      {analysisResult.rainfall.latestValueMm !== null ? (
+                        <CountUpNumber
+                          value={analysisResult.rainfall.latestValueMm}
+                          decimals={1}
+                          suffix=" mm"
+                        />
+                      ) : (
+                        'Unavailable'
+                      )}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-slate-600">
+                      Nearest station: {analysisResult.rainfall.stationName}
+                      {analysisResult.rainfall.distanceKm !== null
+                        ? ` (${analysisResult.rainfall.distanceKm.toFixed(1)} km away)`
+                        : ''}
+                    </p>
+                    {rainfallSparkline.length > 0 && (
+                      <div className="mt-3 h-16 w-full">
+                        <Suspense fallback={<div className="h-full w-full rounded bg-[#F6F8FB]" />}>
+                          <RainfallSparkline data={rainfallSparkline} />
+                        </Suspense>
+                      </div>
+                    )}
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                      {analysisResult.rainfall.plainSummary}
+                    </p>
+                    <p className="mt-2 text-[11px] text-slate-500">
+                      District daily average:{' '}
+                      {analysisResult.rainfall.districtDailyAverageMm !== null
+                        ? `${analysisResult.rainfall.districtDailyAverageMm.toFixed(2)} mm/day`
+                        : 'Unavailable'}
+                    </p>
+                  </div>
+
+                  {/* River Water Level */}
+                  <div className="p-6 transition-colors hover:bg-slate-50/50">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Waves className="h-4 w-4 text-[#0D9488]" />
+                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                          River Water Level
+                        </h3>
+                      </div>
+                      <DataStatusBadge label="Archived observation" />
+                    </div>
+                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0B1E3B]">
+                      {analysisResult.waterLevel.latestLevelM !== null ? (
+                        <CountUpNumber
+                          value={analysisResult.waterLevel.latestLevelM}
+                          decimals={2}
+                          suffix=" m"
+                        />
+                      ) : (
+                        'Unavailable'
+                      )}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-slate-600">
+                      Nearest gauge: {analysisResult.waterLevel.stationName}
+                      {analysisResult.waterLevel.distanceKm !== null
+                        ? ` (${analysisResult.waterLevel.distanceKm.toFixed(1)} km away)`
+                        : ''}
+                    </p>
+                    {waterSparkline.length > 0 && (
+                      <div className="mt-3 h-16 w-full">
+                        <Suspense fallback={<div className="h-full w-full rounded bg-[#F6F8FB]" />}>
+                          <WaterLevelSparkline data={waterSparkline} />
+                        </Suspense>
+                      </div>
+                    )}
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                      {analysisResult.waterLevel.plainSummary}
+                    </p>
+                    <p className="mt-2 text-[11px] text-slate-500">
+                      {analysisResult.waterLevel.forecastSummary}
+                    </p>
+                  </div>
+
+                  {/* Historical River Discharge */}
+                  <div className="p-6 transition-colors hover:bg-slate-50/50 md:border-t md:border-slate-200/80">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <History className="h-4 w-4 text-[#0B1E3B]" />
+                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                          Historical River Discharge
+                        </h3>
+                      </div>
+                      <DataStatusBadge label="Historical record" />
+                    </div>
+                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0B1E3B]">
+                      {analysisResult.historicalDischargeNote.latestValueM3s !== null ? (
+                        <CountUpNumber
+                          value={analysisResult.historicalDischargeNote.latestValueM3s}
+                          decimals={2}
+                          suffix={` ${analysisResult.historicalDischargeNote.unit}`}
+                        />
+                      ) : (
+                        'Unavailable'
+                      )}
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-slate-600">
+                      {analysisResult.historicalDischargeNote.stationName} ·{' '}
+                      {analysisResult.historicalDischargeNote.dateRange}
+                    </p>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                      {analysisResult.historicalDischargeNote.plainSummary}
+                    </p>
+                  </div>
+
+                  {/* Past Flood Records */}
+                  <div className="p-6 transition-colors hover:bg-slate-50/50 md:border-t md:border-slate-200/80">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <Layers className="h-4 w-4 text-[#0D9488]" />
+                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                          Historical Flood Context
+                        </h3>
+                      </div>
+                      <DataStatusBadge label="Historical record" />
+                    </div>
+                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0B1E3B]">
+                      <CountUpNumber
+                        value={analysisResult.historicalFlood.districtFootprintAreaKm2}
+                        decimals={1}
+                      />{' '}
+                      <span className="text-base font-medium text-slate-500">km²</span>
+                    </p>
+                    <p className="mt-1 text-xs font-medium text-slate-600">
+                      {analysisResult.historicalFlood.pointInsidePolygon
+                        ? 'Point falls within a past flood-affected zone (1998–2022)'
+                        : `${analysisResult.historicalFlood.nearbyCount} nearby affected zones within 5 km`}
+                    </p>
+                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                      {analysisResult.historicalFlood.plainSummary}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Limitations & Safety Guidance */}
+              <ScrollReveal className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+                <div className="saas-panel rn-lift p-6">
+                  <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <Info className="h-4 w-4 text-[#0D9488]" />
+                    <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                      Official Reference Levels &amp; Limitations
+                    </h3>
+                  </div>
+                  <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                    {analysisResult.officialWarnings.summary}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                    {analysisResult.historicalFlood.limitationNote}
+                  </p>
+
+                  {analysisResult.officialWarnings.districtCwcStations.length > 0 && (
+                    <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-[#F6F8FB] text-[11px] font-semibold text-slate-600">
+                          <tr>
+                            <th className="px-3.5 py-2">Station</th>
+                            <th className="px-3.5 py-2">Warning</th>
+                            <th className="px-3.5 py-2">Danger</th>
+                            <th className="px-3.5 py-2">Peak (HFL)</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {analysisResult.officialWarnings.districtCwcStations.map((st) => (
+                            <tr key={st.station_name} className="transition-colors hover:bg-slate-50">
+                              <td className="px-3.5 py-2 font-semibold text-[#0B1E3B]">
+                                {st.station_name}
+                              </td>
+                              <td className="px-3.5 py-2 font-sans tabular-nums text-slate-600">
+                                {st.warning_level ?? '—'} {st.unit}
+                              </td>
+                              <td className="px-3.5 py-2 font-sans font-semibold tabular-nums text-rose-700">
+                                {st.danger_level} {st.unit}
+                              </td>
+                              <td className="px-3.5 py-2 font-sans tabular-nums text-slate-700">
+                                {st.hfl} {st.unit}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+
+                <div className="saas-panel rn-lift p-6">
+                  <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
+                    <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                      Safety &amp; Preparedness Guidance
+                    </h3>
+                  </div>
+                  <ul className="mt-3 divide-y divide-slate-100 text-xs">
+                    {analysisResult.safetyGuidance.map((item) => (
+                      <li key={item.title} className="py-3 first:pt-1 last:pb-0">
+                        <p className="font-semibold text-[#0B1E3B]">{item.title}</p>
+                        <p className="mt-0.5 leading-relaxed text-slate-600">{item.detail}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </ScrollReveal>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 };

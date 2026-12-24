@@ -178,10 +178,15 @@ export interface IMDSummaryData {
 export interface NDEMDistrictSummary {
   district: string;
   d_code_lgd: number | string;
-  area_km2_approx: number;
+  district_area_km2?: number;
+  area_km2_approx?: number;
   primary_polygon_count: number;
-  touched_polygon_count: number;
+  inclusive_touch_polygon_count?: number;
+  touched_polygon_count?: number;
   flood_footprint_area_km2: number;
+  max_single_polygon_km2?: number;
+  cross_district_straddle_count?: number;
+  inundation_pct_of_district_area?: number;
 }
 
 export interface CWCGaugeThreshold {
@@ -222,12 +227,73 @@ export interface ThresholdsRegistry {
   };
 }
 
+export interface MLRegistryComponent {
+  component_name: string;
+  dataset_used: string;
+  prediction_target: string;
+  prediction_horizon: string;
+  model_name: string;
+  required_input_fields: string[];
+  output_fields: string[];
+  model_artifact_location: string | null;
+  metadata_location: string | null;
+  evaluation_results: Record<string, number>;
+  status: string;
+  approved_for_application: boolean;
+  approval_conditions?: string;
+  known_limitations: string[];
+}
+
 export interface MLRegistry {
   registry_version: string;
   project: string;
   scope: string;
   global_safety_rule: string;
-  components: unknown[];
+  components: MLRegistryComponent[];
+}
+
+export interface CrossDatasetAssessment {
+  temporal_spans: Record<string, string | [string, string]>;
+  shared_hourly_timestamps: Record<string, number>;
+  newly_verified_overlaps: {
+    imd_vs_raw_telemetry_rainfall: {
+      aligned_district_days: number;
+      pearson_corr_imd_vs_raw_telemetry_sum: number;
+      imd_mean_mm: number;
+      raw_telemetry_daily_sum_mean_mm: number;
+      explanation: string;
+    };
+    imd_2005_2006_vs_bayyaram_discharge: {
+      verified_district: string;
+      matched_days: number;
+      pearson_r_same_day: number;
+      pearson_r_rain_lag1d: number;
+    };
+    imd_2021_2025_vs_wl006_daily: {
+      matched_district_days: number;
+      pearson_r_rain_vs_daily_wl_max_change: number;
+    };
+    cwc_threshold_stations_count: number;
+    cwc_overlap_with_wl006_007_stations: string[];
+    cwc_overlap_with_river_discharge_stations: string[];
+    ndem_verified_telangana_polygons: number;
+    ndem_districts_with_polygons: number;
+  };
+  spatial_alignment_wl_to_rainfall: {
+    wl_stations_total: number;
+    wl_stations_within_5km_of_rain_station: number;
+    wl_stations_within_10km_of_rain_station: number;
+    min_distance_km: number;
+    median_distance_km: number;
+    max_distance_km: number;
+  };
+  gaps_resolved_vs_remaining_blockers: {
+    resolved_gaps: string[];
+    remaining_blockers_preventing_genuine_flood_classifier: string[];
+  };
+  can_combine_all_five_datasets: boolean;
+  can_build_genuine_flood_classifier: boolean;
+  recommended_architecture: string;
 }
 
 export interface BackendApiStatus {

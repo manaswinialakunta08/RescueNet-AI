@@ -1,24 +1,30 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Bot, MapPin, Send, Trash2, User } from 'lucide-react';
-import { FloatingAtmosphere } from '../components/motion/FloatingAtmosphere';
-import { SpatialFloat } from '../components/motion/SpatialSurface';
-import {
-  getButtonLiftProps,
-  messageBubbleVariants,
-  pageRevealVariants,
-} from '../components/motion/spatialMotionPresets';
+import { AnimatePresence, motion } from 'framer-motion';
+import { AlertCircle, Bot, Loader2, MapPin, Send, Trash2, User } from 'lucide-react';
+import { SAAS_EASE } from '../components/motion/SaaSMotion';
 import { useRescueNet } from '../context/RescueNetContext';
 import { sendChatQuery } from '../services/chatService';
 
+const STARTER_PROMPTS = [
+  'Is it safe to travel during heavy rain?',
+  'Which emergency numbers should I call in Telangana?',
+  'Explain the archived rainfall and river data',
+  'How should I prepare my household for flooding?',
+];
+
 export const ChatbotPage: React.FC = () => {
-  const { selectedLocation, analysisResult, chatMessages, addChatMessage, clearChat } = useRescueNet();
+  const {
+    selectedLocation,
+    analysisResult,
+    chatMessages,
+    addChatMessage,
+    clearChat,
+  } = useRescueNet();
   const [input, setInput] = useState('');
   const [sending, setSending] = useState(false);
+  const [sendError, setSendError] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
-  const shouldReduceMotion = useReducedMotion();
-  const buttonLift = getButtonLiftProps(shouldReduceMotion);
 
   useEffect(() => {
     if (typeof endRef.current?.scrollIntoView === 'function') {
@@ -26,10 +32,11 @@ export const ChatbotPage: React.FC = () => {
     }
   }, [chatMessages, sending]);
 
-  const handleSend = async () => {
-    const text = input.trim();
+  const handleSend = async (overrideText?: string) => {
+    const text = (overrideText ?? input).trim();
     if (!text || sending) return;
 
+    setSendError(null);
     const userMsg = {
       id: crypto.randomUUID(),
       role: 'user' as const,
@@ -37,7 +44,7 @@ export const ChatbotPage: React.FC = () => {
       timestamp: new Date().toISOString(),
     };
     addChatMessage(userMsg);
-    setInput('');
+    if (!overrideText) setInput('');
     setSending(true);
 
     try {
@@ -46,168 +53,205 @@ export const ChatbotPage: React.FC = () => {
         analysis: analysisResult,
       });
       addChatMessage(reply);
+    } catch (err) {
+      setSendError(
+        err instanceof Error ? err.message : 'Unable to process your question right now.'
+      );
     } finally {
       setSending(false);
     }
   };
 
   return (
-    <div className="relative flex h-full w-full flex-col overflow-hidden bg-white text-[#202020]">
-      <FloatingAtmosphere variant="minimal" />
-
-      {/* Minimal Claude-Style Header */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={pageRevealVariants}
-        className="relative z-10 border-b border-[#E8E9E6] bg-white/95 backdrop-blur-sm"
-      >
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="font-serif text-lg font-bold leading-[1.12] tracking-[-0.025em] text-[#202020] sm:text-xl">
-              Ask RescueNet AI
-            </h1>
-            {selectedLocation ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCEFEB] bg-[#DCEFEB]/75 px-3 py-1 text-xs font-semibold text-[#347F76]">
-                <MapPin className="h-3.5 w-3.5 text-[#347F76]" />
-                {selectedLocation.place_name || selectedLocation.district}
-              </span>
-            ) : (
-              <motion.div {...buttonLift}>
-                <Link
-                  to="/map"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E9E6] bg-[#F7F7F5] px-3 py-1 text-xs font-semibold text-[#454545] transition hover:border-[#347F76]/40 hover:bg-[#DCEFEB]/40 hover:text-[#202020]"
-                >
-                  <MapPin className="h-3.5 w-3.5 text-[#347F76]" />
-                  Select location
-                </Link>
-              </motion.div>
-            )}
+    <div className="mx-auto flex h-[calc(100vh-8rem)] min-h-[520px] max-w-4xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+      {/* Header */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1E3B] text-teal-300 shadow-sm">
+            <Bot className="h-5 w-5" />
           </div>
+          <div>
+            <h1 className="font-display text-lg font-bold text-[#0B1E3B] sm:text-xl">
+              AI Assistant
+            </h1>
+            <p className="text-xs text-slate-500">
+              Helpful flood preparedness and environmental data answers
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2.5">
+          {selectedLocation ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-medium text-[#0F766E]">
+              <MapPin className="h-3.5 w-3.5" />
+              {selectedLocation.place_name || selectedLocation.district}
+            </span>
+          ) : (
+            <Link
+              to="/assessment"
+              className="text-xs font-semibold text-[#0F766E] transition-colors hover:text-[#0B1E3B]"
+            >
+              Add location context →
+            </Link>
+          )}
 
           {chatMessages.length > 0 && (
-            <motion.button
+            <button
               type="button"
-              onClick={clearChat}
-              {...buttonLift}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E8E9E6] bg-[#F7F7F5] px-3 py-1.5 text-xs font-semibold text-[#454545] transition hover:bg-[#E8E9E6]/60 hover:text-[#202020]"
+              onClick={() => {
+                clearChat();
+                setSendError(null);
+              }}
+              className="rn-btn inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50 hover:text-[#0B1E3B]"
             >
-              <Trash2 className="h-3.5 w-3.5 text-[#555555]" />
+              <Trash2 className="h-3.5 w-3.5" />
               Clear
-            </motion.button>
+            </button>
           )}
         </div>
-      </motion.div>
+      </div>
 
-      {/* Centered Welcome State or Spacious Conversation Area */}
-      {chatMessages.length === 0 && !sending ? (
-        <div className="relative z-10 flex flex-1 items-center justify-center px-4 text-center">
-          <SpatialFloat seed={1} amplitude={3.5}>
-            <motion.p
-              initial="hidden"
-              animate="visible"
-              variants={pageRevealVariants}
-              className="rounded-2xl border border-[#E8E9E6] bg-[#F7F7F5] px-7 py-4 text-xl font-semibold tracking-tight text-[#202020] shadow-sm sm:text-2xl"
-            >
-              Hello! How can I help you?
-            </motion.p>
-          </SpatialFloat>
-        </div>
-      ) : (
-        <div className="relative z-10 flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
-          <div className="mx-auto flex max-w-3xl flex-col space-y-6">
-            <AnimatePresence initial={false}>
-              {chatMessages.map((msg, idx) => {
-                const isUser = msg.role === 'user';
-                return (
-                  <motion.div
-                    key={msg.id}
-                    variants={messageBubbleVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className={`flex items-start gap-3.5 ${isUser ? 'justify-end' : 'justify-start'}`}
-                  >
-                    {!isUser && (
-                      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DCEFEB] bg-[#DCEFEB]/70 text-[#347F76]">
-                        <Bot className="h-4 w-4" />
-                      </div>
-                    )}
+      {/* Conversational Panel */}
+      <div className="saas-panel flex flex-1 flex-col overflow-hidden">
+        <div className="flex-1 overflow-y-auto px-5 py-6 sm:px-8">
+          <AnimatePresence mode="wait">
+            {chatMessages.length === 0 ? (
+              <motion.div
+                key="chat-welcome"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.3, ease: SAAS_EASE }}
+                className="flex h-full flex-col items-center justify-center py-6 text-center"
+              >
+                <div className="rn-float-slow flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-[#0D9488] shadow-sm">
+                  <Bot className="h-6 w-6" />
+                </div>
+                <h2 className="mt-4 font-display text-2xl font-bold tracking-tight text-[#0B1E3B] sm:text-3xl">
+                  Hello! How can I help you?
+                </h2>
+                <p className="mt-2 max-w-md text-sm text-slate-500">
+                  Ask about flood safety steps, nearby monitoring stations, or how to interpret Telangana&apos;s historical records.
+                </p>
 
-                    <SpatialFloat seed={idx + 2} amplitude={2}>
+                <div className="mt-7 grid w-full max-w-xl grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {STARTER_PROMPTS.map((prompt, idx) => (
+                    <motion.button
+                      key={prompt}
+                      type="button"
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.32, delay: 0.08 + idx * 0.05, ease: SAAS_EASE }}
+                      onClick={() => void handleSend(prompt)}
+                      className="rn-lift-sm rounded-xl border border-slate-200 bg-[#F6F8FB] px-4 py-3 text-left text-xs font-medium text-[#0B1E3B] transition-all hover:border-[#0D9488] hover:bg-white"
+                    >
+                      {prompt}
+                    </motion.button>
+                  ))}
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="chat-thread"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.2 }}
+                className="space-y-4"
+              >
+                {chatMessages.map((msg) => {
+                  const isUser = msg.role === 'user';
+                  return (
+                    <motion.div
+                      key={msg.id}
+                      initial={{ opacity: 0, y: 10, scale: 0.985 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{ duration: 0.28, ease: SAAS_EASE }}
+                      className={`flex items-start gap-3 ${isUser ? 'justify-end' : 'justify-start'}`}
+                    >
+                      {!isUser && (
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#0D9488]">
+                          <Bot className="h-4 w-4" />
+                        </div>
+                      )}
+
                       <div
-                        className={`text-sm leading-relaxed text-[#202020] transition-transform duration-200 hover:-translate-y-0.5 sm:text-[15px] ${
+                        className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                           isUser
-                            ? 'max-w-xl rounded-2xl border border-[#E8E9E6] bg-[#F7F7F5] px-4 py-3 font-medium text-[#202020]'
-                            : 'max-w-2xl py-1 font-medium text-[#202020]'
+                            ? 'rounded-tr-sm bg-[#0B1E3B] text-white shadow-sm'
+                            : 'rounded-tl-sm border border-slate-200 bg-[#F6F8FB] text-[#0F172A]'
                         }`}
                       >
-                        <div className="whitespace-pre-line">{msg.content}</div>
+                        <p className="whitespace-pre-wrap">{msg.content}</p>
                       </div>
-                    </SpatialFloat>
 
-                    {isUser && (
-                      <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#E8E9E6] bg-[#F7F7F5] text-[#454545]">
-                        <User className="h-4 w-4" />
-                      </div>
-                    )}
+                      {isUser && (
+                        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-[#0B1E3B]">
+                          <User className="h-4 w-4" />
+                        </div>
+                      )}
+                    </motion.div>
+                  );
+                })}
+
+                {sending && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-2.5 text-xs font-medium text-slate-500"
+                  >
+                    <Loader2 className="h-4 w-4 animate-spin text-[#0D9488]" />
+                    <span>Preparing answer...</span>
                   </motion.div>
-                );
-              })}
+                )}
 
-              {sending && (
-                <motion.div
-                  key="sending-indicator"
-                  variants={messageBubbleVariants}
-                  initial="hidden"
-                  animate="visible"
-                  className="flex items-start gap-3.5"
-                >
-                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#DCEFEB] bg-[#DCEFEB]/70 text-[#347F76]">
-                    <Bot className="h-4 w-4" />
-                  </div>
-                  <div className="py-1 text-sm font-medium text-[#555555]">
-                    Thinking...
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                {sendError && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-800"
+                  >
+                    <AlertCircle className="h-4 w-4 shrink-0 text-rose-600" />
+                    <span>{sendError}</span>
+                  </motion.div>
+                )}
 
-            <div ref={endRef} />
-          </div>
+                <div ref={endRef} />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      )}
 
-      {/* Elegant Rounded Input Composer */}
-      <div className="relative z-10 border-t border-[#E8E9E6] bg-white/95 px-4 py-4 sm:px-6">
-        <div className="mx-auto max-w-3xl">
-          <SpatialFloat seed={3} amplitude={2}>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                void handleSend();
+        {/* Message Composer */}
+        <div className="border-t border-slate-200/80 bg-[#F6F8FB] px-4 py-3.5 sm:px-6">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-300 bg-white p-1.5 shadow-sm transition focus-within:border-[#0D9488] focus-within:ring-2 focus-within:ring-teal-100">
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                  e.preventDefault();
+                  void handleSend();
+                }
               }}
-              className="flex items-center gap-2 rounded-2xl border border-[#E8E9E6] bg-white p-2 shadow-[0_2px_10px_rgba(32,32,32,0.03)] transition hover:-translate-y-0.5 focus-within:border-[#347F76]/60 focus-within:shadow-[0_4px_14px_rgba(32,32,32,0.06)]"
+              placeholder="Ask about rainfall, river levels, or flood safety..."
+              aria-label="Ask RescueNet AI"
+              className="flex-1 bg-transparent px-3 py-2 text-sm text-[#0F172A] placeholder:text-slate-400 focus:outline-none"
+            />
+            <button
+              type="button"
+              disabled={sending || !input.trim()}
+              onClick={() => void handleSend()}
+              aria-label="Send message"
+              className="rn-btn inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#0B1E3B] px-4 text-xs font-semibold text-white hover:bg-[#0F766E] disabled:bg-slate-300"
             >
-              <input
-                type="text"
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                placeholder="Type your message..."
-                aria-label="Ask RescueNet AI"
-                className="flex-1 bg-transparent px-3.5 py-2 text-sm font-medium text-[#202020] placeholder-[#686868] focus:outline-none sm:text-[15px]"
-              />
-              <motion.button
-                type="submit"
-                disabled={!input.trim() || sending}
-                aria-label="Send message"
-                {...buttonLift}
-                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#347F76] px-4 text-xs font-semibold text-white transition hover:bg-[#2B6B63] disabled:bg-[#E8E9E6] disabled:text-[#777777]"
-              >
-                <Send className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">Send</span>
-              </motion.button>
-            </form>
-          </SpatialFloat>
+              <Send className="h-3.5 w-3.5" />
+              <span>Send</span>
+            </button>
+          </div>
+          <p className="mt-2 text-center text-[11px] text-slate-500">
+            Informational guidance grounded in Telangana monitoring records. For emergencies, call 1077 or 112.
+          </p>
         </div>
       </div>
     </div>
