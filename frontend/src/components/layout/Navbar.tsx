@@ -27,7 +27,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile drawer smoothly on route changes (including back/forward)
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
@@ -47,15 +46,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
           : 'border-slate-200/70 bg-white/90 backdrop-blur-md'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           to="/"
           onMouseEnter={() => onPrefetchRoute?.('/')}
           onFocus={() => onPrefetchRoute?.('/')}
-          className="group flex shrink-0 items-center gap-2.5"
+          className="group flex shrink-0 items-center gap-3"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0B1E3B] p-1.5 shadow-sm transition duration-300 group-hover:scale-105 group-hover:bg-[#0F766E]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B1E3B] p-1.5 shadow-sm transition duration-300 group-hover:scale-105 group-hover:bg-[#0F766E]">
             <img
               src="/rescuenet-r-logo.png"
               alt="RescueNet-AI R monogram logo"
@@ -63,11 +62,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
             />
           </div>
           <div className="leading-tight">
-            <span className="block font-display text-[15px] font-bold tracking-tight text-[#0B1E3B] transition-colors group-hover:text-[#0F766E]">
-              RescueNet-AI
+            <span className="block font-display text-[19px] font-bold tracking-[-0.025em] text-[#0B1E3B] transition-colors group-hover:text-[#0F766E]">
+              RescueNet<span className="text-[#0D9488]">-AI</span>
             </span>
-            <span className="hidden text-[11px] font-medium text-slate-500 sm:block">
-              Flood Monitoring Platform
+            <span className="hidden font-mono text-[11px] font-semibold uppercase tracking-[0.09em] text-slate-500 sm:block">
+              Hydro-Intelligence
             </span>
           </div>
         </Link>
@@ -75,7 +74,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
         {/* Desktop Single-Row 4-Item Primary Navigation: Home -> Assessment -> Dashboard -> AI Assistant */}
         <nav
           aria-label="Primary navigation"
-          className="hidden items-center gap-1 rounded-full border border-slate-200/80 bg-[#F6F8FB] p-1 md:flex"
+          className="hidden items-center gap-1 rounded-full border border-slate-200/90 bg-[#F5F8FC] p-1.5 md:flex"
         >
           {NAV_LINKS.map(({ to, label }) => {
             const active = isRouteActive(to);
@@ -86,10 +85,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
                 onMouseEnter={() => onPrefetchRoute?.(to)}
                 onFocus={() => onPrefetchRoute?.(to)}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative whitespace-nowrap rounded-full px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                className={`group relative whitespace-nowrap rounded-full px-5 py-2 text-[16px] font-medium tracking-[-0.005em] transition-all duration-200 ${
                   active
                     ? 'font-semibold text-[#0B1E3B]'
-                    : 'text-slate-600 hover:-translate-y-px hover:bg-white/60 hover:text-[#0B1E3B]'
+                    : 'text-slate-600 hover:-translate-y-px hover:bg-white/70 hover:text-[#0B1E3B]'
                 }`}
               >
                 {active && (
@@ -100,12 +99,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
                     aria-hidden="true"
                   />
                 )}
-                <span className="relative z-10 inline-flex items-center gap-1.5">
+                <span className="relative z-10 inline-flex items-center gap-2">
                   {active && (
                     <motion.span
                       layoutId="navbar-active-dot"
                       transition={{ duration: 0.34, ease: SAAS_EASE }}
-                      className="h-1.5 w-1.5 rounded-full bg-[#0D9488]"
+                      className="h-2 w-2 rounded-full bg-[#0D9488]"
                       aria-hidden="true"
                     />
                   )}
@@ -122,10 +121,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
             to="/assessment"
             onMouseEnter={() => onPrefetchRoute?.('/assessment')}
             onFocus={() => onPrefetchRoute?.('/assessment')}
-            className="rn-btn group inline-flex items-center gap-1.5 rounded-lg bg-[#0B1E3B] px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-[#0F766E]"
+            className="rn-btn group inline-flex items-center gap-2 rounded-xl bg-[#0B1E3B] px-5 py-2.5 text-[16px] font-semibold text-white shadow-sm hover:bg-[#0F766E]"
           >
             <span>Get Started</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         </div>
 
@@ -135,9 +134,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileOpen}
-          className="rn-btn inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white p-2 text-[#0B1E3B] hover:bg-slate-50 md:hidden"
+          className="rn-btn inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white p-2.5 text-[#0B1E3B] hover:bg-slate-50 md:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
 
@@ -150,9 +149,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: SAAS_EASE }}
-            className="border-t border-slate-200 bg-white px-4 py-3 shadow-lg md:hidden"
+            className="border-t border-slate-200 bg-white px-4 py-4 shadow-lg md:hidden"
           >
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-1.5">
               {NAV_LINKS.map(({ to, label }) => {
                 const active = isRouteActive(to);
                 return (
@@ -161,13 +160,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
                     to={to}
                     aria-current={active ? 'page' : undefined}
                     onClick={() => setMobileOpen(false)}
-                    className={`flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
+                    className={`flex items-center gap-2.5 rounded-xl px-4 py-3 text-[17px] font-medium transition-all duration-200 ${
                       active
                         ? 'bg-teal-50 font-semibold text-[#0F766E]'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-[#0B1E3B]'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-[#0B1E3B]'
                     }`}
                   >
-                    {active && <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" aria-hidden="true" />}
+                    {active && <span className="h-2 w-2 rounded-full bg-[#0D9488]" aria-hidden="true" />}
                     {label}
                   </Link>
                 );
@@ -175,7 +174,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onPrefetchRoute }) => {
               <Link
                 to="/assessment"
                 onClick={() => setMobileOpen(false)}
-                className="rn-btn mt-2 inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#0B1E3B] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0F766E]"
+                className="rn-btn mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#0B1E3B] px-5 py-3.5 text-[16px] font-semibold text-white hover:bg-[#0F766E]"
               >
                 Get Started
                 <ArrowRight className="h-4 w-4" />

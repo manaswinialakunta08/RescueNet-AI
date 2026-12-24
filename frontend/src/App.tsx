@@ -80,17 +80,31 @@ const AppRoutes: React.FC = () => {
   }, []);
 
   const normalizedKey = location.pathname === '/location' ? '/assessment' : location.pathname;
+  const isAssistantRoute = normalizedKey === '/assistant';
+  const pageFadeKey = normalizedKey === '/' ? `home-${location.key}` : normalizedKey;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F6F8FB] text-[#0F172A]">
+    <div
+      className={`flex flex-col bg-[#F5F8FC] text-[#0F172A] ${
+        isAssistantRoute ? 'h-[100dvh] overflow-hidden' : 'min-h-screen'
+      }`}
+    >
       <Navbar onPrefetchRoute={preloadRoute} />
       <ApiStatusBanner compact />
-      <main className="relative flex-1 bg-[#F6F8FB]">
-        <AnimatePresence mode="wait" initial={false}>
-          <PageFade key={normalizedKey} routeKey={normalizedKey}>
+      <main
+        className={`relative flex-1 bg-[#F5F8FC] ${
+          isAssistantRoute ? 'flex min-h-0 flex-col overflow-hidden' : ''
+        }`}
+      >
+        <AnimatePresence mode="wait">
+          <PageFade
+            key={pageFadeKey}
+            routeKey={pageFadeKey}
+            className={isAssistantRoute ? 'flex min-h-0 flex-1 flex-col overflow-hidden' : ''}
+          >
             <Suspense fallback={<SubtleRouteFallback />}>
               <Routes location={location}>
-                <Route path="/" element={<LandingPage />} />
+                <Route path="/" element={<LandingPage key={location.key} />} />
                 <Route path="/assessment" element={<LocationDetailsPage />} />
                 <Route path="/location" element={<LocationDetailsPage />} />
                 <Route path="/dashboard" element={<AnalyticsDashboardPage />} />
@@ -101,7 +115,7 @@ const AppRoutes: React.FC = () => {
           </PageFade>
         </AnimatePresence>
       </main>
-      <SiteFooter />
+      {!isAssistantRoute && <SiteFooter />}
     </div>
   );
 };

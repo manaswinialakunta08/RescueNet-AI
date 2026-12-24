@@ -6,7 +6,7 @@ export default {
       colors: {
         navy: {
           950: '#071426',
-          900: '#0B1F3A',
+          900: '#0B1E3B',
           850: '#0D2442',
           800: '#0F294A',
           700: '#1E3A5F',
@@ -14,6 +14,7 @@ export default {
         tealbrand: {
           50: '#F0FDFA',
           100: '#CCFBF1',
+          500: '#14B8A6',
           600: '#0D9488',
           700: '#0F766E',
           800: '#115E59',
@@ -27,9 +28,9 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Sora', 'DM Sans', 'system-ui', 'sans-serif'],
+        mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
     },
   },

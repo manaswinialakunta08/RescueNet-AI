@@ -10,19 +10,32 @@
   --rn-teal-700: #0f766e;
   --rn-teal-600: #0d9488;
   --rn-teal-500: #14b8a6;
-  --rn-bg: #f6f8fb;
+  --rn-bg: #f5f8fc;
   --rn-surface: #ffffff;
   --rn-text: #0f172a;
-  --rn-muted: #526277;
-  --rn-border: #e5ebf2;
+  --rn-muted: #475569;
+  --rn-border: #e1e8f0;
+
+  --font-display: 'Sora', 'DM Sans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Premium SaaS Scale */
+  --text-hero: clamp(2.85rem, 6.2vw, 4.75rem);      /* 46px -> 76px */
+  --text-page: clamp(2.15rem, 4vw, 3.25rem);        /* 34px -> 52px */
+  --text-section: clamp(1.85rem, 3.3vw, 2.75rem);   /* 30px -> 44px */
+  --text-card: clamp(1.3rem, 1.8vw, 1.625rem);      /* 21px -> 26px */
+  --text-body: clamp(1.0625rem, 1.05vw, 1.125rem);  /* 17px -> 18px */
+  --text-stat: clamp(2.15rem, 3.2vw, 2.85rem);      /* 34px -> 46px */
 }
 
 @layer base {
   html,
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
+    font-size: 16px;
     font-weight: 400;
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--rn-text);
     background-color: var(--rn-bg);
     -webkit-font-smoothing: antialiased;
@@ -31,7 +44,7 @@
   }
 
   p {
-    line-height: 1.65;
+    line-height: 1.68;
   }
 
   button,
@@ -40,40 +53,44 @@
   textarea,
   label,
   nav a {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-sans);
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
     color: var(--rn-navy-900);
   }
 
   h1 {
-    font-weight: 700;
-    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -0.038em;
+    line-height: 1.06;
   }
 
   h2 {
     font-weight: 700;
-    line-height: 1.22;
+    letter-spacing: -0.03em;
+    line-height: 1.16;
   }
 
-  h3,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
   h4 {
     font-weight: 600;
+    letter-spacing: -0.014em;
     line-height: 1.3;
   }
 
-  td,
-  dd,
   time {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
   }
 }
 
@@ -81,18 +98,110 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Global typography helpers wired to CSS variables */
+.rn-hero-title {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.rn-page-title {
+  font-family: var(--font-display);
+  font-size: var(--text-page);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.rn-section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+}
+
+.rn-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-card);
+  font-weight: 700;
+  line-height: 1.26;
+  letter-spacing: -0.02em;
+}
+
+.rn-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.68;
+}
+
+.rn-stat-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-stat);
+  font-weight: 700;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+}
+
 svg text,
 .recharts-wrapper {
-  font-family: 'Inter', system-ui, sans-serif !important;
+  font-family: var(--font-sans) !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-family: var(--font-mono) !important;
+  font-size: 12px !important;
+  font-weight: 500;
+}
+
+.recharts-legend-item-text {
+  font-family: var(--font-sans) !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  color: #334155 !important;
+}
+
+.rn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--rn-teal-700);
+}
+
+.rn-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.1875rem;
+  border-radius: 9999px;
+  background: var(--rn-teal-600);
+}
+
+.rn-eyebrow-dark {
+  color: #5eead4;
+}
+
+.rn-eyebrow-dark::before {
+  background: #2dd4bf;
 }
 
 .saas-panel {
   background: var(--rn-surface);
   border: 1px solid var(--rn-border);
-  border-radius: 0.875rem;
+  border-radius: 1.125rem;
   box-shadow:
-    0 1px 2px rgba(11, 30, 59, 0.04),
-    0 10px 28px -18px rgba(11, 30, 59, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 4px rgba(11, 30, 59, 0.04),
+    0 16px 36px -20px rgba(11, 30, 59, 0.18);
   transition:
     box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 260ms ease,
@@ -102,7 +211,8 @@ svg text,
 .saas-panel-subtle {
   background: var(--rn-surface);
   border: 1px solid var(--rn-border);
-  border-radius: 0.75rem;
+  border-radius: 0.95rem;
+  box-shadow: 0 2px 10px -6px rgba(11, 30, 59, 0.08);
   transition:
     box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 250ms ease,
@@ -111,17 +221,22 @@ svg text,
 
 .rn-lift:hover {
   transform: translateY(-3px);
+  border-color: rgba(13, 148, 136, 0.35);
   box-shadow:
-    0 4px 10px rgba(11, 30, 59, 0.05),
-    0 18px 34px -18px rgba(11, 30, 59, 0.18);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 6px 14px rgba(11, 30, 59, 0.06),
+    0 22px 42px -20px rgba(11, 30, 59, 0.22);
 }
 
 .rn-lift-sm:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px -14px rgba(11, 30, 59, 0.16);
+  box-shadow: 0 12px 24px -14px rgba(11, 30, 59, 0.2);
 }
 
 .rn-btn {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.005em;
   transition:
     transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 220ms ease,
@@ -131,8 +246,8 @@ svg text,
 }
 
 .rn-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -10px rgba(11, 30, 59, 0.32);
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 24px -10px rgba(11, 30, 59, 0.38);
 }
 
 .rn-btn:active:not(:disabled) {
@@ -141,22 +256,27 @@ svg text,
 
 .hero-navy-surface {
   background:
-    radial-gradient(circle at 82% 20%, rgba(20, 184, 166, 0.2), transparent 46%),
-    radial-gradient(circle at 14% 88%, rgba(14, 116, 144, 0.18), transparent 42%),
-    linear-gradient(135deg, #07162c 0%, #0b1e3b 52%, #0f2e4a 100%);
+    radial-gradient(circle at 84% 18%, rgba(20, 184, 166, 0.24), transparent 44%),
+    radial-gradient(circle at 12% 86%, rgba(14, 116, 144, 0.22), transparent 42%),
+    linear-gradient(135deg, #061327 0%, #0b1e3b 50%, #0d324d 100%);
   background-size: 140% 140%;
   animation: rn-gradient-drift 18s ease-in-out infinite;
 }
 
 .hero-grid-pattern {
   background-image:
-    linear-gradient(to right, rgba(11, 30, 59, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 30, 59, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+    radial-gradient(circle, rgba(11, 30, 59, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(11, 30, 59, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 30, 59, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 36px 36px;
+}
+
+.hero-grid-dark {
+  background-image: radial-gradient(circle, rgba(94, 234, 212, 0.1) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
 .tabular-nums {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
 }
@@ -288,7 +408,7 @@ svg text,
 .rn-marquee-track {
   display: flex;
   width: max-content;
-  animation: rn-marquee-rtl 36s linear infinite;
+  animation: rn-marquee-rtl 40s linear infinite;
   will-change: transform;
 }
 
@@ -325,7 +445,7 @@ svg text,
 
   .rn-marquee-track {
     width: 100%;
-    max-width: 72rem;
+    max-width: 80rem;
     margin-inline: auto;
     padding-inline: 1rem;
     display: block;

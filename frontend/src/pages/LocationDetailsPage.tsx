@@ -210,24 +210,20 @@ export const LocationDetailsPage: React.FC = () => {
   );
 
   return (
-    <div className="bg-[#F6F8FB] text-[#0F172A]">
-      {/* Page Header with Soft Ambient Wash */}
+    <div className="bg-[#F5F8FC] text-[#0F172A]">
+      {/* Page Header */}
       <section className="relative overflow-hidden border-b border-slate-200/80 bg-white">
         <AmbientOrbs variant="light" />
-        <div className="relative mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#0F766E]">
-            Location-Based Check
-          </p>
-          <h1 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-[#0B1E3B] sm:text-3xl">
-            Flood Assessment
-          </h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
+        <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+          <p className="rn-eyebrow">Location-Based Check</p>
+          <h1 className="rn-page-title mt-3 text-[#0B1E3B]">Flood Assessment</h1>
+          <p className="rn-body mt-2.5 max-w-2xl text-slate-600">
             Select your district, mandal, and village to view available rainfall readings, river levels, historical flood records, and safety guidance.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
+      <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
         {/* Guided 3-Step Selector */}
         {loadingHierarchy ? (
           <LoadingPanel message="Loading Telangana districts, mandals, and village records..." />
@@ -239,22 +235,22 @@ export const LocationDetailsPage: React.FC = () => {
           />
         ) : (
           <ScrollReveal>
-            <section className="saas-panel p-5 sm:p-6">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#0B1E3B]">
-                  <MapPin className="h-4 w-4 text-[#0D9488]" />
+            <section className="saas-panel p-6 sm:p-8">
+              <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-[16px] font-bold text-[#0B1E3B]">
+                  <MapPin className="h-5 w-5 text-[#0D9488]" />
                   <span>Select Location</span>
                 </div>
-                <span className="text-xs text-slate-500">
+                <span className="font-mono text-[13px] font-semibold text-slate-500">
                   {hierarchy?.counts.districts ?? 33} districts · {hierarchy?.counts.mandals ?? 617} mandals
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-end">
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-12 md:items-end">
                 <div className="md:col-span-3">
                   <label
                     htmlFor="assess-district"
-                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                    className="mb-2 block text-[15.5px] font-semibold text-slate-700"
                   >
                     1. District
                   </label>
@@ -266,7 +262,7 @@ export const LocationDetailsPage: React.FC = () => {
                       setMandalName('');
                       setVillageKey('');
                     }}
-                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-[#0F172A] transition focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-[15.5px] font-medium text-[#0F172A] transition focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
                   >
                     <option value="">Choose district...</option>
                     {districtOptions.map((d) => (
@@ -280,7 +276,7 @@ export const LocationDetailsPage: React.FC = () => {
                 <div className="md:col-span-3">
                   <label
                     htmlFor="assess-mandal"
-                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                    className="mb-2 block text-[15.5px] font-semibold text-slate-700"
                   >
                     2. Mandal {selectedDistrictObj ? `(${mandalOptions.length})` : ''}
                   </label>
@@ -292,7 +288,7 @@ export const LocationDetailsPage: React.FC = () => {
                       setMandalName(e.target.value);
                       setVillageKey('');
                     }}
-                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-[#0F172A] transition disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-[15.5px] font-medium text-[#0F172A] transition disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
                   >
                     <option value="">
                       {selectedDistrictObj ? 'Choose mandal...' : 'Select district first'}
@@ -305,10 +301,10 @@ export const LocationDetailsPage: React.FC = () => {
                   </select>
                 </div>
 
-                <div className="md:col-span-4">
+                <div className="md:col-span-3">
                   <label
                     htmlFor="assess-village"
-                    className="mb-1.5 block text-xs font-semibold text-slate-700"
+                    className="mb-2 block text-[15.5px] font-semibold text-slate-700"
                   >
                     3. Village / Place {selectedMandalObj ? `(${villageOptions.length})` : ''}
                   </label>
@@ -317,7 +313,7 @@ export const LocationDetailsPage: React.FC = () => {
                     disabled={!selectedMandalObj}
                     value={villageKey}
                     onChange={(e) => setVillageKey(e.target.value)}
-                    className="h-11 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-[#0F172A] transition disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                    className="h-12 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-[15.5px] font-medium text-[#0F172A] transition disabled:bg-slate-100 disabled:text-slate-400 focus:border-[#0D9488] focus:outline-none focus:ring-2 focus:ring-teal-100"
                   >
                     <option value="">
                       {selectedMandalObj
@@ -332,12 +328,12 @@ export const LocationDetailsPage: React.FC = () => {
                   </select>
                 </div>
 
-                <div className="md:col-span-2">
+                <div className="md:col-span-3">
                   <button
                     type="button"
                     disabled={!selectedDistrictObj}
                     onClick={handleAssessSelection}
-                    className="rn-btn inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-lg bg-[#0B1E3B] px-4 text-sm font-semibold text-white shadow-sm hover:bg-[#0F766E] disabled:cursor-not-allowed disabled:bg-slate-300"
+                    className="rn-btn inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#0B1E3B] px-5 text-[16px] font-semibold text-white shadow-sm hover:bg-[#0F766E] disabled:cursor-not-allowed disabled:bg-slate-300"
                   >
                     View Assessment
                   </button>
@@ -347,7 +343,6 @@ export const LocationDetailsPage: React.FC = () => {
           </ScrollReveal>
         )}
 
-        {/* Animated State Switching: Empty -> Loading -> Error -> Results */}
         <AnimatePresence mode="wait">
           {!selectedLocation && !loadingAnalysis && (
             <motion.div
@@ -356,15 +351,15 @@ export const LocationDetailsPage: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.3, ease: SAAS_EASE }}
-              className="saas-panel px-6 py-14 text-center"
+              className="saas-panel px-6 py-16 text-center"
             >
-              <div className="rn-float-soft mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-50 text-[#0F766E]">
-                <ShieldCheck className="h-6 w-6" />
+              <div className="rn-float-soft mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-[#0F766E]">
+                <ShieldCheck className="h-7 w-7" />
               </div>
-              <h2 className="mt-4 font-display text-lg font-bold text-[#0B1E3B]">
+              <h2 className="rn-card-title mt-5 text-[#0B1E3B]">
                 Choose a location to generate your assessment
               </h2>
-              <p className="mx-auto mt-1.5 max-w-md text-sm leading-relaxed text-slate-600">
+              <p className="rn-body mx-auto mt-2.5 max-w-xl text-slate-600">
                 Select a district above (and optionally narrow down to a mandal and village), then click{' '}
                 <strong className="font-semibold text-[#0B1E3B]">View Assessment</strong> to review nearby environmental observations and limitations.
               </p>
@@ -402,60 +397,62 @@ export const LocationDetailsPage: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.36, ease: SAAS_EASE }}
-              className="space-y-6"
+              className="space-y-8"
             >
-              {/* Selected Location Header with Soft Ambient Drift */}
-              <div className="hero-navy-surface relative flex flex-col justify-between gap-5 overflow-hidden rounded-2xl p-6 text-white sm:flex-row sm:items-center sm:p-7">
+              {/* Selected Location Header */}
+              <div className="hero-navy-surface relative flex flex-col justify-between gap-6 overflow-hidden rounded-2xl p-7 text-white sm:flex-row sm:items-center sm:p-9">
                 <AmbientOrbs variant="dark" />
                 <div className="relative z-10">
-                  <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-300">
-                    <MapPin className="h-3.5 w-3.5" />
+                  <p className="inline-flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-teal-300">
+                    <MapPin className="h-4 w-4" />
                     Selected Location Assessment
                   </p>
-                  <h2 className="mt-1.5 font-display text-2xl font-bold text-white sm:text-3xl">
+                  <h2 className="rn-section-title mt-2 text-white">
                     {analysisResult.location.place_name || analysisResult.location.district}
                   </h2>
-                  <p className="mt-1 text-xs text-slate-200">
+                  <p className="mt-2 text-[15.5px] text-slate-200">
                     {analysisResult.location.district} District ·{' '}
-                    {analysisResult.location.latitude.toFixed(4)}°N,{' '}
-                    {analysisResult.location.longitude.toFixed(4)}°E
+                    <span className="font-mono font-semibold text-teal-200">
+                      {analysisResult.location.latitude.toFixed(4)}°N,{' '}
+                      {analysisResult.location.longitude.toFixed(4)}°E
+                    </span>
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-300">
+                  <p className="mt-1.5 text-[14px] text-slate-300">
                     {analysisResult.location.precision_note}
                   </p>
                 </div>
 
-                <div className="relative z-10 flex flex-wrap gap-2.5">
+                <div className="relative z-10 flex flex-wrap gap-3">
                   <Link
                     to="/dashboard"
-                    className="rn-btn inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold text-white backdrop-blur-sm hover:bg-white/20"
+                    className="rn-btn inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/10 px-5 py-3 text-[16px] font-semibold text-white backdrop-blur-sm hover:bg-white/20"
                   >
-                    <BarChart3 className="h-3.5 w-3.5 text-teal-300" />
+                    <BarChart3 className="h-4 w-4 text-teal-300" />
                     View Charts
                   </Link>
                   <Link
                     to="/assistant"
-                    className="rn-btn group inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[#0B1E3B] hover:bg-teal-50"
+                    className="rn-btn group inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-[16px] font-semibold text-[#0B1E3B] hover:bg-teal-50"
                   >
-                    <Bot className="h-3.5 w-3.5 text-[#0F766E]" />
+                    <Bot className="h-4 w-4 text-[#0F766E]" />
                     Ask AI
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </Link>
                 </div>
               </div>
 
               {/* Honest Risk Classification Banner */}
-              <div className="rounded-xl border border-amber-200 bg-amber-50/85 p-5 transition-shadow hover:shadow-sm">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-100 text-amber-700">
-                      <AlertTriangle className="h-5 w-5" />
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/85 p-6 transition-shadow hover:shadow-sm">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700">
+                      <AlertTriangle className="h-6 w-6" />
                     </div>
                     <div>
-                      <h3 className="font-display text-sm font-bold text-amber-950 sm:text-base">
+                      <h3 className="rn-card-title !text-[20px] text-amber-950">
                         Flood Risk Classification: {analysisResult.floodRiskStatus.message}
                       </h3>
-                      <p className="mt-1 text-xs leading-relaxed text-amber-900">
+                      <p className="mt-1.5 text-[15.5px] leading-relaxed text-amber-900">
                         {analysisResult.floodRiskStatus.reason}
                       </p>
                     </div>
@@ -468,17 +465,17 @@ export const LocationDetailsPage: React.FC = () => {
               <div className="saas-panel overflow-hidden">
                 <div className="grid grid-cols-1 divide-y divide-slate-200/80 md:grid-cols-2 md:divide-x">
                   {/* Rainfall */}
-                  <div className="p-6 transition-colors hover:bg-slate-50/50">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <CloudRain className="h-4 w-4 text-[#0D9488]" />
-                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                  <div className="p-7 transition-colors hover:bg-slate-50/50">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <CloudRain className="h-5 w-5 text-[#0D9488]" />
+                        <h3 className="rn-card-title !text-[20px] text-[#0B1E3B]">
                           Rainfall Observations
                         </h3>
                       </div>
                       <DataStatusBadge label="Archived observation" />
                     </div>
-                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0F766E]">
+                    <p className="rn-stat-num mt-5 text-[#0F766E]">
                       {analysisResult.rainfall.latestValueMm !== null ? (
                         <CountUpNumber
                           value={analysisResult.rainfall.latestValueMm}
@@ -489,42 +486,44 @@ export const LocationDetailsPage: React.FC = () => {
                         'Unavailable'
                       )}
                     </p>
-                    <p className="mt-1 text-xs font-medium text-slate-600">
+                    <p className="mt-2 text-[15px] font-semibold text-slate-700">
                       Nearest station: {analysisResult.rainfall.stationName}
                       {analysisResult.rainfall.distanceKm !== null
                         ? ` (${analysisResult.rainfall.distanceKm.toFixed(1)} km away)`
                         : ''}
                     </p>
                     {rainfallSparkline.length > 0 && (
-                      <div className="mt-3 h-16 w-full">
-                        <Suspense fallback={<div className="h-full w-full rounded bg-[#F6F8FB]" />}>
+                      <div className="mt-4 h-20 w-full">
+                        <Suspense fallback={<div className="h-full w-full rounded bg-[#F5F8FC]" />}>
                           <RainfallSparkline data={rainfallSparkline} />
                         </Suspense>
                       </div>
                     )}
-                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">
                       {analysisResult.rainfall.plainSummary}
                     </p>
-                    <p className="mt-2 text-[11px] text-slate-500">
+                    <p className="mt-2.5 text-[14px] text-slate-500">
                       District daily average:{' '}
-                      {analysisResult.rainfall.districtDailyAverageMm !== null
-                        ? `${analysisResult.rainfall.districtDailyAverageMm.toFixed(2)} mm/day`
-                        : 'Unavailable'}
+                      <span className="font-mono font-semibold text-slate-700">
+                        {analysisResult.rainfall.districtDailyAverageMm !== null
+                          ? `${analysisResult.rainfall.districtDailyAverageMm.toFixed(2)} mm/day`
+                          : 'Unavailable'}
+                      </span>
                     </p>
                   </div>
 
                   {/* River Water Level */}
-                  <div className="p-6 transition-colors hover:bg-slate-50/50">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <Waves className="h-4 w-4 text-[#0D9488]" />
-                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                  <div className="p-7 transition-colors hover:bg-slate-50/50">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <Waves className="h-5 w-5 text-[#0D9488]" />
+                        <h3 className="rn-card-title !text-[20px] text-[#0B1E3B]">
                           River Water Level
                         </h3>
                       </div>
                       <DataStatusBadge label="Archived observation" />
                     </div>
-                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0B1E3B]">
+                    <p className="rn-stat-num mt-5 text-[#0B1E3B]">
                       {analysisResult.waterLevel.latestLevelM !== null ? (
                         <CountUpNumber
                           value={analysisResult.waterLevel.latestLevelM}
@@ -535,39 +534,39 @@ export const LocationDetailsPage: React.FC = () => {
                         'Unavailable'
                       )}
                     </p>
-                    <p className="mt-1 text-xs font-medium text-slate-600">
+                    <p className="mt-2 text-[15px] font-semibold text-slate-700">
                       Nearest gauge: {analysisResult.waterLevel.stationName}
                       {analysisResult.waterLevel.distanceKm !== null
                         ? ` (${analysisResult.waterLevel.distanceKm.toFixed(1)} km away)`
                         : ''}
                     </p>
                     {waterSparkline.length > 0 && (
-                      <div className="mt-3 h-16 w-full">
-                        <Suspense fallback={<div className="h-full w-full rounded bg-[#F6F8FB]" />}>
+                      <div className="mt-4 h-20 w-full">
+                        <Suspense fallback={<div className="h-full w-full rounded bg-[#F5F8FC]" />}>
                           <WaterLevelSparkline data={waterSparkline} />
                         </Suspense>
                       </div>
                     )}
-                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">
                       {analysisResult.waterLevel.plainSummary}
                     </p>
-                    <p className="mt-2 text-[11px] text-slate-500">
+                    <p className="mt-2.5 text-[14px] text-slate-500">
                       {analysisResult.waterLevel.forecastSummary}
                     </p>
                   </div>
 
                   {/* Historical River Discharge */}
-                  <div className="p-6 transition-colors hover:bg-slate-50/50 md:border-t md:border-slate-200/80">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <History className="h-4 w-4 text-[#0B1E3B]" />
-                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                  <div className="p-7 transition-colors hover:bg-slate-50/50 md:border-t md:border-slate-200/80">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <History className="h-5 w-5 text-[#0B1E3B]" />
+                        <h3 className="rn-card-title !text-[20px] text-[#0B1E3B]">
                           Historical River Discharge
                         </h3>
                       </div>
                       <DataStatusBadge label="Historical record" />
                     </div>
-                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0B1E3B]">
+                    <p className="rn-stat-num mt-5 text-[#0B1E3B]">
                       {analysisResult.historicalDischargeNote.latestValueM3s !== null ? (
                         <CountUpNumber
                           value={analysisResult.historicalDischargeNote.latestValueM3s}
@@ -578,39 +577,41 @@ export const LocationDetailsPage: React.FC = () => {
                         'Unavailable'
                       )}
                     </p>
-                    <p className="mt-1 text-xs font-medium text-slate-600">
+                    <p className="mt-2 text-[15px] font-semibold text-slate-700">
                       {analysisResult.historicalDischargeNote.stationName} ·{' '}
-                      {analysisResult.historicalDischargeNote.dateRange}
+                      <span className="font-mono text-[14px] text-slate-600">
+                        {analysisResult.historicalDischargeNote.dateRange}
+                      </span>
                     </p>
-                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">
                       {analysisResult.historicalDischargeNote.plainSummary}
                     </p>
                   </div>
 
                   {/* Past Flood Records */}
-                  <div className="p-6 transition-colors hover:bg-slate-50/50 md:border-t md:border-slate-200/80">
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-2">
-                        <Layers className="h-4 w-4 text-[#0D9488]" />
-                        <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                  <div className="p-7 transition-colors hover:bg-slate-50/50 md:border-t md:border-slate-200/80">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5">
+                        <Layers className="h-5 w-5 text-[#0D9488]" />
+                        <h3 className="rn-card-title !text-[20px] text-[#0B1E3B]">
                           Historical Flood Context
                         </h3>
                       </div>
                       <DataStatusBadge label="Historical record" />
                     </div>
-                    <p className="mt-4 font-sans text-3xl font-bold tabular-nums text-[#0B1E3B]">
+                    <p className="rn-stat-num mt-5 text-[#0B1E3B]">
                       <CountUpNumber
                         value={analysisResult.historicalFlood.districtFootprintAreaKm2}
                         decimals={1}
                       />{' '}
-                      <span className="text-base font-medium text-slate-500">km²</span>
+                      <span className="text-[20px] font-semibold text-slate-500">km²</span>
                     </p>
-                    <p className="mt-1 text-xs font-medium text-slate-600">
+                    <p className="mt-2 text-[15px] font-semibold text-slate-700">
                       {analysisResult.historicalFlood.pointInsidePolygon
                         ? 'Point falls within a past flood-affected zone (1998–2022)'
                         : `${analysisResult.historicalFlood.nearbyCount} nearby affected zones within 5 km`}
                     </p>
-                    <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                    <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">
                       {analysisResult.historicalFlood.plainSummary}
                     </p>
                   </div>
@@ -618,45 +619,45 @@ export const LocationDetailsPage: React.FC = () => {
               </div>
 
               {/* Limitations & Safety Guidance */}
-              <ScrollReveal className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                <div className="saas-panel rn-lift p-6">
-                  <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                    <Info className="h-4 w-4 text-[#0D9488]" />
-                    <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+              <ScrollReveal className="grid grid-cols-1 gap-7 lg:grid-cols-2">
+                <div className="saas-panel rn-lift p-7">
+                  <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
+                    <Info className="h-5 w-5 text-[#0D9488]" />
+                    <h3 className="rn-card-title !text-[20px] text-[#0B1E3B]">
                       Official Reference Levels &amp; Limitations
                     </h3>
                   </div>
-                  <p className="mt-3 text-xs leading-relaxed text-slate-600">
+                  <p className="mt-4 text-[15.5px] leading-relaxed text-slate-600">
                     {analysisResult.officialWarnings.summary}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500">
                     {analysisResult.historicalFlood.limitationNote}
                   </p>
 
                   {analysisResult.officialWarnings.districtCwcStations.length > 0 && (
-                    <div className="mt-4 overflow-x-auto rounded-lg border border-slate-200">
-                      <table className="w-full text-left text-xs">
-                        <thead className="bg-[#F6F8FB] text-[11px] font-semibold text-slate-600">
+                    <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+                      <table className="w-full text-left text-[14.5px]">
+                        <thead className="bg-[#F5F8FC] text-[13px] font-semibold uppercase tracking-wide text-slate-600">
                           <tr>
-                            <th className="px-3.5 py-2">Station</th>
-                            <th className="px-3.5 py-2">Warning</th>
-                            <th className="px-3.5 py-2">Danger</th>
-                            <th className="px-3.5 py-2">Peak (HFL)</th>
+                            <th className="px-4 py-3">Station</th>
+                            <th className="px-4 py-3">Warning</th>
+                            <th className="px-4 py-3">Danger</th>
+                            <th className="px-4 py-3">Peak (HFL)</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                           {analysisResult.officialWarnings.districtCwcStations.map((st) => (
                             <tr key={st.station_name} className="transition-colors hover:bg-slate-50">
-                              <td className="px-3.5 py-2 font-semibold text-[#0B1E3B]">
+                              <td className="px-4 py-3 font-semibold text-[#0B1E3B]">
                                 {st.station_name}
                               </td>
-                              <td className="px-3.5 py-2 font-sans tabular-nums text-slate-600">
+                              <td className="px-4 py-3 font-mono font-medium tabular-nums text-slate-600">
                                 {st.warning_level ?? '—'} {st.unit}
                               </td>
-                              <td className="px-3.5 py-2 font-sans font-semibold tabular-nums text-rose-700">
+                              <td className="px-4 py-3 font-mono font-bold tabular-nums text-rose-700">
                                 {st.danger_level} {st.unit}
                               </td>
-                              <td className="px-3.5 py-2 font-sans tabular-nums text-slate-700">
+                              <td className="px-4 py-3 font-mono font-medium tabular-nums text-slate-800">
                                 {st.hfl} {st.unit}
                               </td>
                             </tr>
@@ -667,18 +668,20 @@ export const LocationDetailsPage: React.FC = () => {
                   )}
                 </div>
 
-                <div className="saas-panel rn-lift p-6">
-                  <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-                    <ShieldCheck className="h-4 w-4 text-[#0D9488]" />
-                    <h3 className="font-display text-sm font-semibold text-[#0B1E3B]">
+                <div className="saas-panel rn-lift p-7">
+                  <div className="flex items-center gap-2.5 border-b border-slate-100 pb-4">
+                    <ShieldCheck className="h-5 w-5 text-[#0D9488]" />
+                    <h3 className="rn-card-title !text-[20px] text-[#0B1E3B]">
                       Safety &amp; Preparedness Guidance
                     </h3>
                   </div>
-                  <ul className="mt-3 divide-y divide-slate-100 text-xs">
+                  <ul className="mt-4 divide-y divide-slate-100">
                     {analysisResult.safetyGuidance.map((item) => (
-                      <li key={item.title} className="py-3 first:pt-1 last:pb-0">
-                        <p className="font-semibold text-[#0B1E3B]">{item.title}</p>
-                        <p className="mt-0.5 leading-relaxed text-slate-600">{item.detail}</p>
+                      <li key={item.title} className="py-4 first:pt-1 last:pb-0">
+                        <p className="text-[16.5px] font-bold text-[#0B1E3B]">{item.title}</p>
+                        <p className="mt-1 text-[15px] leading-relaxed text-slate-600">
+                          {item.detail}
+                        </p>
                       </li>
                     ))}
                   </ul>

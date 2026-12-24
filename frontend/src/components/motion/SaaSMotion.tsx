@@ -7,13 +7,14 @@ export const SAAS_EASE = [0.22, 1, 0.36, 1] as const;
 interface PageFadeProps {
   children: React.ReactNode;
   routeKey: string;
+  className?: string;
 }
 
-export const PageFade: React.FC<PageFadeProps> = ({ children, routeKey }) => {
+export const PageFade: React.FC<PageFadeProps> = ({ children, routeKey, className = '' }) => {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
-    return <div>{children}</div>;
+    return <div className={className}>{children}</div>;
   }
 
   return (
@@ -23,7 +24,7 @@ export const PageFade: React.FC<PageFadeProps> = ({ children, routeKey }) => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.38, ease: SAAS_EASE }}
-      className="will-change-transform"
+      className={`will-change-transform ${className}`}
     >
       {children}
     </motion.div>
@@ -35,6 +36,7 @@ interface ScrollRevealProps {
   className?: string;
   delay?: number;
   y?: number;
+  amount?: number | 'some' | 'all';
 }
 
 export const ScrollReveal: React.FC<ScrollRevealProps> = ({
@@ -42,6 +44,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   className = '',
   delay = 0,
   y = 18,
+  amount = 0.08,
 }) => {
   const prefersReduced = useReducedMotion();
 
@@ -54,7 +57,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       className={className}
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount }}
       transition={{ duration: 0.48, delay, ease: SAAS_EASE }}
     >
       {children}
@@ -132,7 +135,7 @@ export const CountUpNumber: React.FC<CountUpNumberProps> = ({
   }, [value, inView, durationMs, prefersReduced]);
 
   return (
-    <span ref={ref} className={`tabular-nums ${className}`} aria-label={finalLabel}>
+    <span ref={ref} className={`font-mono tabular-nums tracking-tight ${className}`} aria-label={finalLabel}>
       <span className="sr-only">{finalLabel}</span>
       <span aria-hidden="true">{prefersReduced ? finalLabel : animatedLabel}</span>
     </span>
