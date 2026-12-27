@@ -16,6 +16,15 @@ from ml.common.validation import load_module_from_path
 from ml.integration.registry import get_component_info
 
 
+AUDIT_PATH = PROJECT_ROOT / "reports" / "imd_rainfall" / "02_imd_processing_audit.json"
+EDA_PATH = PROJECT_ROOT / "reports" / "imd_rainfall" / "03_imd_eda_summary.json"
+DISTRICT_SUMMARY_CSV_PATH = PROJECT_ROOT / "reports" / "imd_rainfall" / "03_imd_district_overall_summary.csv"
+
+
+def _normalize_district_name(name: str) -> str:
+    return " ".join(name.strip().lower().split())
+
+
 @lru_cache(maxsize=1)
 def _get_imd_pred_module():
     return load_module_from_path(
@@ -26,20 +35,34 @@ def _get_imd_pred_module():
 
 @lru_cache(maxsize=1)
 def _get_district_summary_map() -> dict[str, dict]:
-    p = PROJECT_ROOT / "reports" / "imd_rainfall" / "03_imd_district_overall_summary.csv"
-    if not p.exists():
+    if not DISTRICT_SUMMARY_CSV_PATH.exists():
         return {}
-    df = pd.read_csv(p)
-    return {str(r["district"]): r for r in df.to_dict(orient="records")}
+    df = pd.read_csv(DISTRICT_SUMMARY_CSV_PATH)
+    return {_normalize_district_name(str(r["district"])): r for r in df.to_dict(orient="records")}
 
 
 def get_imd_rainfall_status(district: str | None = None) -> dict:
     """Return Dataset 5 IMD processing & modeling readiness, metrics, and optional district summary."""
     reg = get_component_info("imd_gridded_rainfall")
-    audit_path = PROJECT_ROOT / "reports" / "imd_rainfall" / "02_imd_processing_audit.json"
-    eda_path = PROJECT_ROOT / "reports" / "imd_rainfall" / "03_imd_eda_summary.json"
-    audit = json.loads(audit_path.read_text(encoding="utf-8")) if audit_path.exists() else {}
-    eda = json.loads(eda_path.read_text(encoding="utf-8")) if eda_path.exists() else {}
+    warnings: list[str] = []
+
+    if AUDIT_PATH.exists():
+        audit = json.loads(AUDIT_PATH.read_text(encoding="utf-8"))
+    else:
+        audit = {}
+        warnings.append(
+            "IMD processing audit report is missing (reports/imd_rainfall/02_imd_processing_audit.json); "
+            "coverage metadata is unavailable."
+        )
+
+    if EDA_PATH.exists():
+        eda = json.loads(EDA_PATH.read_text(encoding="utf-8"))
+    else:
+        eda = {}
+        warnings.append(
+            "IMD EDA summary report is missing (reports/imd_rainfall/03_imd_eda_summary.json); "
+            "overall grid statistics are unavailable."
+        )
 
     out = {
         "component_name": "imd_gridded_rainfall",
@@ -52,11 +75,19 @@ def get_imd_rainfall_status(district: str | None = None) -> dict:
         "evaluation_results": reg.get("evaluation_results", {}),
         "overall_grid_stats": eda.get("overall_grid_stats", {}),
         "provisional_status_note": "2005-2006 & 2018-2024 are historical annual files; 2025 is latest annual RF25 update (verify final status).",
+        "warnings": warnings,
     }
-    if district:
-        dist_map = _get_district_summary_map()
-        if district in dist_map:
-            out["district_climatology_summary"] = dist_map[district]
+    if district and district.strip():
+        if not DISTRICT_SUMMARY_CSV_PATH.exists():
+            warnings.append(
+                "IMD district summary report is missing (reports/imd_rainfall/03_imd_district_overall_summary.csv); "
+                "district climatology summary is unavailable."
+            )
+        else:
+            dist_map = _get_district_summary_map()
+            norm_district = _normalize_district_name(district)
+            if norm_district in dist_map:
+                out["district_climatology_summary"] = dist_map[norm_district]
     return out
 
 

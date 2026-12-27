@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import sys
 from functools import lru_cache
 from pathlib import Path
@@ -26,6 +27,50 @@ def _get_rainfall_artifacts():
     return mod.load_artifacts()
 
 
+def _finite_metric(metrics: object, key: str) -> float | None:
+    if not isinstance(metrics, dict):
+        return None
+    val = metrics.get(key)
+    if isinstance(val, bool) or not isinstance(val, (int, float)):
+        return None
+    fval = float(val)
+    return fval if math.isfinite(fval) else None
+
+
+def _build_baseline_note(metadata: dict | None) -> tuple[str, list[str]]:
+    """Build baseline-vs-ML comparison note dynamically from saved model metadata."""
+    meta = metadata if isinstance(metadata, dict) else {}
+    model_name = str(meta.get("best_ml_model_name") or "ML model")
+    pers_mae = _finite_metric(meta.get("persistence_test_metrics"), "mae")
+    ml_mae = _finite_metric(meta.get("best_ml_test_metrics"), "mae")
+
+    if pers_mae is None or ml_mae is None:
+        return (
+            "Evaluation metrics comparing ML against Persistence Baseline are unavailable in model metadata; "
+            "display persistence alongside ML prediction.",
+            [
+                "Rainfall model evaluation metadata (persistence_test_metrics / best_ml_test_metrics MAE) "
+                "is unavailable; baseline comparison could not be computed."
+            ],
+        )
+
+    ml_beats_mae = meta.get("ml_outperforms_persistence_mae")
+    if ml_beats_mae is None:
+        ml_beats_mae = ml_mae <= pers_mae
+
+    if not ml_beats_mae:
+        return (
+            f"Persistence Baseline outperformed {model_name} on Test MAE "
+            f"({pers_mae:.2f} vs {ml_mae:.2f} mm); display persistence alongside ML prediction.",
+            [],
+        )
+    return (
+        f"{model_name} matched or outperformed Persistence Baseline on Test MAE "
+        f"({ml_mae:.2f} vs {pers_mae:.2f} mm); display persistence alongside ML prediction.",
+        [],
+    )
+
+
 def predict_next_hour_rainfall(payload: RainfallPredictRequest | dict) -> dict:
     """Validate payload, prepare ordered features, and return next-hour rainfall forecast."""
     req = payload if isinstance(payload, RainfallPredictRequest) else RainfallPredictRequest(**payload)
@@ -46,8 +91,12 @@ def predict_next_hour_rainfall(payload: RainfallPredictRequest | dict) -> dict:
         rainfall_lag_5h=req.rainfall_lag_5h,
         metadata=metadata,
     )
+    baseline_note, meta_warnings = _build_baseline_note(metadata)
+    all_warnings = [*warnings, *meta_warnings]
+
     raw_pred = float(model.predict(features_df)[0])
     pred_mm = max(0.0, raw_pred)
+    meta = metadata if isinstance(metadata, dict) else {}
     return {
         "component_name": "rainfall_next_hour",
         "readiness_status": "PARTIALLY READY",
@@ -56,15 +105,17 @@ def predict_next_hour_rainfall(payload: RainfallPredictRequest | dict) -> dict:
         "district": req.district,
         "timestamp": req.timestamp,
         "unit": "mm",
-        "model_name": metadata["best_ml_model_name"],
+        "model_name": str(meta.get("best_ml_model_name") or "Unknown"),
         "predicted_next_hour_rainfall_mm": round(pred_mm, 3),
         "raw_ml_prediction_mm": round(raw_pred, 3),
         "persistence_baseline_mm": round(float(req.rainfall_current), 3),
-        "recommended_operational_approach": metadata["recommended_operational_approach"],
-        "baseline_note": (
-            "Persistence Baseline outperformed ML on Test MAE (9.53 vs 15.09 mm); "
-            "display persistence alongside ML prediction."
+        "recommended_operational_approach": str(
+            meta.get("recommended_operational_approach") or "Persistence_Baseline"
         ),
-        "warnings": warnings,
-        "scope_disclaimer": metadata["scope_disclaimer"],
+        "baseline_note": baseline_note,
+        "warnings": all_warnings,
+        "scope_disclaimer": str(
+            meta.get("scope_disclaimer")
+            or "Forecasts next-hour station telemetry rainfall only; does NOT predict flood risk."
+        ),
     }

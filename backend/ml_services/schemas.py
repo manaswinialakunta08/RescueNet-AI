@@ -78,3 +78,57 @@ class MLServiceEnvelope(BaseModel):
     status: str
     approved_for_application: bool
     data: dict[str, Any]
+
+
+class RainfallPredictResponse(BaseModel):
+    component_name: str
+    readiness_status: str
+    approved_for_application: bool
+    station: str
+    district: str
+    timestamp: str
+    unit: str
+    model_name: str
+    predicted_next_hour_rainfall_mm: float
+    raw_ml_prediction_mm: float
+    persistence_baseline_mm: float
+    recommended_operational_approach: str
+    baseline_note: str
+    warnings: list[str]
+    scope_disclaimer: str
+
+
+class WaterLevelPredictResponse(BaseModel):
+    component_name: str
+    readiness_status: str
+    approved_for_application: bool
+    unit: str
+    dataset: str
+    model: str
+    target_mode: str
+    station: str
+    applicable_regime: str
+    timestamp: str
+    current_water_level_m: float
+    predicted_next_hour_water_level_m: float
+    predicted_1h_change_m: float
+    persistence_baseline_m: float
+    warnings: list[str]
+    scope_disclaimer: str
+
+
+class IMDPredictResponse(BaseModel):
+    component_name: str
+    readiness_status: str
+    approved_for_application: bool
+    district: str
+    base_date: str
+    target_date: str
+    observation_window: str
+    unit: str
+    model_name: str
+    predicted_next_day_rainfall_mm: float
+    predicted_imd_category: str
+    persistence_baseline_mm: float
+    warnings: list[str]
+    scope_disclaimer: str

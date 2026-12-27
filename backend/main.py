@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import logging
 import sys
 from pathlib import Path
+from typing import Any, Callable
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -13,11 +15,28 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from backend.ml_services.imd_service import predict_next_day_imd_rainfall
 from backend.ml_services.location_summary_service import (
     MissingExternalDatasetsError,
     get_telangana_location_ml_summary,
 )
-from backend.ml_services.schemas import LocationQueryRequest
+from backend.ml_services.rainfall_service import predict_next_hour_rainfall
+from backend.ml_services.schemas import (
+    IMDNextDayPredictRequest,
+    IMDPredictResponse,
+    LocationQueryRequest,
+    RainfallPredictRequest,
+    RainfallPredictResponse,
+    WaterLevel006PredictRequest,
+    WaterLevel007PredictRequest,
+    WaterLevelPredictResponse,
+)
+from backend.ml_services.water_level_service import (
+    predict_next_hour_water_level_006,
+    predict_next_hour_water_level_007,
+)
+
+logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="RescueNet-AI Backend API",
@@ -82,3 +101,70 @@ def analyze_location_endpoint(payload: LocationQueryRequest) -> dict | JSONRespo
                 "instructions": "See README.md and DATA_SOURCES.md for required external datasets.",
             },
         )
+
+
+def _run_prediction_service(
+    service_fn: Callable[[Any], dict[str, Any]],
+    payload: Any,
+    component_name: str,
+) -> dict[str, Any] | JSONResponse:
+    """Invoke an existing ML prediction service with safe, consistent HTTP error mapping."""
+    try:
+        return service_fn(payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except MissingExternalDatasetsError as exc:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "unavailable",
+                "error_code": "EXTERNAL_DATASETS_MISSING",
+                "detail": f"Required external datasets for '{component_name}' are not installed locally.",
+                "missing_datasets": exc.missing_datasets,
+                "instructions": "See README.md and DATA_SOURCES.md for required external datasets.",
+            },
+        )
+    except FileNotFoundError:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "unavailable",
+                "error_code": "MODEL_OR_DATASET_MISSING",
+                "detail": f"Required trained model artifacts or datasets for '{component_name}' are unavailable locally.",
+                "instructions": "See README.md and DATA_SOURCES.md for required model artifacts and datasets.",
+            },
+        )
+    except Exception:
+        logger.exception("Unexpected error in prediction endpoint for component '%s'", component_name)
+        return JSONResponse(
+            status_code=500,
+            content={
+                "status": "error",
+                "error_code": "INTERNAL_SERVER_ERROR",
+                "detail": "An unexpected internal error occurred while processing the prediction request.",
+            },
+        )
+
+
+@app.post("/api/predict/rainfall", response_model=RainfallPredictResponse)
+def predict_rainfall_endpoint(payload: RainfallPredictRequest) -> dict[str, Any] | JSONResponse:
+    """Predict next-hour station rainfall (mm); does not represent a verified flood-risk prediction."""
+    return _run_prediction_service(predict_next_hour_rainfall, payload, "rainfall_next_hour")
+
+
+@app.post("/api/predict/water-level/006", response_model=WaterLevelPredictResponse)
+def predict_water_level_006_endpoint(payload: WaterLevel006PredictRequest) -> dict[str, Any] | JSONResponse:
+    """Predict next-hour water level (m) for Dataset 006 using the default delta model."""
+    return _run_prediction_service(predict_next_hour_water_level_006, payload, "water_level_006_next_hour")
+
+
+@app.post("/api/predict/water-level/007", response_model=WaterLevelPredictResponse)
+def predict_water_level_007_endpoint(payload: WaterLevel007PredictRequest) -> dict[str, Any] | JSONResponse:
+    """Predict next-hour water level (m) for Dataset 007 (Poduttur, delta-only mode)."""
+    return _run_prediction_service(predict_next_hour_water_level_007, payload, "water_level_007_next_hour")
+
+
+@app.post("/api/predict/imd", response_model=IMDPredictResponse)
+def predict_imd_endpoint(payload: IMDNextDayPredictRequest) -> dict[str, Any] | JSONResponse:
+    """Predict next-day district gridded rainfall (mm/day) from 30 consecutive daily IMD records."""
+    return _run_prediction_service(predict_next_day_imd_rainfall, payload, "imd_gridded_rainfall")
