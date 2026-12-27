@@ -481,7 +481,7 @@ describe('RescueNet-AI 4-Section SaaS Website Tests', () => {
     await user.click(screen.getByRole('button', { name: 'View Assessment' }));
 
     expect(
-      await screen.findByText(/Flood Risk Classification: Flood-risk classification is not currently available/i)
+      await screen.findByRole('heading', { name: /ML Flood Classification: Unavailable/i })
     ).toBeInTheDocument();
   });
 

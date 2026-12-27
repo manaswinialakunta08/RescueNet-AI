@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from typing import Any
+import math
+from typing import Any, Literal
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -132,3 +133,97 @@ class IMDPredictResponse(BaseModel):
     persistence_baseline_mm: float
     warnings: list[str]
     scope_disclaimer: str
+
+
+class ChatHistoryMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(..., min_length=1, max_length=4000)
+
+    @field_validator("content")
+    @classmethod
+    def _reject_blank_content(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("History message content must not be empty.")
+        return cleaned
+
+
+class ChatSessionContext(BaseModel):
+    district: str | None = Field(default=None, max_length=120)
+    place_name: str | None = Field(default=None, max_length=200)
+    coordinates: tuple[float, float] | None = Field(default=None)
+
+    @field_validator("coordinates")
+    @classmethod
+    def _validate_coordinates(
+        cls, value: tuple[float, float] | None
+    ) -> tuple[float, float] | None:
+        if value is None:
+            return None
+        lat, lon = value
+        if not (math.isfinite(lat) and math.isfinite(lon)):
+            raise ValueError("coordinates must contain finite latitude and longitude values.")
+        if not (-90.0 <= lat <= 90.0 and -180.0 <= lon <= 180.0):
+            raise ValueError("coordinates must be valid WGS84 [latitude, longitude] bounds.")
+        return (float(lat), float(lon))
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(..., min_length=1, max_length=4000)
+    history: list[ChatHistoryMessage] = Field(default_factory=list, max_length=20)
+    session_context: ChatSessionContext | None = Field(default=None)
+
+    @field_validator("message")
+    @classmethod
+    def _reject_blank_message(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("message must not be empty or whitespace.")
+        return cleaned
+
+
+class ChatResponse(BaseModel):
+    reply: str
+    citations: list[str] = Field(default_factory=list)
+    mode: str = "llm_grounded"
+
+
+class RiverObservationInput(BaseModel):
+    station_name: str = Field(..., min_length=1, max_length=120)
+    water_level_m: float = Field(..., gt=0.0, le=10000.0)
+    observed_at: str = Field(..., description="ISO-8601 observation timestamp")
+    trend_m_per_hr: float | None = Field(
+        default=None,
+        description="Observed hourly rate of water-level change (m/hr); positive means rising.",
+    )
+
+
+class WeatherFloodRiskRequest(BaseModel):
+    latitude: float = Field(..., ge=-90.0, le=90.0)
+    longitude: float = Field(..., ge=-180.0, le=180.0)
+    district: str | None = Field(default=None, max_length=120)
+    mandal: str | None = Field(default=None, max_length=120)
+    place_name: str | None = Field(default=None, max_length=200)
+    river_observation: RiverObservationInput | None = Field(default=None)
+    include_historical_context: bool = Field(default=True)
+
+
+class WeatherFloodRiskResponse(BaseModel):
+    risk_level: Literal["LOW", "MODERATE", "HIGH", "CRITICAL", "INSUFFICIENT_DATA"]
+    risk_score: int | None
+    scoring_method: str
+    assessment_timestamp: str
+    assessment_type: str
+    is_official_warning: bool
+    location: dict[str, Any]
+    rainfall_observation: dict[str, Any]
+    forecast_rainfall: dict[str, Any]
+    river_water_level: dict[str, Any]
+    historical_context: dict[str, Any]
+    official_imd_warnings: dict[str, Any]
+    thresholds_used: dict[str, Any]
+    contributing_factors: list[dict[str, Any]]
+    data_sources: list[dict[str, Any]]
+    data_freshness: dict[str, Any]
+    warnings: list[str]
+    explanation: str

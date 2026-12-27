@@ -25,6 +25,7 @@ import {
 } from 'recharts';
 import { DataStatusBadge } from '../components/common/DataStatusBadge';
 import { ErrorPanel, LoadingPanel } from '../components/common/LoadingErrorStates';
+import { WeatherFloodRiskPanel } from '../components/dashboard/WeatherFloodRiskPanel';
 import {
   AmbientOrbs,
   CountUpNumber,
@@ -32,8 +33,13 @@ import {
   ScrollReveal,
 } from '../components/motion/SaaSMotion';
 import { useRescueNet } from '../context/RescueNetContext';
+import { useWeatherFloodRisk } from '../hooks/useWeatherFloodRisk';
 import { analyzeLocation } from '../services/analysisService';
-import { loadVerifiedStaticData, type CachedStaticData } from '../services/locationService';
+import {
+  loadVerifiedAdminHierarchy,
+  loadVerifiedStaticData,
+  type CachedStaticData,
+} from '../services/locationService';
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
@@ -61,6 +67,10 @@ export const AnalyticsDashboardPage: React.FC = () => {
   const [selectedDistrictFilter, setSelectedDistrictFilter] = useState<string>('Mulugu');
   const [selectedWlStation, setSelectedWlStation] = useState<string>('');
   const [selectedDischargeStation, setSelectedDischargeStation] = useState<string>('BAYYARAM');
+
+  const [districtCoordsMap, setDistrictCoordsMap] = useState<
+    Record<string, { lat: number; lon: number }>
+  >({});
 
   const fetchStatic = useCallback(async () => {
     setLoadingStatic(true);
@@ -92,6 +102,25 @@ export const AnalyticsDashboardPage: React.FC = () => {
   }, [fetchStatic]);
 
   useEffect(() => {
+    let active = true;
+    void loadVerifiedAdminHierarchy()
+      .then((hier) => {
+        if (!active) return;
+        const map: Record<string, { lat: number; lon: number }> = {};
+        for (const d of hier.districts) {
+          map[d.name.toLowerCase()] = { lat: d.lat, lon: d.lon };
+        }
+        setDistrictCoordsMap(map);
+      })
+      .catch(() => {
+        // Optional fallback coordinate lookup only; selectedLocation works independently
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
     if (!selectedLocation) return;
     if (
       analysisResult &&
@@ -113,6 +142,39 @@ export const AnalyticsDashboardPage: React.FC = () => {
   }, [selectedLocation, analysisResult, setAnalysisResult]);
 
   const activeDistrictName = selectedLocation?.district || selectedDistrictFilter;
+
+  const activeRiskTarget = useMemo(() => {
+    if (selectedLocation) {
+      return {
+        latitude: selectedLocation.latitude,
+        longitude: selectedLocation.longitude,
+        district: selectedLocation.district,
+        mandal: selectedLocation.nearest_tehsil_context,
+        place_name: selectedLocation.place_name ?? null,
+        label: selectedLocation.place_name || selectedLocation.district || 'Selected Location',
+      };
+    }
+    const distCoords = districtCoordsMap[selectedDistrictFilter.toLowerCase()];
+    if (distCoords) {
+      return {
+        latitude: distCoords.lat,
+        longitude: distCoords.lon,
+        district: selectedDistrictFilter,
+        mandal: null,
+        place_name: null,
+        label: `${selectedDistrictFilter} District`,
+      };
+    }
+    return null;
+  }, [selectedLocation, districtCoordsMap, selectedDistrictFilter]);
+
+  const {
+    assessment: weatherRisk,
+    loading: loadingRisk,
+    error: riskError,
+    errorKind: riskErrorKind,
+    retry: retryWeatherRisk,
+  } = useWeatherFloodRisk(activeRiskTarget);
 
   const districtNames = useMemo(
     () =>
@@ -330,14 +392,51 @@ export const AnalyticsDashboardPage: React.FC = () => {
           <div className="grid grid-cols-1 divide-y divide-slate-200/80 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
             <div className="p-6 transition-colors hover:bg-slate-50/60 sm:border-b sm:border-r sm:border-slate-200/80 lg:border-b-0 lg:border-r-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-[15px] font-semibold text-slate-600">Flood Risk Status</span>
-                <DataStatusBadge label="Unavailable" />
+                <span className="text-[15px] font-semibold text-slate-600">Weather-Based Risk</span>
+                <DataStatusBadge
+                  label={
+                    loadingRisk && !weatherRisk
+                      ? 'Estimated (NWP)'
+                      : riskError || !weatherRisk || weatherRisk.risk_level === 'INSUFFICIENT_DATA'
+                      ? 'Unavailable'
+                      : 'Estimated (NWP)'
+                  }
+                />
               </div>
-              <p className="mt-4 font-mono text-[32px] font-bold leading-none tracking-tight text-[#0B1E3B] xl:text-[36px]">
-                Unavailable
+              <p
+                data-testid="kpi-weather-risk-value"
+                className={`mt-4 font-mono font-bold leading-none tracking-tight ${
+                  weatherRisk?.risk_level === 'INSUFFICIENT_DATA'
+                    ? 'text-[22px] text-slate-700 xl:text-[24px]'
+                    : riskError || !weatherRisk
+                    ? 'text-[30px] text-[#0B1E3B] xl:text-[34px]'
+                    : weatherRisk.risk_level === 'CRITICAL'
+                    ? 'text-[30px] text-rose-700 xl:text-[34px]'
+                    : weatherRisk.risk_level === 'HIGH'
+                    ? 'text-[30px] text-orange-700 xl:text-[34px]'
+                    : weatherRisk.risk_level === 'MODERATE'
+                    ? 'text-[30px] text-amber-700 xl:text-[34px]'
+                    : 'text-[30px] text-[#0F766E] xl:text-[34px]'
+                }`}
+              >
+                {loadingRisk && !weatherRisk
+                  ? 'Assessing…'
+                  : riskError || !weatherRisk
+                  ? 'Unavailable'
+                  : weatherRisk.risk_level === 'INSUFFICIENT_DATA'
+                  ? 'INSUFFICIENT DATA'
+                  : weatherRisk.risk_level}
               </p>
-              <p className="mt-2.5 text-[14.5px] text-slate-500">
-                Verified live alerts are not connected.
+              <p className="mt-2.5 text-[13.5px] leading-snug text-slate-500">
+                {loadingRisk && !weatherRisk
+                  ? 'Checking weather feed · ML Flood Classification: Unavailable'
+                  : riskError
+                  ? 'Weather feed unavailable · ML Flood Classification: Unavailable'
+                  : weatherRisk?.risk_level === 'INSUFFICIENT_DATA'
+                  ? 'Insufficient or stale data · ML Flood Classification: Unavailable'
+                  : weatherRisk && weatherRisk.risk_score !== null
+                  ? `Index: ${weatherRisk.risk_score}/100 · ML Flood Classification: Unavailable`
+                  : 'ML Flood Classification: Unavailable'}
               </p>
             </div>
 
@@ -391,6 +490,16 @@ export const AnalyticsDashboardPage: React.FC = () => {
             </div>
           </div>
         </motion.section>
+
+        {/* Weather-Based Flood Risk Assessment (Live Backend Endpoint) */}
+        <WeatherFloodRiskPanel
+          locationLabel={activeRiskTarget?.label || `${activeDistrictName} District`}
+          loading={loadingRisk}
+          error={riskError}
+          errorKind={riskErrorKind}
+          assessment={weatherRisk}
+          onRetry={retryWeatherRisk}
+        />
 
         {/* Primary Interactive Visualization Workspace */}
         <section className="saas-panel rn-lift overflow-hidden">

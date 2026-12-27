@@ -10,6 +10,10 @@ const STYLE_MAP: Record<DataProvenanceTag, { pill: string; dot: string }> = {
     pill: 'border-sky-200/90 bg-sky-50 text-sky-900',
     dot: 'bg-sky-500',
   },
+  'Estimated (NWP)': {
+    pill: 'border-indigo-200/90 bg-indigo-50 text-indigo-900',
+    dot: 'bg-indigo-500',
+  },
   Forecast: {
     pill: 'border-cyan-200/90 bg-cyan-50 text-cyan-900',
     dot: 'bg-cyan-500',

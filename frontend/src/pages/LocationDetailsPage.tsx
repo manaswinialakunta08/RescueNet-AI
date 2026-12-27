@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { DataStatusBadge } from '../components/common/DataStatusBadge';
 import { ErrorPanel, LoadingPanel } from '../components/common/LoadingErrorStates';
+import { WeatherFloodRiskPanel } from '../components/dashboard/WeatherFloodRiskPanel';
 import {
   AmbientOrbs,
   CountUpNumber,
@@ -23,6 +24,7 @@ import {
   ScrollReveal,
 } from '../components/motion/SaaSMotion';
 import { useRescueNet } from '../context/RescueNetContext';
+import { useWeatherFloodRisk } from '../hooks/useWeatherFloodRisk';
 import { analyzeLocation } from '../services/analysisService';
 import {
   loadVerifiedAdminHierarchy,
@@ -58,6 +60,28 @@ export const LocationDetailsPage: React.FC = () => {
 
   const [loadingAnalysis, setLoadingAnalysis] = useState(false);
   const [analysisError, setAnalysisError] = useState<string | null>(null);
+
+  const weatherRiskTarget = useMemo(
+    () =>
+      selectedLocation
+        ? {
+            latitude: selectedLocation.latitude,
+            longitude: selectedLocation.longitude,
+            district: selectedLocation.district,
+            mandal: selectedLocation.nearest_tehsil_context,
+            place_name: selectedLocation.place_name ?? null,
+          }
+        : null,
+    [selectedLocation]
+  );
+
+  const {
+    assessment: weatherRisk,
+    loading: loadingRisk,
+    error: riskError,
+    errorKind: riskErrorKind,
+    retry: retryWeatherRisk,
+  } = useWeatherFloodRisk(weatherRiskTarget);
 
   const loadDirectory = useCallback(async () => {
     setLoadingHierarchy(true);
@@ -441,7 +465,21 @@ export const LocationDetailsPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Honest Risk Classification Banner */}
+              {/* Live Weather-Based Flood Risk Assessment (shared with Dashboard) */}
+              <WeatherFloodRiskPanel
+                locationLabel={
+                  analysisResult.location.place_name ||
+                  analysisResult.location.district ||
+                  'Selected Location'
+                }
+                loading={loadingRisk}
+                error={riskError}
+                errorKind={riskErrorKind}
+                assessment={weatherRisk}
+                onRetry={retryWeatherRisk}
+              />
+
+              {/* Honest ML Classifier Status Banner */}
               <div className="rounded-2xl border border-amber-200 bg-amber-50/85 p-6 transition-shadow hover:shadow-sm">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-start gap-3.5">
@@ -450,9 +488,10 @@ export const LocationDetailsPage: React.FC = () => {
                     </div>
                     <div>
                       <h3 className="rn-card-title !text-[20px] text-amber-950">
-                        Flood Risk Classification: {analysisResult.floodRiskStatus.message}
+                        ML Flood Classification: Unavailable
                       </h3>
                       <p className="mt-1.5 text-[15.5px] leading-relaxed text-amber-900">
+                        {analysisResult.floodRiskStatus.message}{' '}
                         {analysisResult.floodRiskStatus.reason}
                       </p>
                     </div>

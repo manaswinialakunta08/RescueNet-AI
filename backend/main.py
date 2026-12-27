@@ -15,6 +15,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from backend.ml_services.chat_service import ChatServiceError, generate_chat_reply
 from backend.ml_services.imd_service import predict_next_day_imd_rainfall
 from backend.ml_services.location_summary_service import (
     MissingExternalDatasetsError,
@@ -22,6 +23,8 @@ from backend.ml_services.location_summary_service import (
 )
 from backend.ml_services.rainfall_service import predict_next_hour_rainfall
 from backend.ml_services.schemas import (
+    ChatRequest,
+    ChatResponse,
     IMDNextDayPredictRequest,
     IMDPredictResponse,
     LocationQueryRequest,
@@ -30,11 +33,14 @@ from backend.ml_services.schemas import (
     WaterLevel006PredictRequest,
     WaterLevel007PredictRequest,
     WaterLevelPredictResponse,
+    WeatherFloodRiskRequest,
+    WeatherFloodRiskResponse,
 )
 from backend.ml_services.water_level_service import (
     predict_next_hour_water_level_006,
     predict_next_hour_water_level_007,
 )
+from backend.ml_services.weather_flood_risk_service import assess_weather_flood_risk
 
 logger = logging.getLogger(__name__)
 
@@ -168,3 +174,50 @@ def predict_water_level_007_endpoint(payload: WaterLevel007PredictRequest) -> di
 def predict_imd_endpoint(payload: IMDNextDayPredictRequest) -> dict[str, Any] | JSONResponse:
     """Predict next-day district gridded rainfall (mm/day) from 30 consecutive daily IMD records."""
     return _run_prediction_service(predict_next_day_imd_rainfall, payload, "imd_gridded_rainfall")
+
+
+@app.post("/api/chat", response_model=ChatResponse)
+def chat_endpoint(payload: ChatRequest) -> dict[str, Any] | JSONResponse:
+    """Answer RescueNet-AI questions via Gemini grounded with verified backend context."""
+    try:
+        return generate_chat_reply(payload)
+    except ChatServiceError as exc:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={
+                "status": "error",
+                "error_code": exc.error_code,
+                "detail": exc.detail,
+            },
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception:
+        logger.exception("Unexpected error in /api/chat endpoint")
+        return JSONResponse(
+            status_code=500,
+            content={
+                "status": "error",
+                "error_code": "INTERNAL_SERVER_ERROR",
+                "detail": "An unexpected internal error occurred while processing the chat request.",
+            },
+        )
+
+
+@app.post("/api/risk/weather-assessment", response_model=WeatherFloodRiskResponse)
+def weather_flood_risk_endpoint(payload: WeatherFloodRiskRequest) -> dict[str, Any] | JSONResponse:
+    """Return a transparent, rule-based weather flood-risk assessment (not an official alert)."""
+    try:
+        return assess_weather_flood_risk(payload)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception:
+        logger.exception("Unexpected error in /api/risk/weather-assessment endpoint")
+        return JSONResponse(
+            status_code=500,
+            content={
+                "status": "error",
+                "error_code": "INTERNAL_SERVER_ERROR",
+                "detail": "An unexpected internal error occurred while computing the weather flood-risk assessment.",
+            },
+        )

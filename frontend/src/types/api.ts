@@ -1,6 +1,7 @@
 export type DataProvenanceTag =
   | 'Current observation'
   | 'Archived observation'
+  | 'Estimated (NWP)'
   | 'Historical record'
   | 'Official reference'
   | 'Forecast'
@@ -380,4 +381,135 @@ export interface ChatMessage {
   timestamp: string;
   mode?: 'backend_llm' | 'deterministic_grounded_fallback';
   citations?: string[];
+}
+
+export type WeatherFloodRiskLevel =
+  | 'LOW'
+  | 'MODERATE'
+  | 'HIGH'
+  | 'CRITICAL'
+  | 'INSUFFICIENT_DATA';
+
+export interface WeatherFloodRiskRequest {
+  latitude: number;
+  longitude: number;
+  district?: string | null;
+  mandal?: string | null;
+  place_name?: string | null;
+  include_historical_context?: boolean;
+}
+
+export interface WeatherRiskFactor {
+  factor: string;
+  category: string;
+  value: string;
+  provenance: string;
+  impact: string;
+  points: number;
+}
+
+export interface WeatherRiskDataSource {
+  name: string;
+  type: string;
+  provenance: string;
+  status: string;
+}
+
+export interface WeatherFloodRiskResponse {
+  risk_level: WeatherFloodRiskLevel;
+  risk_score: number | null;
+  scoring_method: string;
+  assessment_timestamp: string;
+  assessment_type: string;
+  is_official_warning: boolean;
+  location: {
+    latitude: number;
+    longitude: number;
+    district: string | null;
+    mandal: string | null;
+    place_name: string | null;
+    inside_telangana_bounds: boolean;
+  };
+  rainfall_observation: {
+    available: boolean;
+    observed_24h_mm: number | null;
+    observed_3d_mm: number | null;
+    observed_7d_mm: number | null;
+    imd_24h_category: string | null;
+    valid_hours_24h: number;
+    provenance: string;
+  };
+  forecast_rainfall: {
+    available: boolean;
+    forecast_24h_mm: number | null;
+    forecast_72h_mm: number | null;
+    forecast_max_hourly_mm: number | null;
+    imd_next_24h_category: string | null;
+    valid_hours_24h: number;
+    provenance: string;
+  };
+  river_water_level: {
+    available: boolean;
+    status: string;
+    station_name?: string;
+    water_level_m?: number;
+    observed_at?: string;
+    trend_m_per_hr?: number | null;
+    age_hours?: number | null;
+    is_stale?: boolean;
+    threshold_matched?: boolean;
+    matched_cwc_station?: string | null;
+    river?: string | null;
+    warning_level?: number | null;
+    danger_level?: number | null;
+    hfl?: number | null;
+    threshold_source?: string | null;
+    provenance: string;
+    note?: string;
+  };
+  historical_context: {
+    available: boolean;
+    provenance: string;
+    point_inside_ndem_polygon?: boolean;
+    nearby_polygon_count?: number;
+    nearby_total_area_km2?: number;
+    limitation?: string;
+    note?: string;
+  };
+  official_imd_warnings: {
+    available: boolean;
+    source: string;
+    note: string;
+  };
+  thresholds_used: {
+    official_imd_24h_categories: Array<{
+      category: string;
+      min_mm_24h: number;
+      max_mm_24h: number | null;
+      percentile_band?: string;
+      official_source?: string;
+    }>;
+    matched_cwc_station: {
+      station_name: string | null;
+      river: string | null;
+      warning_level: number | null;
+      danger_level: number | null;
+      hfl: number | null;
+      source: string | null;
+    } | null;
+    heuristic_modifiers_non_official: Record<string, number>;
+  };
+  contributing_factors: WeatherRiskFactor[];
+  data_sources: WeatherRiskDataSource[];
+  data_freshness: {
+    weather_observation_time: string | null;
+    weather_age_hours: number | null;
+    weather_is_stale: boolean | null;
+    stale_threshold_hours: number;
+    river_observation_time: string | null;
+    river_age_hours: number | null;
+    river_is_stale: boolean | null;
+  };
+  warnings: string[];
+  explanation: string;
 }
